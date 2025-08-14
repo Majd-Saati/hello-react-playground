@@ -37,6 +37,50 @@
   align-items: center;
 }
 
+.desktopMenu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.languageSelector {
+  position: relative;
+}
+
+.languageButton {
+  min-width: auto !important;
+  padding: 8px !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+.languageButton:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+.mobileMenuContent {
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.mobileLanguageSelector {
+  margin: 1rem;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+}
+
+.mobileLanguageButton {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  padding: 1rem !important;
+  text-transform: none !important;
+  color: #333 !important;
+  border-radius: 8px !important;
+  background-color: #f8f9fa !important;
+}
+
 .links ul {
   display: flex;
   align-items: center;

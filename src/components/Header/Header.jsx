@@ -5,9 +5,6 @@ import { useEffect, useState } from "react";
 import {
   Drawer,
   IconButton,
-  List,
-  ListItem,
-  ListItemText,
   MenuItem,
   Button,
   Menu,
@@ -20,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import cookies from "js-cookie";
 import { MdOutlineLanguage } from "react-icons/md";
 import ReactCountryFlag from "react-country-flag";
+import MegaMenu from "./MegaMenu";
 
 const Header = () => {
   const { t } = useTranslation();
@@ -31,13 +29,9 @@ const Header = () => {
 
   // State management for dropdown menus
   const [anchorEl, setAnchorEl] = useState(null);
-  const [raceMenuAnchorEl, setRaceMenuAnchorEl] = useState(null);
-  const [scrfMenuAnchorEl, setScrfMenuAnchorEl] = useState(null);
 
   // Menu open states
   const languageMenuOpen = Boolean(anchorEl);
-  const isRaceMenuOpen = Boolean(raceMenuAnchorEl);
-  const isScrfMenuOpen = Boolean(scrfMenuAnchorEl);
 
   // Language settings
   const languages = [
@@ -82,24 +76,6 @@ const Header = () => {
   const handleLanguageChange = (lang) => {
     i18n.changeLanguage(lang?.code);
     setAnchorEl(null);
-  };
-
-  // Race menu handlers
-  const handleRaceMenuClick = (event) => {
-    setRaceMenuAnchorEl(event.currentTarget);
-  };
-
-  const handleRaceMenuClose = () => {
-    setRaceMenuAnchorEl(null);
-  };
-
-  // Scrf menu handlers
-  const handleScrfMenuClick = (event) => {
-    setScrfMenuAnchorEl(event.currentTarget);
-  };
-
-  const handleScrfMenuClose = () => {
-    setScrfMenuAnchorEl(null);
   };
 
   // Menu items data
@@ -173,145 +149,22 @@ const Header = () => {
     },
   ];
 
-  // List items component
-  const listItems = (
-    <List sx={{ display: "flex", alignItems: "center", padding: 0 }}>
-      {menuItems.map((item, index) => (
-        <ListItem
-          key={index}
-          sx={{
-            padding: 0,
-            width: "auto",
-          }}
-        >
-          {item.dropdown ? (
-            <>
-              {item.text === t("Track Racing") || item.text === t("Season Awards") ? (
-                <>
-                  <Button
-                    aria-controls={isRaceMenuOpen ? "race-menu" : undefined}
-                    aria-haspopup="true"
-                    onClick={handleRaceMenuClick}
-                    className={classes.navLink}
-                    style={{ padding: "0" }}
-                  >
-                    {item.text}
-                  </Button>
-                  <Menu
-                    id="race-menu"
-                    anchorEl={raceMenuAnchorEl}
-                    open={isRaceMenuOpen}
-                    onClose={handleRaceMenuClose}
-                    sx={{ mt: 1 }}
-                  >
-                    {item.subItems.map((subItem, subIndex) => (
-                      <MenuItem
-                        key={subIndex}
-                        component={NavLink}
-                        className={classes.navLinkRacres}
-                        to={subItem.to}
-                        onClick={handleRaceMenuClose}
-                      >
-                        <i
-                          className={subItem.icon}
-                          style={{
-                            color: "var(--main-color)",
-                            margin: "0 0.2em",
-                          }}
-                        ></i>
-                        {subItem.text}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </>
-              ) : (
-                <>
-                  <Button
-                    aria-controls={isScrfMenuOpen ? "scrf-menu" : undefined}
-                    aria-haspopup="true"
-                    onClick={handleScrfMenuClick}
-                    className={classes.navLink}
-                    style={{ padding: "0" }}
-                  >
-                    {item.text}
-                  </Button>
-                  <Menu
-                    id="scrf-menu"
-                    anchorEl={scrfMenuAnchorEl}
-                    open={isScrfMenuOpen}
-                    onClose={handleScrfMenuClose}
-                    sx={{ mt: 1 }}
-                  >
-                    {item.subItems.map((subItem, subIndex) => (
-                      <MenuItem
-                        key={subIndex}
-                        component="a"
-                        href={subItem.to}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={handleScrfMenuClose}
-                      >
-                        <i
-                          className={subItem.icon}
-                          style={{
-                            color: "var(--main-color)",
-                            margin: "0 0.2em",
-                          }}
-                        ></i>
-                        {subItem.text}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </>
-              )}
-            </>
-          ) : (
-            <NavLink
-              to={item.to}
-              exact={item.to === "/"}
-              className={({ isActive }) =>
-                `${isActive ? classes.activeLink : classes.navLink}`
-              }
-              style={
-                item.text === t("Sign In")
-                  ? {
-                    color: isSmallScreen ? "#fff important" : "#000",
-                    backgroundColor: isSmallScreen
-                      ? "#fff"
-                      : "var(--main-color)",
-                    // color: "white !important",
-                    padding: "0.5em",
-                  }
-                  : {
-                    // color: "#000 important",
-                  }
-              }
-            >
-              <ListItemText
-                sx={{
-                  color: "white",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-                primary={item.text}
-              />
-            </NavLink>
-          )}
-        </ListItem>
-      ))}
-
+  // Desktop menu component
+  const desktopMenu = (
+    <div className={classes.desktopMenu}>
+      <MegaMenu menuItems={menuItems} isSmallScreen={isSmallScreen} />
+      
       {/* Language Selector Button */}
-      <div>
+      <div className={classes.languageSelector}>
         <Button
           id="language-button"
           aria-controls={languageMenuOpen ? "language-menu" : undefined}
           aria-haspopup="true"
           aria-expanded={languageMenuOpen ? "true" : undefined}
           onClick={handleLanguageClick}
+          className={classes.languageButton}
         >
-          <MdOutlineLanguage color={isSmallScreen ? "#000" : "#fff"} />{" "}
-          {/* Conditional color */}
+          <MdOutlineLanguage color="#fff" />
         </Button>
 
         {/* Language Menu */}
@@ -321,12 +174,20 @@ const Header = () => {
           open={languageMenuOpen}
           onClose={handleLanguageClose}
           anchorOrigin={{
-            vertical: "top",
-            horizontal: "left",
+            vertical: "bottom",
+            horizontal: "center",
           }}
           transformOrigin={{
             vertical: "top",
-            horizontal: "left",
+            horizontal: "center",
+          }}
+          PaperProps={{
+            style: {
+              backgroundColor: '#fff',
+              borderRadius: '8px',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
+              marginTop: '8px',
+            }
           }}
         >
           {languages.map((lang) => (
@@ -334,7 +195,15 @@ const Header = () => {
               key={lang.name}
               value={lang.code}
               onClick={() => handleLanguageChange(lang)}
-              sx={{ display: "flex", alignItems: "center" }}
+              sx={{ 
+                display: "flex", 
+                alignItems: "center",
+                padding: "8px 16px",
+                '&:hover': {
+                  backgroundColor: 'var(--main-color)',
+                  color: '#fff'
+                }
+              }}
             >
               <ReactCountryFlag
                 countryCode={lang.country_code}
@@ -350,7 +219,29 @@ const Header = () => {
           ))}
         </Menu>
       </div>
-    </List>
+    </div>
+  );
+
+  // Mobile menu component
+  const mobileMenu = (
+    <div className={classes.mobileMenuContent}>
+      <MegaMenu menuItems={menuItems} isSmallScreen={isSmallScreen} />
+      
+      {/* Mobile Language Selector */}
+      <div className={classes.mobileLanguageSelector}>
+        <Button
+          id="mobile-language-button"
+          aria-controls={languageMenuOpen ? "mobile-language-menu" : undefined}
+          aria-haspopup="true"
+          aria-expanded={languageMenuOpen ? "true" : undefined}
+          onClick={handleLanguageClick}
+          className={classes.mobileLanguageButton}
+        >
+          <MdOutlineLanguage color="#333" />
+          <span style={{ marginLeft: '8px', color: '#333' }}>Language</span>
+        </Button>
+      </div>
+    </div>
   );
 
   return (
@@ -363,15 +254,23 @@ const Header = () => {
         <IconButton className={classes.burgerMenu} onClick={toggleMobileMenu}>
           <MenuIcon />
         </IconButton>
-        <div className={classes.links}>{listItems}</div>
+        
+        <div className={classes.links}>{desktopMenu}</div>
 
         <Drawer
           anchor="right"
           open={isMobileMenuOpen}
           onClose={() => setMobileMenuOpen(false)}
           className={classes.drawer}
+          PaperProps={{
+            style: {
+              width: '100%',
+              maxWidth: '400px',
+              backgroundColor: '#fff'
+            }
+          }}
         >
-          <div className={classes.mobileLinks}>{listItems}</div>
+          <div className={classes.mobileLinks}>{mobileMenu}</div>
         </Drawer>
       </div>
     </div>
