@@ -13,6 +13,11 @@
   gap: 0.75rem;
 }
 
+/* RTL Support */
+.menuList:dir(rtl) {
+  flex-direction: row-reverse;
+}
+
 .menuItem {
   position: relative;
 }
@@ -121,7 +126,7 @@
 .subMenuButton {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   width: 100%;
   padding: 0.5rem 0.75rem;
   background: none;
@@ -133,7 +138,15 @@
   cursor: pointer;
   transition: all 0.3s ease;
   border-radius: 6px;
-  text-align: left;
+  text-align: start;
+  gap: 0.5rem;
+}
+
+/* RTL Support for subMenuButton */
+.subMenuButton:dir(rtl) {
+  justify-content: flex-end;
+  text-align: end;
+  flex-direction: row-reverse;
 }
 
 .megaMenuLink {
@@ -147,6 +160,15 @@
   font-weight: 600;
   transition: all 0.3s ease;
   border-radius: 6px;
+  text-align: start;
+  justify-content: flex-start;
+}
+
+/* RTL Support for megaMenuLink */
+.megaMenuLink:dir(rtl) {
+  flex-direction: row-reverse;
+  text-align: end;
+  justify-content: flex-end;
 }
 
 .subMenuButton:hover,
@@ -189,6 +211,14 @@
   border-left: 2px solid rgba(var(--main-color-rgb), 0.2);
 }
 
+/* RTL Support for subMenuDropdown */
+.subMenuDropdown:dir(rtl) {
+  padding-left: 0;
+  padding-right: 1rem;
+  border-left: none;
+  border-right: 2px solid rgba(var(--main-color-rgb), 0.2);
+}
+
 .nestedMenuItem {
   display: flex;
   align-items: center;
@@ -218,7 +248,23 @@
 }
 
 /* Responsive breakpoints */
-@media (max-width: 1024px) {
+@media (max-width: 1400px) {
+  .menuList {
+    gap: 0.5rem;
+  }
+  
+  .menuButton,
+  .menuLink {
+    padding: 0.4rem 0.6rem;
+    font-size: 13px;
+  }
+  
+  .signInButton {
+    padding: 0.4rem 0.8rem !important;
+  }
+}
+
+@media (max-width: 1200px) {
   .menuList {
     gap: 0.5rem;
   }

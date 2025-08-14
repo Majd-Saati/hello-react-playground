@@ -29,6 +29,12 @@
   padding: 0.5em 1.5em;
   max-width: 100vw;
   overflow: hidden;
+  gap: 1rem;
+}
+
+/* RTL Support */
+.nav:dir(rtl) {
+  flex-direction: row-reverse;
 }
 
 .logo {
@@ -150,7 +156,13 @@
   color: #fff !important;
 }
 
-/* Show mobile menu on medium screens and below */
+/* Show mobile menu on larger screens for better fit */
+@media (max-width: 1400px) {
+  .desktopMenu {
+    gap: 0.5rem;
+  }
+}
+
 @media (max-width: 1200px) {
   .burgerMenu {
     display: block !important;
@@ -165,14 +177,22 @@
   }
 }
 
-@media (max-width: 960px) {
-  .nav {
-    padding: 0.5em 1rem;
-  }
-}
-
 @media (max-width: 768px) {
   .nav {
     padding: 0.5em 1rem;
+  }
+  
+  .logo img {
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: 0.5em 0.75rem;
+  }
+  
+  .logo img {
+    height: 38px;
   }
 }
