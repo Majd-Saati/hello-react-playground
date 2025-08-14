@@ -1,7 +1,7 @@
 /* MegaMenu.module.css */
 .megaMenu {
   position: relative;
-  z-index: 1000;
+  z-index: 999999;
 }
 
 .menuList {
@@ -89,7 +89,7 @@
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  z-index: 9999;
+  z-index: 999999;
   animation: slideDown 0.3s ease-out;
   backdrop-filter: blur(10px);
 }

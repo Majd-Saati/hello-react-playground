@@ -6,7 +6,7 @@
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
-  z-index: 9998; /* Ensures the header stays on top */
+  z-index: 99999; /* Ensures the header stays on top */
   background-color: #191919; /* Your header background color */
   transition: background-color 0.3s, box-shadow 0.3s;
 }
