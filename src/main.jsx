@@ -19,6 +19,11 @@ import Regulations from "./Pages/Regulations/Regulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
 import NotFound from "./Pages/NotFound/NotFound";
 import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage.jsx";
+import CamelSeason from "./Pages/CamelSeason/CamelSeason";
+import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
+import BestPhoto from "./Pages/BestPhoto/BestPhoto";
+import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
+import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
 
 // Layout with <Outlet />
 const MainLayout = () => {
@@ -46,6 +51,11 @@ const router = createBrowserRouter([
       { path: "regulations", element: <Regulations /> },
       { path: "Sword-of-points", element: <SwordOfPoints /> },
       { path: "about-us", element: <AboutsUsPage /> },
+      { path: "camel-of-the-season", element: <CamelSeason /> },
+      { path: "trainer-of-the-season", element: <TrainerSeason /> },
+      { path: "best-photo", element: <BestPhoto /> },
+      { path: "best-content-creator", element: <BestContentCreator /> },
+      { path: "best-media-coverage", element: <BestMediaCoverage /> },
       { path: "*", element: <NotFound /> },
     ],
   },
