@@ -105,7 +105,7 @@ const Header = () => {
       dropdown: true,
       subItems: [
         {
-          to: "Sword-of-points",
+          to: "/Sword-of-points",
           text: t("Sword Of Points"),
           icon: "lucide-sword",
         },
