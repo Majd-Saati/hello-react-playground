@@ -107,7 +107,7 @@ const Header = () => {
         {
           to: "Sword-of-points",
           text: t("Sword Of Points"),
-          icon: "fa fa-sword",
+          icon: "lucide-sword",
         },
         {
           text: t("hump peak"),
