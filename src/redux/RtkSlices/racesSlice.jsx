@@ -96,6 +96,14 @@ export const racesSlice = createApi({
       }),
       keepUnusedDataFor: 20,
     }),
+    getSwordOfSeason: builder.mutation({
+      query: ({ headers, season_id }) => ({
+        url: `/portal/saudi_sword_of_a_season?season_id=${season_id}`,
+        method: "GET",
+        headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
   }),
 });
 
@@ -112,4 +120,5 @@ export const {
   useGetAllSeasonsMutation,
   useGetTrainerOfSeasonMutation,
   useGetRiderOfSeasonMutation,
+  useGetSwordOfSeasonMutation,
 } = racesSlice;
