@@ -107,7 +107,7 @@ const Header = () => {
         {
           to: "Sword-of-points",
           text: t("Sword Of Points"),
-          icon: "fa fa-sword",
+          icon: "lucide-sword",
         },
         {
           text: t("hump peak"),
@@ -203,9 +203,10 @@ const Header = () => {
           PaperProps={{
             style: {
               backgroundColor: '#fff',
-              borderRadius: '8px',
+              borderRadius: '6px',
               boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
               marginTop: '8px',
+              padding: '0.5rem',
             }
           }}
         >
@@ -217,10 +218,16 @@ const Header = () => {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                padding: "8px 16px",
+                padding: "0.5rem 0.75rem",
+                fontSize: "14px",
+                fontWeight: 600,
+                borderRadius: "6px",
+                marginBottom: "0.2rem",
+                transition: "all 0.3s ease",
                 '&:hover': {
                   backgroundColor: 'var(--main-color)',
-                  color: '#fff'
+                  color: '#fff',
+                  transform: 'translateX(4px)'
                 }
               }}
             >

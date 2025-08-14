@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa';
+import { Sword } from 'lucide-react';
 import classes from './MegaMenu.module.css';
 
 const MegaMenu = ({ menuItems, isSmallScreen }) => {
@@ -117,27 +118,35 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
                                   </>
                                 ) : (
                                   <>
-                                    {subItem.to.startsWith('http') ? (
-                                      <a
-                                        href={subItem.to}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={classes.megaMenuLink}
-                                        onClick={handleMenuClose}
-                                      >
-                                        <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
-                                        <span>{subItem.text}</span>
-                                      </a>
-                                    ) : (
-                                      <NavLink
-                                        to={subItem.to}
-                                        className={classes.megaMenuLink}
-                                        onClick={handleMenuClose}
-                                      >
-                                        <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
-                                        <span>{subItem.text}</span>
-                                      </NavLink>
-                                    )}
+                                     {subItem.to.startsWith('http') ? (
+                                       <a
+                                         href={subItem.to}
+                                         target="_blank"
+                                         rel="noopener noreferrer"
+                                         className={classes.megaMenuLink}
+                                         onClick={handleMenuClose}
+                                       >
+                                         {subItem.icon === 'lucide-sword' ? (
+                                           <Sword className={classes.menuIcon} size={16} />
+                                         ) : (
+                                           <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
+                                         )}
+                                         <span>{subItem.text}</span>
+                                       </a>
+                                     ) : (
+                                       <NavLink
+                                         to={subItem.to}
+                                         className={classes.megaMenuLink}
+                                         onClick={handleMenuClose}
+                                       >
+                                         {subItem.icon === 'lucide-sword' ? (
+                                           <Sword className={classes.menuIcon} size={16} />
+                                         ) : (
+                                           <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
+                                         )}
+                                         <span>{subItem.text}</span>
+                                       </NavLink>
+                                     )}
                                   </>
                                 )}
                               </div>

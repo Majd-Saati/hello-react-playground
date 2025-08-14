@@ -166,6 +166,12 @@
   font-size: 1rem;
   width: 16px;
   text-align: center;
+  transition: color 0.3s ease;
+}
+
+.subMenuButton:hover .menuIcon,
+.megaMenuLink:hover .menuIcon {
+  color: #fff;
 }
 
 .subChevron {
@@ -198,9 +204,13 @@
 }
 
 .nestedMenuItem:hover {
-  background-color: rgba(var(--main-color-rgb), 0.1);
-  color: var(--main-color);
+  background-color: var(--main-color);
+  color: #fff;
   transform: translateX(4px);
+}
+
+.nestedMenuItem:hover .menuIcon {
+  color: #fff;
 }
 
 .nestedMenuItem .menuIcon {
