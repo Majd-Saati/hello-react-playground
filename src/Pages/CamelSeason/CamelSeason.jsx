@@ -157,6 +157,18 @@ const CamelSeason = () => {
                 control: (provided) => ({
                   ...provided,
                   minHeight: "40px",
+                  backgroundColor: "#fff",
+                  border: "1px solid #ccc",
+                }),
+                menu: (provided) => ({
+                  ...provided,
+                  backgroundColor: "#fff",
+                  zIndex: 9999,
+                }),
+                option: (provided, state) => ({
+                  ...provided,
+                  backgroundColor: state.isSelected ? "#038739" : state.isFocused ? "#f0f0f0" : "#fff",
+                  color: state.isSelected ? "#fff" : "#333",
                 }),
               }}
             />

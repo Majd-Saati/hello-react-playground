@@ -67,7 +67,7 @@ export const racesSlice = createApi({
     }),
     getPoints: builder.mutation({
       query: ({ headers }) => ({
-        url: `/portal/points`,
+        url: `/portal/sword_of_point`,
         headers: headers,
       }),
       keepUnusedDataFor: 20,
