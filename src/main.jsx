@@ -23,6 +23,7 @@ import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
 import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
+import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
 
 // Layout with <Outlet />
 const MainLayout = () => {
@@ -51,6 +52,8 @@ const router = createBrowserRouter([
       { path: "Sword-of-points", element: <SwordOfPoints /> },
       { path: "about-us", element: <AboutsUsPage /> },
       { path: "trainer-of-the-season", element: <TrainerSeason /> },
+      { path: "camel-of-the-season", element: <CamelSeason /> },
+      
       { path: "best-photo", element: <BestPhoto /> },
       { path: "best-content-creator", element: <BestContentCreator /> },
       { path: "best-media-coverage", element: <BestMediaCoverage /> },
