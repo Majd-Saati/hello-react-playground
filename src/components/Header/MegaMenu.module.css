@@ -89,13 +89,12 @@
   width: max-content;
   min-width: 300px;
   max-width: 600px;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  background: #ffffff;
   border-radius: 8px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
   z-index: 999999;
   animation: slideDown 0.3s ease-out;
-  backdrop-filter: blur(10px);
 }
 
 @keyframes slideDown {
@@ -111,6 +110,7 @@
 
 .megaMenuContent {
   padding: 1rem;
+  background: #ffffff;
 }
 
 .megaMenuGrid {
@@ -231,6 +231,15 @@
   transition: all 0.3s ease;
   border-radius: 4px;
   margin-bottom: 0.2rem;
+  text-align: start;
+  justify-content: flex-start;
+}
+
+/* RTL Support for nestedMenuItem */
+.nestedMenuItem:dir(rtl) {
+  flex-direction: row-reverse;
+  text-align: end;
+  justify-content: flex-end;
 }
 
 .nestedMenuItem:hover {
@@ -239,12 +248,55 @@
   transform: translateX(4px);
 }
 
+/* RTL hover effect */
+.nestedMenuItem:dir(rtl):hover {
+  transform: translateX(-4px);
+}
+
 .nestedMenuItem:hover .menuIcon {
   color: #fff;
 }
 
 .nestedMenuItem .menuIcon {
   font-size: 0.875rem;
+}
+
+/* Language menu item specific styling */
+.languageMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: #333;
+  background: none;
+  border: none;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  text-align: start;
+  justify-content: flex-start;
+}
+
+/* RTL Support for languageMenuItem */
+.languageMenuItem:dir(rtl) {
+  flex-direction: row-reverse;
+  text-align: end;
+  justify-content: flex-end;
+}
+
+.languageMenuItem:hover {
+  background-color: var(--main-color);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+/* RTL hover effect for language menu */
+.languageMenuItem:dir(rtl):hover {
+  transform: translateX(-4px);
 }
 
 /* Responsive breakpoints */

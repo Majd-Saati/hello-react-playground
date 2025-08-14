@@ -119,7 +119,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                   </>
                                 ) : subItem.isLanguageItem ? (
                                   <button
-                                    className={classes.megaMenuLink}
+                                    className={classes.languageMenuItem}
                                     onClick={() => {
                                       onLanguageChange({ code: subItem.code, name: subItem.text, country_code: subItem.country_code });
                                       handleMenuClose();
@@ -131,7 +131,6 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                       style={{
                                         width: "1.2em",
                                         height: "1.2em",
-                                        marginRight: "8px",
                                       }}
                                     />
                                     <span>{subItem.text}</span>
