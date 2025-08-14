@@ -110,7 +110,7 @@ const Header = () => {
           icon: "fa fa-trophy",
         },
         {
-          to: "/races/programme",
+          to: "#",
           text: t("hump peak"),
           icon: "fa fa-calendar-alt",
           items: [
@@ -118,7 +118,27 @@ const Header = () => {
               to: "Camel-of-the-season",
               text: t("Camel of the season"),
               icon: "fa fa-trophy",
-            }
+            },
+            {
+              to: "trainer-of-the-season",
+              text: t("Trainer of the Season"),
+              icon: "fa fa-trophy",
+            },
+            {
+              to: "best-Photo",
+              text: t("Best Photo"),
+              icon: "fa fa-trophy",
+            },
+            {
+              to: "best-content-creator",
+              text: t("Best Content Creator"),
+              icon: "fa fa-trophy",
+            },
+            {
+              to: "best-media-coverage",
+              text: t("Best media coverage"),
+              icon: "fa fa-trophy",
+            },
           ]
         },
       ],
@@ -153,7 +173,7 @@ const Header = () => {
   const desktopMenu = (
     <div className={classes.desktopMenu}>
       <MegaMenu menuItems={menuItems} isSmallScreen={isSmallScreen} />
-      
+
       {/* Language Selector Button */}
       <div className={classes.languageSelector}>
         <Button
@@ -195,8 +215,8 @@ const Header = () => {
               key={lang.name}
               value={lang.code}
               onClick={() => handleLanguageChange(lang)}
-              sx={{ 
-                display: "flex", 
+              sx={{
+                display: "flex",
                 alignItems: "center",
                 padding: "8px 16px",
                 '&:hover': {
@@ -226,7 +246,7 @@ const Header = () => {
   const mobileMenu = (
     <div className={classes.mobileMenuContent}>
       <MegaMenu menuItems={menuItems} isSmallScreen={isSmallScreen} />
-      
+
       {/* Mobile Language Selector */}
       <div className={classes.mobileLanguageSelector}>
         <Button
@@ -254,7 +274,7 @@ const Header = () => {
         <IconButton className={classes.burgerMenu} onClick={toggleMobileMenu}>
           <MenuIcon />
         </IconButton>
-        
+
         <div className={classes.links}>{desktopMenu}</div>
 
         <Drawer
