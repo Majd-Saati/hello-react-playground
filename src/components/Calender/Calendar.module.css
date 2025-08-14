@@ -1,0 +1,79 @@
+/* Calendar.module.css */
+.main {
+  position: relative;
+  padding-top: var(--main-padding-top);
+  padding-bottom: var(--main-padding-bottom);
+  background-color: var(--section-background);
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.react-calendar {
+  background-color: red !important;
+  border: none;
+  font-family: Arial, Helvetica, sans-serif;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.react-calendar__tile {
+  height: 100px;
+  position: relative;
+}
+
+.react-calendar__tile--now {
+  background: #e0f7fa !important;
+}
+
+.react-calendar__tile--active {
+  background: #4caf50 !important;
+  color: white;
+}
+
+.react-calendar__navigation button {
+  color: #4caf50;
+}
+
+.event {
+  background-color: var(--third-color);
+  border-radius: 5px;
+  padding: 5px;
+  /* position: absolute; */
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  /* color: red ; */
+}
+.dots {
+  position: absolute;
+  opacity: 75%;
+}
+
+.dotsUp {
+  top: 40px;
+  right: 0;
+}
+
+.dotsDown {
+  bottom: 40px;
+  left: 0;
+}
+@media (max-width: 900px) {
+  .dotsHolder {
+    display: none;
+  }
+}

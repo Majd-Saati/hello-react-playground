@@ -1,0 +1,111 @@
+/* Header.module.css */
+.main {
+  position: -webkit-sticky; /* For Safari */
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Ensures the header stays on top */
+  background-color: #191919; /* Your header background color */
+  transition: background-color 0.3s, box-shadow 0.3s;
+  
+}
+
+.scrolled {
+  background-color: rgba(
+    25,
+    25,
+    25,
+    0.9
+  ); /* Slightly transparent for scroll effect */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Stronger shadow when scrolled */
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 3em;
+}
+
+.logo img {
+  height: 47px;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.links ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links li {
+  margin-right: 20px;
+  white-space: nowrap;
+}
+
+.links a {
+  width: auto;
+  text-decoration: none; /* Ensure links are not underlined */
+  transition: color 0.3s, background-color 0.3s, transform 0.3s; /* Smooth transition for color, background, and transform */
+}
+
+.navLink:hover {
+  color: var(--main-color); /* Change color on hover */
+  transform: scale(1.05); /* Slightly enlarge the link on hover */
+}
+.languageDropdown {
+  width: 3cm;
+  text-align: end;
+}
+
+.links span,
+.mobileLinks span {
+  text-decoration: none;
+  font-family: "BoutrosART";
+  font-size: 16px;
+  font-weight: bold;
+  font-family: "Playwrite DE Grund", cursive !important ;
+
+}
+
+.activeLink {
+  color: var(--main-color);
+}
+.navLink {
+  text-transform: capitalize !important;
+  color: #fff !important;
+}
+.navLinkRacres {
+  color: #000 !important;
+}
+.burgerMenu {
+  display: none !important;
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+  .burgerMenu {
+    display: block !important;
+  }
+  .navLink {
+    text-transform: capitalize !important;
+    color: #000 !important;
+  }
+  .links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+}

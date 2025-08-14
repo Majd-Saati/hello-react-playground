@@ -1,0 +1,88 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { racesUrl } from "../../constans/url";
+
+export const racesSlice = createApi({
+  reducerPath: "racesSlice",
+  baseQuery: fetchBaseQuery({ baseUrl: racesUrl }),
+  keepUnusedDataFor: 2,
+  endpoints: (builder) => ({
+    getRaces: builder.mutation({
+      query: ({ headers }) => ({
+        url: `race/races`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+    getRace: builder.mutation({
+      query: ({id, headers }) => ({
+        url: `race/race/${id}`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+    getSex: builder.mutation({
+      query: ({ selectedRaceId, type, headers }) => ({
+        url: `race/round_camel_sex?race=${selectedRaceId}&type=${type}`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+    getAge: builder.mutation({
+      query: ({ selectedRaceId, type, sex, headers }) => ({
+        url: `/race/round_camel_age?race=${selectedRaceId}&type=${type}&sex=${sex}`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+
+    getRounds: builder.mutation({
+      query: ({ selectedRaceId, type, sex, age, headers }) => ({
+        url: `/race/portal_rounds?race=${selectedRaceId}&sex=${sex}&age=${age}&type=${type}`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+
+    getInfo: builder.mutation({
+      query: ({ headers }) => ({
+        url: `/portal/data`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+    getRuns: builder.mutation({
+      query: ({ id, headers }) => ({
+        url: `/race/rounds?race=${id}`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+    getWinners: builder.mutation({
+      query: ({ id, headers }) => ({
+        url: `/race/portal_winners?round=${id}`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+    getPoints: builder.mutation({
+      query: ({ headers }) => ({
+        url: `/portal/points`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
+  }),
+});
+
+export const {
+  useGetRacesMutation,
+  useGetSexMutation,
+  useGetAgeMutation,
+  useGetRoundsMutation,
+  useGetInfoMutation,
+  useGetRunsMutation,
+  useGetWinnersMutation,
+  useGetPointsMutation,
+  useGetRaceMutation
+} = racesSlice;

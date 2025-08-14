@@ -1,0 +1,64 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { Provider } from "react-redux";
+import store from "./redux/store.jsx";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import "./index.css";
+import "./localization/index.jsx";
+
+// Pages
+import Home from "./Pages/Home/Home";
+import ContactUs from "./Pages/ContactUs/ContactUs";
+import Races from "./Pages/Races/Races";
+import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
+import News from "./Pages/News/News";
+import Article from "./Pages/News/Article/Article";
+import Regulations from "./Pages/Regulations/Regulations";
+import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
+import NotFound from "./Pages/NotFound/NotFound";
+import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage.jsx";
+
+// Layout with <Outlet />
+const MainLayout = () => {
+  return (
+    <div>
+      {/* Header, Navbar, etc. */}
+      <Outlet />
+      {/* Footer */}
+    </div>
+  );
+};
+
+// Router configuration
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "contact", element: <ContactUs /> },
+      { path: "races/results", element: <Races /> },
+      { path: "races/programme", element: <RacesProgramme /> },
+      { path: "news", element: <News /> },
+      { path: "news/:articleId", element: <Article /> },
+      { path: "regulations", element: <Regulations /> },
+      { path: "Sword-of-points", element: <SwordOfPoints /> },
+      { path: "about-us", element: <AboutsUsPage /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+]);
+
+// Initialize AOS
+AOS.init({ once: true });
+
+// Mount React app
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
+  </React.StrictMode>
+);

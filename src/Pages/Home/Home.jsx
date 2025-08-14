@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+import useHeaders from "../../hooks/useHeaders";
+import {
+  useGetImagesMutation,
+  useGetServicesMutation,
+} from "../../redux/RtkSlices/servicesSlice";
+import AboutUs from "../../components/AboutUs/AboutUs";
+import LatestNews from "../News/LatestNews/LatestNews";
+import { useGetlatestNewsMutation } from "../../redux/RtkSlices/newsSlice";
+import ScrfServices from "../Services/scrfServices";
+import ImgCarousel from "../../components/ImageCarousel/ImgCarousel";
+import { useDispatch, useSelector } from "react-redux";
+import Calender from "../../components/Calender/Calender";
+import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
+import { setInfo, setServices } from "../../redux/RtkSlices/dataSlice";
+import Layout from "../../Layout/MainLayout";
+import { useGetInfoMutation } from "../../redux/RtkSlices/racesSlice";
+
+const Home = () => {
+  const headers = useHeaders();
+  const dispatch = useDispatch();
+  const [isDataFetched, setIsDataFetched] = useState(false);
+
+  const [getServices, { data, isLoading: isLoadingServices, status }] =
+    useGetServicesMutation();
+  const [getlatestNews, { data: latestNews, isLoading: isLoadingLatestNews }] =
+    useGetlatestNewsMutation();
+  const [getEvents, { data: events, isLoading: isLoadingEvents }] =
+    useGetlatestNewsMutation();
+  const [getInfo, { data: info, isLoading: isLoadingInfo,status:infoStatus }] =
+    useGetInfoMutation();
+  const [getImages, { data: sliderimgs, isLoading: isLoadingsliderimgs }] =
+    useGetImagesMutation();
+
+  const { services } = useSelector((state) => state.dataSlice);
+  useEffect(() => {
+    const fetchData = async () => {
+      await getServices({ headers: headers });
+      await getlatestNews({ headers: headers });
+      await getEvents({ headers: headers });
+      await getInfo({ headers: headers });
+      await getImages({ headers: headers });
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    if (status === "fulfilled") {
+      dispatch(setServices(data?.items));
+      setIsDataFetched(true);
+    }
+  }, [status, data, dispatch]);
+  useEffect(() => {
+    if (infoStatus === "fulfilled") {
+      const who = info?.items?.find((item) => item.title === "who are we");
+      const vision = info?.items?.find((item) => item.title === "vision");
+      const goal = info?.items?.find((item) => item.title === "goal");
+      const hours = info?.items?.find((item) => item.title === "business hour");
+      const address = info?.items?.find((item) => item.title === "address");
+      const numbers = info?.items?.find((item) => item.title === "contact number");
+
+      dispatch(setInfo({who,vision,goal, hours, address, numbers }));
+    }
+  }, [infoStatus, info, dispatch]);
+  let isPageLoading =
+    isLoadingServices ||
+    !isDataFetched ||
+    isLoadingLatestNews ||
+    isLoadingEvents ||
+    isLoadingInfo ||
+    isLoadingsliderimgs;
+
+  return isPageLoading ? (
+    <LogoSpinner />
+  ) : (
+    <Layout info={info}>
+      <ImgCarousel sliderimgs={sliderimgs} />
+      <ScrfServices services={services} />
+      <AboutUs info={info} />
+      <Calender events={events} />
+      <LatestNews latestNews={latestNews} />
+    </Layout>
+  );
+};
+
+export default Home;

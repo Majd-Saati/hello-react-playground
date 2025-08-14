@@ -1,0 +1,6 @@
+.main {
+
+    background-color: #f9f9f9; 
+    padding-top: var(--main-padding-top);
+    padding-bottom: var(--main-padding-bottom);
+  }

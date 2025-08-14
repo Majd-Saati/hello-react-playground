@@ -1,0 +1,30 @@
+import { Route, Routes } from "react-router-dom";
+import Home from "./Pages/Home/Home";
+import ContactUs from "./Pages/ContactUs/ContactUs";
+import Races from "./Pages/Races/Races";
+import News from "./Pages/News/News";
+import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
+import NotFound from "./Pages/NotFound/NotFound";
+import Article from "./Pages/News/Article/Article";
+import Regulations from "./Pages/Regulations/Regulations";
+import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
+import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage";
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/contact" element={<ContactUs />} />
+      <Route path="/races/results" element={<Races />} />
+      <Route path="/races/programme" element={<RacesProgramme />} />
+      <Route path="/news" element={<News />} />
+      <Route path="/news/:articleId" element={<Article />} />
+      <Route path="/regulations" element={<Regulations />} />
+      <Route path="/Sword-of-points" element={<SwordOfPoints />} />
+      <Route path="/about-us" element={<AboutsUsPage />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+};
+
+export default AppRoutes;
