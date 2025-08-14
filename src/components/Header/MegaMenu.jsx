@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import { ChevronDown } from "@mui/icons-material";
+import { ExpandMore } from "@mui/icons-material";
 
 const MegaMenu = ({ classes, t, dir = "ltr" }) => {
   const [activeMenu, setActiveMenu] = useState(null);
@@ -187,7 +187,7 @@ const MegaMenu = ({ classes, t, dir = "ltr" }) => {
               >
                 <button className={`mega-menu-button ${classes?.navLink}`}>
                   {item.label}
-                  <ChevronDown 
+                  <ExpandMore 
                     className={`mega-menu-chevron ${isActive ? 'rotated' : ''}`}
                     fontSize="small"
                   />
