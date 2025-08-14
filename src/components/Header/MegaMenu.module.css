@@ -1,0 +1,233 @@
+/* Mega Menu Styles */
+.mega-menu-container {
+  position: relative;
+  width: 100%;
+}
+
+.mega-menu-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-menu-trigger {
+  position: relative;
+}
+
+.mega-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.mega-menu-button:hover {
+  color: var(--main-color);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mega-menu-chevron {
+  transition: transform 0.3s ease;
+}
+
+.mega-menu-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.mega-menu-dropdown {
+  position: fixed;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  opacity: 1;
+  transform: translateY(0);
+  animation: megaMenuSlideDown 0.3s ease-out;
+  min-width: 400px;
+  max-width: 600px;
+}
+
+@keyframes megaMenuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-menu-content {
+  padding: 1.5rem;
+}
+
+.mega-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.mega-menu-item {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.mega-menu-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  text-decoration: none;
+  color: #333;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.mega-menu-link:hover {
+  background-color: #f8f9fa;
+  border-color: var(--main-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mega-menu-icon {
+  font-size: 1.5rem;
+  min-width: 2rem;
+  text-align: center;
+}
+
+.mega-menu-item-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.25rem 0;
+}
+
+.mega-menu-item-desc {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mega-menu-submenu {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
+}
+
+.mega-menu-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.mega-menu-subitems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-left: 3rem;
+}
+
+.mega-menu-subitem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #555;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mega-menu-subitem:hover {
+  background-color: #fff;
+  color: var(--main-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mega-menu-subicon {
+  font-size: 1rem;
+}
+
+.mega-menu-link-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: capitalize;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.mega-menu-link-item:hover {
+  color: var(--main-color);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mega-menu-link-item.cta-button {
+  background-color: var(--main-color);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+}
+
+.mega-menu-link-item.cta-button:hover {
+  background-color: #fff;
+  color: var(--main-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .mega-menu-nav {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .mega-menu-dropdown {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    animation: none;
+  }
+  
+  .mega-menu-subitems {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+  }
+  
+  .mega-menu-button,
+  .mega-menu-link-item {
+    color: #333;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
