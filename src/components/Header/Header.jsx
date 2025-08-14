@@ -20,8 +20,6 @@ import { useTranslation } from "react-i18next";
 import cookies from "js-cookie";
 import { MdOutlineLanguage } from "react-icons/md";
 import ReactCountryFlag from "react-country-flag";
-import NavMenu from "./NavMenu";
-import MegaMenu from "./MegaMenu";
 
 const Header = () => {
   const { t } = useTranslation();
@@ -365,22 +363,7 @@ const Header = () => {
         <IconButton className={classes.burgerMenu} onClick={toggleMobileMenu}>
           <MenuIcon />
         </IconButton>
-        <div className={classes.links}>
-          {isSmallScreen ? (
-            <NavMenu 
-              classes={classes} 
-              isSmallScreen={isSmallScreen} 
-              t={t} 
-              dir={currentLanguage?.dir || "ltr"} 
-            />
-          ) : (
-            <MegaMenu 
-              classes={classes} 
-              t={t} 
-              dir={currentLanguage?.dir || "ltr"} 
-            />
-          )}
-        </div>
+        <div className={classes.links}>{listItems}</div>
 
         <Drawer
           anchor="right"
@@ -388,14 +371,7 @@ const Header = () => {
           onClose={() => setMobileMenuOpen(false)}
           className={classes.drawer}
         >
-          <div className={classes.mobileLinks}>
-            <NavMenu 
-              classes={classes} 
-              isSmallScreen={true} 
-              t={t} 
-              dir={currentLanguage?.dir || "ltr"} 
-            />
-          </div>
+          <div className={classes.mobileLinks}>{listItems}</div>
         </Drawer>
       </div>
     </div>
