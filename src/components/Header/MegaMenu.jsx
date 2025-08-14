@@ -2,10 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa';
-import { Sword } from 'lucide-react';
+import { Sword, Globe } from 'lucide-react';
+import ReactCountryFlag from "react-country-flag";
 import classes from './MegaMenu.module.css';
 
-const MegaMenu = ({ menuItems, isSmallScreen }) => {
+const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
   const [openSubMenu, setOpenSubMenu] = useState(null);
@@ -116,6 +117,25 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
                                       </div>
                                     )}
                                   </>
+                                ) : subItem.isLanguageItem ? (
+                                  <button
+                                    className={classes.megaMenuLink}
+                                    onClick={() => {
+                                      onLanguageChange({ code: subItem.code, name: subItem.text, country_code: subItem.country_code });
+                                      handleMenuClose();
+                                    }}
+                                  >
+                                    <ReactCountryFlag
+                                      countryCode={subItem.country_code}
+                                      svg
+                                      style={{
+                                        width: "1.2em",
+                                        height: "1.2em",
+                                        marginRight: "8px",
+                                      }}
+                                    />
+                                    <span>{subItem.text}</span>
+                                  </button>
                                 ) : (
                                   <>
                                      {subItem.to.startsWith('http') ? (
@@ -157,7 +177,7 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
                     </div>
                   )}
                 </>
-              ) : (
+              ) : item.to ? (
                 <>
                   {item.to.startsWith('http') ? (
                     <a
@@ -179,7 +199,7 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
                     </NavLink>
                   )}
                 </>
-              )}
+              ) : null}
             </li>
           );
         })}

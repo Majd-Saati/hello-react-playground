@@ -163,6 +163,18 @@ const Header = () => {
     { to: "/regulations", text: t("Regulations") },
     { to: "/about-us", text: t("About Us") },
     {
+      text: t("Language"),
+      dropdown: true,
+      isLanguageMenu: true,
+      subItems: languages.map(lang => ({
+        code: lang.code,
+        text: lang.name,
+        country_code: lang.country_code,
+        icon: "fa fa-language",
+        isLanguageItem: true
+      }))
+    },
+    {
       to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
       text: t("Sign In"),
     },
@@ -171,112 +183,22 @@ const Header = () => {
   // Desktop menu component
   const desktopMenu = (
     <div className={classes.desktopMenu}>
-      <MegaMenu menuItems={menuItems} isSmallScreen={isSmallScreen} />
-
-      {/* Language Selector Button */}
-      <div className={classes.languageSelector}>
-        <Button
-          id="language-button"
-          aria-controls={languageMenuOpen ? "language-menu" : undefined}
-          aria-haspopup="true"
-          aria-expanded={languageMenuOpen ? "true" : undefined}
-          onClick={handleLanguageClick}
-          className={classes.languageButton}
-        >
-          <MdOutlineLanguage color="#fff" />
-        </Button>
-
-        {/* Language Menu */}
-        <Menu
-          id="language-menu"
-          anchorEl={anchorEl}
-          open={languageMenuOpen}
-          onClose={handleLanguageClose}
-          anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "center",
-          }}
-          transformOrigin={{
-            vertical: "top",
-            horizontal: "center",
-          }}
-          PaperProps={{
-            style: {
-              backgroundColor: '#fff',
-              borderRadius: '8px',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
-              border: '1px solid #e2e8f0',
-              marginTop: '8px',
-              padding: '0.75rem',
-              minWidth: '160px',
-              maxWidth: '200px',
-              width: 'auto',
-              zIndex: 9999
-            }
-          }}
-        >
-          {languages.map((lang) => (
-            <MenuItem
-              key={lang.name}
-              value={lang.code}
-              onClick={() => handleLanguageChange(lang)}
-              className={classes.megaMenuLink}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                padding: "0.75rem 1rem",
-                fontSize: "14px",
-                fontWeight: 500,
-                borderRadius: "8px",
-                marginBottom: "0.5rem",
-                color: "#1f2937",
-                transition: "all 0.3s ease",
-                '&:hover': {
-                  backgroundColor: 'var(--main-color)',
-                  color: '#fff',
-                  transform: 'translateX(4px)'
-                },
-                '&:last-child': {
-                  marginBottom: 0
-                }
-              }}
-            >
-              <ReactCountryFlag
-                countryCode={lang.country_code}
-                svg
-                style={{
-                  width: "1.2em",
-                  height: "1.2em",
-                  marginRight: "12px",
-                }}
-              />
-              {lang.name}
-            </MenuItem>
-          ))}
-        </Menu>
-      </div>
+      <MegaMenu 
+        menuItems={menuItems} 
+        isSmallScreen={isSmallScreen}
+        onLanguageChange={handleLanguageChange}
+      />
     </div>
   );
 
   // Mobile menu component
   const mobileMenu = (
     <div className={classes.mobileMenuContent}>
-      <MegaMenu menuItems={menuItems} isSmallScreen={isSmallScreen} />
-
-      {/* Mobile Language Selector */}
-      <div className={classes.mobileLanguageSelector}>
-        <Button
-          id="mobile-language-button"
-          aria-controls={languageMenuOpen ? "mobile-language-menu" : undefined}
-          aria-haspopup="true"
-          aria-expanded={languageMenuOpen ? "true" : undefined}
-          onClick={handleLanguageClick}
-          className={classes.mobileLanguageButton}
-        >
-          <MdOutlineLanguage color="#333" />
-          <span style={{ marginLeft: '8px', color: '#333' }}>Language</span>
-        </Button>
-      </div>
+      <MegaMenu 
+        menuItems={menuItems} 
+        isSmallScreen={isSmallScreen}
+        onLanguageChange={handleLanguageChange}
+      />
     </div>
   );
 
