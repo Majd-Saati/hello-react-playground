@@ -67,7 +67,21 @@ export const en = {
     "Sender_Email": "Sender Email",
     "PhoneNumber": "Phone Number",
     "Name":"Name",
-    "nationalNumber":"ID number"
+    "nationalNumber":"ID number",
+    "Rank": "Rank",
+    "Owner Name": "Owner Name",
+    "Country": "Country",
+    "Points": "Points",
+    "Camel of the Season": "Camel of the Season",
+    "Outstanding camels recognition by season": "Outstanding camels recognition by season",
+    "Select Season": "Select Season",
+    "Choose Season": "Choose Season",
+    "Trainer of the Season": "Trainer of the Season",
+    "Best Photo": "Best Photo",
+    "Best Content Creator": "Best Content Creator",
+    "Best media coverage": "Best media coverage",
+    "Failed to load seasons": "Failed to load seasons",
+    "Failed to load riders data": "Failed to load riders data"
 
   },
 };
@@ -234,7 +248,21 @@ export const ar = {
     "Appeal list (camels)":"لائحة الاستئناف ( الهجن )",
     "Code of Discipline and Ethics (Camels)":"لائحة الانضباط والأخلاق ( الهجن )",
     "Season Awards":"جوائز الموسم",
-    "hump peak":"ذروة سنام"
+    "hump peak":"ذروة سنام",
+    "Rank": "المركز",
+    "Owner Name": "اسم المالك",
+    "Country": "الدولة",
+    "Points": "النقاط",
+    "Camel of the Season": "جمل الموسم",
+    "Outstanding camels recognition by season": "تقدير الهجن المتميزة حسب الموسم",
+    "Select Season": "اختر الموسم",
+    "Choose Season": "اختر الموسم",
+    "Trainer of the Season": "مضمر الموسم",
+    "Best Photo": "أفضل صورة",
+    "Best Content Creator": "أفضل منشئ محتوى",
+    "Best media coverage": "أفضل تغطية إعلامية",
+    "Failed to load seasons": "فشل في تحميل المواسم",
+    "Failed to load riders data": "فشل في تحميل بيانات المتسابقين"
 
 
   },
