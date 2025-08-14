@@ -8,6 +8,7 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
   const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
   const [openSubMenu, setOpenSubMenu] = useState(null);
+  const [menuPosition, setMenuPosition] = useState({ left: 0 });
   const menuRefs = useRef({});
 
   useEffect(() => {
@@ -26,6 +27,9 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
 
   const handleMenuClick = (menuKey, event) => {
     event.preventDefault();
+    const rect = event.currentTarget.getBoundingClientRect();
+    setMenuPosition({ left: rect.left });
+    
     if (openMenu === menuKey) {
       setOpenMenu(null);
       setOpenSubMenu(null);
@@ -72,7 +76,10 @@ const MegaMenu = ({ menuItems, isSmallScreen }) => {
                   </button>
                   
                   {openMenu === menuKey && (
-                    <div className={classes.megaMenuDropdown}>
+                    <div 
+                      className={classes.megaMenuDropdown}
+                      style={{ left: `${menuPosition.left}px` }}
+                    >
                       <div className={classes.megaMenuContent}>
                         <div className={classes.megaMenuGrid}>
                           {item.subItems.map((subItem, subIndex) => {

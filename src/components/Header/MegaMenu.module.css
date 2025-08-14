@@ -80,8 +80,7 @@
 .megaMenuDropdown {
   position: fixed;
   top: var(--header-height, 60px);
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   width: max-content;
   min-width: 300px;
   max-width: 600px;
@@ -97,11 +96,11 @@
 @keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(-10px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
 }
 
