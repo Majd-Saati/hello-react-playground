@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Layout from "../../Layout/MainLayout";
 import Heading from "../../components/Heading/Heading";
 import { t } from "i18next";
-import { Grid, Box, Typography, CircularProgress } from "@mui/material";
+import { Grid, Box, Typography, CircularProgress, useTheme, useMediaQuery } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { useGetAllSeasonsMutation, useGetTrainerOfSeasonMutation } from "../../redux/RtkSlices/racesSlice";
 import useHeaders from "../../hooks/useHeaders";
@@ -11,11 +11,13 @@ import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
 import { useTranslation } from "react-i18next";
 import PortalRoundsTable from "../Races/PortalRoundsTable";
 import Select from "react-select";
-import bgRaces from "../../assets/images/bgRaces.webp";
+import classes from "./CamelSeason.module.css";
 
 const CamelSeason = () => {
   const headers = useHeaders();
   const dispatch = useDispatch();
+  const theme = useTheme();
+  const isLargeScreen = useMediaQuery(theme.breakpoints.up("lg"));
   const { i18n } = useTranslation();
   const isEn = i18n.language === "en";
 
@@ -103,6 +105,30 @@ const CamelSeason = () => {
     }))
   , [seasons, isEn]);
 
+  const customStyles = {
+    control: (provided) => ({
+      ...provided,
+      backgroundColor: "#fff",
+      border: "1px solid #ccc",
+      borderRadius: "5px",
+      minHeight: "40px",
+    }),
+    menu: (provided) => ({
+      ...provided,
+      backgroundColor: "#fff",
+      zIndex: 9999,
+    }),
+    option: (provided, state) => ({
+      ...provided,
+      backgroundColor: state.isSelected 
+        ? "#038739" 
+        : state.isFocused 
+        ? "#f0f0f0" 
+        : "#fff",
+      color: state.isSelected ? "#fff" : "#333",
+    }),
+  };
+
   const handleSeasonChange = (selectedOption) => {
     setSelectedSeason(selectedOption);
     setTrainersData([]); // Clear previous data
@@ -118,72 +144,53 @@ const CamelSeason = () => {
 
   return (
     <Layout>
-      <div
-        style={{
-          backgroundImage: `url(${bgRaces})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          position: "relative",
-        }}
-      >
-        <div
-          style={{
-            backgroundColor: "rgba(0, 0, 0, 0.6)",
-            padding: "20px",
-          }}
-        >
-          <Heading
-            title={t("Camel of the Season")}
-            subTitle={t("Outstanding camels recognition by season")}
-          />
+      <div className={classes.background}>
+        <div className={classes.overlay}>
+          <div data-aos="fade-up" data-aos-duration={1000}>
+            <div className={classes.searchHolder}>
+              <div className={classes.headerHolder}>
+                <h1>{t("Camel of the Season")}</h1>
+                <h4>{t("Outstanding camels recognition by season")}</h4>
+              </div>
+
+              <div className={classes.search}>
+                <Grid
+                  container
+                  spacing={isLargeScreen ? 3 : 2}
+                  style={{
+                    justifyContent: "center",
+                    alignItems: "center",
+                    width: "100%",
+                  }}
+                >
+                  <Grid item xs={6} lg={4}>
+                    <Typography variant="body2" className={classes.selectLabel}>
+                      {t("Select Season")}
+                    </Typography>
+                    <Select
+                      value={selectedSeason}
+                      onChange={handleSeasonChange}
+                      options={seasonsOptions}
+                      placeholder={t("Choose Season")}
+                      isLoading={seasonsLoading}
+                      isClearable={false}
+                      styles={customStyles}
+                    />
+                  </Grid>
+                </Grid>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
       <Box className="container" my={4}>
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={4}>
-            <Typography variant="h6" gutterBottom>
-              {t("Select Season")}
-            </Typography>
-            <Select
-              value={selectedSeason}
-              onChange={handleSeasonChange}
-              options={seasonsOptions}
-              placeholder={t("Choose Season")}
-              isLoading={seasonsLoading}
-              isClearable={false}
-              styles={{
-                control: (provided) => ({
-                  ...provided,
-                  minHeight: "40px",
-                  backgroundColor: "#fff",
-                  border: "1px solid #ccc",
-                }),
-                menu: (provided) => ({
-                  ...provided,
-                  backgroundColor: "#fff",
-                  zIndex: 9999,
-                }),
-                option: (provided, state) => ({
-                  ...provided,
-                  backgroundColor: state.isSelected ? "#038739" : state.isFocused ? "#f0f0f0" : "#fff",
-                  color: state.isSelected ? "#fff" : "#333",
-                }),
-              }}
-            />
-          </Grid>
-        </Grid>
-
-        <Box mt={4}>
-          {trainersLoading ? (
-            <Box display="flex" justifyContent="center" p={4}>
-              <CircularProgress />
-            </Box>
-          ) : (
-            <PortalRoundsTable columns={columns} data={trainersData} />
-          )}
-        </Box>
+        {trainersLoading ? (
+          <Box display="flex" justifyContent="center" p={4}>
+            <CircularProgress />
+          </Box>
+        ) : (
+          <PortalRoundsTable columns={columns} data={trainersData} />
+        )}
       </Box>
     </Layout>
   );
