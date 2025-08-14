@@ -22,7 +22,7 @@ import MegaMenu from "./MegaMenu";
 const Header = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("xl")); // Changed to xl for better responsiveness
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("md")); // Changed back to md for mobile menu
 
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -208,11 +208,17 @@ const Header = () => {
           <img src={logo} alt="Logo" />
         </NavLink>
 
-        <IconButton className={classes.burgerMenu} onClick={toggleMobileMenu}>
+        <IconButton 
+          className={classes.burgerMenu} 
+          onClick={toggleMobileMenu}
+          style={{ display: isSmallScreen ? 'block' : 'none' }}
+        >
           <MenuIcon />
         </IconButton>
 
-        <div className={classes.links}>{desktopMenu}</div>
+        <div className={classes.links} style={{ display: isSmallScreen ? 'none' : 'flex' }}>
+          {desktopMenu}
+        </div>
 
         <Drawer
           anchor="right"
@@ -223,11 +229,22 @@ const Header = () => {
             style: {
               width: '100%',
               maxWidth: '400px',
-              backgroundColor: '#fff'
+              backgroundColor: '#fff',
+              padding: 0
             }
           }}
         >
-          <div className={classes.mobileLinks}>{mobileMenu}</div>
+          <div 
+            className={classes.mobileLinks}
+            style={{ 
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column'
+            }}
+          >
+            {mobileMenu}
+          </div>
         </Drawer>
       </div>
     </div>

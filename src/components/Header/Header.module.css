@@ -83,24 +83,21 @@
 }
 
 .mobileMenuContent {
-  padding: 1rem 0;
+  padding: 0;
   width: 100%;
+  background: #fff;
+  min-height: 100vh;
 }
 
-.mobileLanguageSelector {
-  margin: 1rem;
-  border-top: 1px solid #eee;
-  padding-top: 1rem;
+.drawer {
+  z-index: 999999 !important;
 }
 
-.mobileLanguageButton {
-  width: 100% !important;
-  justify-content: flex-start !important;
-  padding: 1rem !important;
-  text-transform: none !important;
-  color: #333 !important;
-  border-radius: 8px !important;
-  background-color: #f8f9fa !important;
+.mobileLinks {
+  width: 100%;
+  background: #fff;
+  min-height: 100vh;
+  overflow-y: auto;
 }
 
 .links ul {

@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FaChevronDown, FaChevronRight } from 'react-icons/fa';
-import { Sword, Globe } from 'lucide-react';
+import { FaChevronDown, FaChevronRight, FaChevronUp } from 'react-icons/fa';
+import { Sword, Globe, ChevronDown, ChevronUp } from 'lucide-react';
 import ReactCountryFlag from "react-country-flag";
 import classes from './MegaMenu.module.css';
 
@@ -72,9 +72,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                     aria-expanded={openMenu === menuKey}
                   >
                     <span>{item.text}</span>
-                    <FaChevronDown 
-                      className={`${classes.chevron} ${openMenu === menuKey ? classes.chevronUp : ''}`}
-                    />
+                    {openMenu === menuKey ? (
+                      <ChevronUp className={classes.chevron} size={14} />
+                    ) : (
+                      <ChevronDown className={classes.chevron} size={14} />
+                    )}
                   </button>
                   
                   {openMenu === menuKey && (
@@ -94,12 +96,14 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                     <button
                                       className={`${classes.subMenuButton} ${openSubMenu === subMenuKey ? classes.active : ''}`}
                                       onClick={(e) => handleSubMenuClick(subMenuKey, e)}
-                                    >
-                                      <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
-                                      <span>{subItem.text}</span>
-                                      <FaChevronRight 
-                                        className={`${classes.subChevron} ${openSubMenu === subMenuKey ? classes.subChevronDown : ''}`}
-                                      />
+                                      >
+                                        <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
+                                        <span>{subItem.text}</span>
+                                        {openSubMenu === subMenuKey ? (
+                                          <ChevronUp className={classes.subChevron} size={12} />
+                                        ) : (
+                                          <ChevronDown className={classes.subChevron} size={12} />
+                                        )}
                                     </button>
                                     {openSubMenu === subMenuKey && (
                                       <div className={classes.subMenuDropdown}>
