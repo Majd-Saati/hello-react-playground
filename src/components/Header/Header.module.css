@@ -31,8 +31,18 @@
   overflow: hidden;
 }
 
+.logo {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
 .logo img {
   height: 47px;
+  display: block;
 }
 
 .links {
