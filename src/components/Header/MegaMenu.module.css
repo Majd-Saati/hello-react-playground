@@ -78,8 +78,8 @@
 }
 
 .megaMenuDropdown {
-  position: absolute;
-  top: 100%;
+  position: fixed;
+  top: var(--header-height, 60px);
   left: 50%;
   transform: translateX(-50%);
   width: max-content;

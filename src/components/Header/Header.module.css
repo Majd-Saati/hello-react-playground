@@ -1,5 +1,6 @@
 /* Header.module.css */
 .main {
+  --header-height: 60px;
   position: -webkit-sticky; /* For Safari */
   position: sticky;
   top: 0;
