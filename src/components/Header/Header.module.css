@@ -141,7 +141,7 @@
 }
 
 /* Show mobile menu on medium screens and below */
-@media (max-width: 960px) {
+@media (max-width: 1200px) {
   .burgerMenu {
     display: block !important;
   }
@@ -150,6 +150,12 @@
     display: none;
   }
   
+  .nav {
+    padding: 0.5em 1rem;
+  }
+}
+
+@media (max-width: 960px) {
   .nav {
     padding: 0.5em 1rem;
   }

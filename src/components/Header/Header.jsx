@@ -22,7 +22,7 @@ import MegaMenu from "./MegaMenu";
 const Header = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("md")); // Show mobile menu on medium and smaller screens
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("xl")); // Changed to xl for better responsiveness
 
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -80,7 +80,6 @@ const Header = () => {
 
   // Menu items data
   const menuItems = [
-    { to: "/", text: t("Home") },
     { to: "/contact", text: t("Contact") },
     {
       to: "/races",
@@ -205,9 +204,9 @@ const Header = () => {
   return (
     <div className={`${classes.main} ${scrolled ? classes.scrolled : ""}`}>
       <div className={classes.nav}>
-        <div className={classes.logo}>
+        <NavLink to="/" className={classes.logo}>
           <img src={logo} alt="Logo" />
-        </div>
+        </NavLink>
 
         <IconButton className={classes.burgerMenu} onClick={toggleMobileMenu}>
           <MenuIcon />
