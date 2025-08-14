@@ -9,6 +9,7 @@ import Article from "./Pages/News/Article/Article";
 import Regulations from "./Pages/Regulations/Regulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
 import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage";
+import CamelSeason from "./Pages/CamelSeason/CamelSeason";
 
 const AppRoutes = () => {
   return (
@@ -22,6 +23,7 @@ const AppRoutes = () => {
       <Route path="/regulations" element={<Regulations />} />
       <Route path="/Sword-of-points" element={<SwordOfPoints />} />
       <Route path="/about-us" element={<AboutsUsPage />} />
+      <Route path="/camel-of-the-season" element={<CamelSeason />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

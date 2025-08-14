@@ -114,7 +114,7 @@ const Header = () => {
           icon: "fa fa-mountain",
           items: [
             {
-              to: "/Camel-of-the-season",
+              to: "/camel-of-the-season",
               text: t("Camel of the season"),
               icon: "fa fa-crown",
             },
