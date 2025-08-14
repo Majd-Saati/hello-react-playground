@@ -18,11 +18,21 @@ const dirAwareIcons = { ltr: <ChevronRight fontSize="small" />, rtl: <ChevronLef
 
 const anchorFor = (dir, level) => ({
   anchorOrigin: level === 0
-    ? { vertical: "bottom", horizontal: "left" }
+    ? { vertical: "bottom", horizontal: "center" }
     : { vertical: "top", horizontal: dir === "rtl" ? "left" : "right" },
   transformOrigin: level === 0
-    ? { vertical: "top", horizontal: "left" }
+    ? { vertical: "top", horizontal: "center" }
     : { vertical: "top", horizontal: dir === "rtl" ? "right" : "left" },
+  MenuListProps: {
+    sx: {
+      backgroundColor: level === 0 ? "#fff" : "#f8f9fa",
+      border: "1px solid #e0e0e0",
+      borderRadius: "8px",
+      boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+      minWidth: level === 0 ? "200px" : "180px",
+      zIndex: 9999,
+    }
+  }
 });
 
 // ---- Recursive renderer
@@ -45,6 +55,15 @@ function RenderMenuItems({
             onClick={(e) => openMenu(item.key, e.currentTarget)}
             className={classes?.navLinkRacres}
             dense
+            sx={{
+              padding: "12px 16px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              "&:hover": {
+                backgroundColor: "#f5f5f5",
+              }
+            }}
           >
             {item.icon && (
               <i
@@ -63,6 +82,17 @@ function RenderMenuItems({
             onClose={() => closeMenu(item.key)}
             {...anchorFor(dir, level)}
             disableAutoFocusItem
+            sx={{
+              "& .MuiPaper-root": {
+                backgroundColor: "#fff",
+                border: "1px solid #e0e0e0",
+                borderRadius: "8px",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                minWidth: "200px",
+                zIndex: 9999,
+                marginTop: level === 0 ? "4px" : "0",
+              }
+            }}
           >
             <RenderMenuItems
               items={item.items || []}
@@ -103,6 +133,12 @@ function RenderMenuItems({
           rel="noopener noreferrer"
           onClick={closeAll}
           dense
+          sx={{
+            padding: "12px 16px",
+            "&:hover": {
+              backgroundColor: "#f5f5f5",
+            }
+          }}
         >
           {content}
         </MenuItem>
@@ -116,6 +152,12 @@ function RenderMenuItems({
         to={item.to}
         onClick={closeAll}
         dense
+        sx={{
+          padding: "12px 16px",
+          "&:hover": {
+            backgroundColor: "#f5f5f5",
+          }
+        }}
       >
         {content}
       </MenuItem>
@@ -270,6 +312,17 @@ export default function NavMenu({
                 open={open}
                 onClose={() => closeMenu(item.key)}
                 {...anchorFor(dir, 0)}
+                sx={{
+                  "& .MuiPaper-root": {
+                    backgroundColor: "#fff",
+                    border: "1px solid #e0e0e0",
+                    borderRadius: "8px",
+                    boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+                    minWidth: "220px",
+                    zIndex: 9999,
+                    marginTop: "8px",
+                  }
+                }}
               >
                 <RenderMenuItems
                   items={item.items || []}
