@@ -9,11 +9,10 @@ import Article from "./Pages/News/Article/Article";
 import Regulations from "./Pages/Regulations/Regulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
 import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage";
-import CamelSeason from "./Pages/CamelSeason/CamelSeason";
-import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
 import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
+import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
 
 const AppRoutes = () => {
   return (
@@ -27,7 +26,6 @@ const AppRoutes = () => {
       <Route path="/regulations" element={<Regulations />} />
       <Route path="/Sword-of-points" element={<SwordOfPoints />} />
       <Route path="/about-us" element={<AboutsUsPage />} />
-      <Route path="/camel-of-the-season" element={<CamelSeason />} />
       <Route path="/trainer-of-the-season" element={<TrainerSeason />} />
       <Route path="/best-photo" element={<BestPhoto />} />
       <Route path="/best-content-creator" element={<BestContentCreator />} />
