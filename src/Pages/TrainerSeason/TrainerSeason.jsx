@@ -106,12 +106,16 @@ const TrainerSeason = () => {
   , [seasons, isEn]);
 
   const customStyles = {
-    control: (provided) => ({
+    control: (provided, state) => ({
       ...provided,
       backgroundColor: "#fff",
-      border: "1px solid #ccc",
+      border: state.isFocused ? "2px solid #038739" : "1px solid #ccc",
       borderRadius: "5px",
       minHeight: "40px",
+      boxShadow: state.isFocused ? "0 0 0 1px #038739" : "none",
+      '&:hover': {
+        borderColor: "#038739"
+      }
     }),
     menu: (provided) => ({
       ...provided,
@@ -123,7 +127,7 @@ const TrainerSeason = () => {
       backgroundColor: state.isSelected 
         ? "#038739" 
         : state.isFocused 
-        ? "#f0f0f0" 
+        ? "#f0f8f0" 
         : "#fff",
       color: state.isSelected ? "#fff" : "#333",
     }),
@@ -186,7 +190,7 @@ const TrainerSeason = () => {
       <Box className="container" my={4}>
         {trainersLoading ? (
           <Box display="flex" justifyContent="center" p={4}>
-            <CircularProgress />
+            <CircularProgress style={{ color: '#038739' }} />
           </Box>
         ) : (
           <PortalRoundsTable columns={columns} data={trainersData} />

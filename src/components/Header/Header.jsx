@@ -201,19 +201,16 @@ const Header = () => {
             horizontal: "center",
           }}
           PaperProps={{
-            className: classes.megaMenuDropdown,
             style: {
-              position: 'absolute',
-              top: '100%',
-              left: 0,
-              right: 0,
               backgroundColor: '#fff',
-              borderRadius: '0 0 12px 12px',
+              borderRadius: '8px',
               boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
               border: '1px solid #e2e8f0',
-              marginTop: '0',
-              padding: '1rem',
-              minWidth: '200px',
+              marginTop: '8px',
+              padding: '0.75rem',
+              minWidth: '160px',
+              maxWidth: '200px',
+              width: 'auto',
               zIndex: 9999
             }
           }}
