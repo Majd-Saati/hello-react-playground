@@ -90,7 +90,7 @@ const Header = () => {
         {
           to: "/races/results",
           text: t("Races Results"),
-          icon: "fa fa-trophy",
+          icon: "fa fa-flag-checkered",
         },
         {
           to: "/races/programme",
@@ -107,37 +107,36 @@ const Header = () => {
         {
           to: "Sword-of-points",
           text: t("Sword Of Points"),
-          icon: "fa fa-trophy",
+          icon: "fa fa-sword",
         },
         {
-          to: "#",
           text: t("hump peak"),
-          icon: "fa fa-calendar-alt",
+          icon: "fa fa-mountain",
           items: [
             {
-              to: "Camel-of-the-season",
+              to: "/Camel-of-the-season",
               text: t("Camel of the season"),
-              icon: "fa fa-trophy",
+              icon: "fa fa-crown",
             },
             {
-              to: "trainer-of-the-season",
+              to: "/trainer-of-the-season",
               text: t("Trainer of the Season"),
-              icon: "fa fa-trophy",
+              icon: "fa fa-user-tie",
             },
             {
-              to: "best-Photo",
+              to: "/best-Photo",
               text: t("Best Photo"),
-              icon: "fa fa-trophy",
+              icon: "fa fa-camera",
             },
             {
-              to: "best-content-creator",
+              to: "/best-content-creator",
               text: t("Best Content Creator"),
-              icon: "fa fa-trophy",
+              icon: "fa fa-video",
             },
             {
-              to: "best-media-coverage",
+              to: "/best-media-coverage",
               text: t("Best media coverage"),
-              icon: "fa fa-trophy",
+              icon: "fa fa-newspaper",
             },
           ]
         },
@@ -151,7 +150,7 @@ const Header = () => {
         {
           to: "https://scrf.sa/مسابقة-الاتحاد-السعودي-للهجن/نتائج-السباق",
           text: t("Races Results"),
-          icon: "fa fa-trophy",
+          icon: "fa fa-flag-checkered",
         },
         {
           to: "https://scrf.sa/مسابقة-الاتحاد-السعودي-للهجن/برنامج-المسابقة",
