@@ -13,6 +13,7 @@ import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
 import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
+import CamelSeason from "./Pages/CamelSeason/CamelSeason";
 
 const AppRoutes = () => {
   return (
@@ -27,6 +28,7 @@ const AppRoutes = () => {
       <Route path="/Sword-of-points" element={<SwordOfPoints />} />
       <Route path="/about-us" element={<AboutsUsPage />} />
       <Route path="/trainer-of-the-season" element={<TrainerSeason />} />
+      <Route path="/camel-of-the-season" element={<CamelSeason />} />
       <Route path="/best-photo" element={<BestPhoto />} />
       <Route path="/best-content-creator" element={<BestContentCreator />} />
       <Route path="/best-media-coverage" element={<BestMediaCoverage />} />

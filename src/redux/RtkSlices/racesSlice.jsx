@@ -88,6 +88,14 @@ export const racesSlice = createApi({
       }),
       keepUnusedDataFor: 20,
     }),
+    getRiderOfSeason: builder.mutation({
+      query: ({ headers, season_id }) => ({
+        url: `/portal/rider_of_a_season?season_id=${season_id}`,
+        method: "GET",
+        headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
   }),
 });
 
@@ -103,4 +111,5 @@ export const {
   useGetRaceMutation,
   useGetAllSeasonsMutation,
   useGetTrainerOfSeasonMutation,
+  useGetRiderOfSeasonMutation,
 } = racesSlice;
