@@ -89,7 +89,7 @@
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  z-index: 1001;
+  z-index: 9999;
   animation: slideDown 0.3s ease-out;
   backdrop-filter: blur(10px);
 }
@@ -206,6 +206,35 @@
 
 .nestedMenuItem .menuIcon {
   font-size: 0.875rem;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+  .menuList {
+    gap: 0.5rem;
+  }
+  
+  .menuButton,
+  .menuLink {
+    padding: 0.4rem 0.6rem;
+    font-size: 13px;
+  }
+  
+  .signInButton {
+    padding: 0.4rem 0.8rem !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .menuList {
+    gap: 0.25rem;
+  }
+  
+  .menuButton,
+  .menuLink {
+    padding: 0.3rem 0.5rem;
+    font-size: 12px;
+  }
 }
 
 /* Mobile responsiveness */
