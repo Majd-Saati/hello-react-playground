@@ -20,15 +20,11 @@
   gap: 0.8em;
 }
 .image {
-  width: 100%;
-  max-width: 800px;
-  height: 400px;
-  object-fit: cover;
+  width: 20%;
   display: block;
   margin: auto;
-  margin-bottom: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+  margin-bottom: 20px;
 }
 
 .content {
