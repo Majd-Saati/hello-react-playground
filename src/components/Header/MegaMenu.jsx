@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { FaChevronDown, FaChevronRight, FaChevronUp } from 'react-icons/fa';
 import { Sword, Globe, ChevronDown, ChevronUp } from 'lucide-react';
 import ReactCountryFlag from "react-country-flag";
-import RegisterInstitutionModal from '../RegisterInstitutionModal/RegisterInstitutionModal';
 import classes from './MegaMenu.module.css';
 
 const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
@@ -12,7 +11,6 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   const [openMenu, setOpenMenu] = useState(null);
   const [openSubMenu, setOpenSubMenu] = useState(null);
   const [menuPosition, setMenuPosition] = useState({ left: 0 });
-  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
   const menuRefs = useRef({});
 
   useEffect(() => {
@@ -54,14 +52,8 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
     setOpenSubMenu(null);
   };
 
-  const handleRegisterClick = () => {
-    setIsRegisterModalOpen(true);
-    handleMenuClose();
-  };
-
   return (
-    <>
-      <nav className={classes.megaMenu}>
+    <nav className={classes.megaMenu}>
       <ul className={classes.menuList}>
         {menuItems.map((item, index) => {
           const menuKey = `menu-${index}`;
@@ -188,13 +180,6 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                     </div>
                   )}
                 </>
-              ) : item.isButton ? (
-                <button
-                  className={`${classes.menuButton} ${classes.registerButton}`}
-                  onClick={handleRegisterClick}
-                >
-                  {item.text}
-                </button>
               ) : item.to ? (
                 <>
                   {item.to.startsWith('http') ? (
@@ -223,12 +208,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
         })}
       </ul>
     </nav>
-    
-    <RegisterInstitutionModal
-      open={isRegisterModalOpen}
-      onClose={() => setIsRegisterModalOpen(false)}
-    />
-  </>
-);
+  );
+};
 
 export default MegaMenu;

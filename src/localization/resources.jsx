@@ -82,63 +82,7 @@ export const en = {
     "Best media coverage": "Best media coverage",
     "Failed to load seasons": "Failed to load seasons",
     "Failed to load riders data": "Failed to load riders data",
-    
-    // Register Institution Modal
-    "Register Institution": "Register Institution",
-    "Register Your Institution": "Register Your Institution",
-    "Join the Saudi Camel Racing Federation network": "Join the Saudi Camel Racing Federation network",
-    "Institution Details": "Institution Details",
-    "Contact Information": "Contact Information",
-    "Services Offered": "Services Offered",
-    "Institution Name": "Institution Name",
-    "Institution Type": "Institution Type",
-    "Contact Person Name": "Contact Person Name",
-    "Phone Number": "Phone Number",
-    "Address": "Address",
-    "Website (Optional)": "Website (Optional)",
-    "Description (Optional)": "Description (Optional)",
-    "Tell us more about your institution and its specialties...": "Tell us more about your institution and its specialties...",
-    "Select the services your institution provides": "Select the services your institution provides",
-    "Cancel": "Cancel",
-    "Submit Registration": "Submit Registration",
-    "Submitting...": "Submitting...",
-    
-    // Institution Types
-    "Racing Club": "Racing Club",
-    "Training Center": "Training Center",
-    "Breeding Farm": "Breeding Farm",
-    "Veterinary Clinic": "Veterinary Clinic",
-    "Equipment Supplier": "Equipment Supplier",
-    "Other": "Other",
-    
-    // Services
-    "Camel Training": "Camel Training",
-    "Veterinary Services": "Veterinary Services",
-    "Breeding Services": "Breeding Services",
-    "Equipment Supply": "Equipment Supply",
-    "Transportation": "Transportation",
-    "Feed Supply": "Feed Supply",
-    "Consulting": "Consulting",
-    
-    // Validation Messages
-    "Institution name is required": "Institution name is required",
-    "Institution name must be at least 2 characters": "Institution name must be at least 2 characters",
-    "Contact person name is required": "Contact person name is required",
-    "Contact person name must be at least 2 characters": "Contact person name must be at least 2 characters",
-    "Please enter a valid email address": "Please enter a valid email address",
-    "Email is required": "Email is required",
-    "Phone number is required": "Phone number is required",
-    "Please enter a valid phone number": "Please enter a valid phone number",
-    "Address is required": "Address is required",
-    "Address must be at least 10 characters": "Address must be at least 10 characters",
-    "Please select institution type": "Please select institution type",
-    "Description must be less than 500 characters": "Description must be less than 500 characters",
-    "Please enter a valid website URL": "Please enter a valid website URL",
-    
-    // Success/Error Messages
-    "Registration submitted successfully! We will review your application and contact you soon.": "Registration submitted successfully! We will review your application and contact you soon.",
-    "There was an error submitting your registration. Please try again.": "There was an error submitting your registration. Please try again.",
-    "Close": "Close"
+    "No description available": "No description available"
 
   },
 };
@@ -306,7 +250,6 @@ export const ar = {
     "Code of Discipline and Ethics (Camels)":"لائحة الانضباط والأخلاق ( الهجن )",
     "Season Awards":"جوائز الموسم",
     "hump peak":"ذروة سنام",
-    "Rank": "المركز",
     "Owner Name": "اسم المالك",
     "Country": "الدولة",
     "Points": "النقاط",
@@ -320,64 +263,6 @@ export const ar = {
     "Best media coverage": "أفضل تغطية إعلامية",
     "Failed to load seasons": "فشل في تحميل المواسم",
     "Failed to load riders data": "فشل في تحميل بيانات المتسابقين",
-    
-    // Register Institution Modal
-    "Register Institution": "تسجيل مؤسسة",
-    "Register Your Institution": "سجل مؤسستك",
-    "Join the Saudi Camel Racing Federation network": "انضم إلى شبكة الاتحاد السعودي لسباقات الهجن",
-    "Institution Details": "تفاصيل المؤسسة",
-    "Contact Information": "معلومات الاتصال",
-    "Services Offered": "الخدمات المقدمة",
-    "Institution Name": "اسم المؤسسة",
-    "Institution Type": "نوع المؤسسة",
-    "Contact Person Name": "اسم الشخص المسؤول",
-    "Phone Number": "رقم الهاتف",
-    "Address": "العنوان",
-    "Website (Optional)": "الموقع الإلكتروني (اختياري)",
-    "Description (Optional)": "الوصف (اختياري)",
-    "Tell us more about your institution and its specialties...": "أخبرنا المزيد عن مؤسستك وتخصصاتها...",
-    "Select the services your institution provides": "اختر الخدمات التي تقدمها مؤسستك",
-    "Cancel": "إلغاء",
-    "Submit Registration": "إرسال التسجيل",
-    "Submitting...": "جاري الإرسال...",
-    
-    // Institution Types
-    "Racing Club": "نادي سباقات",
-    "Training Center": "مركز تدريب",
-    "Breeding Farm": "مزرعة تربية",
-    "Veterinary Clinic": "عيادة بيطرية",
-    "Equipment Supplier": "مورد معدات",
-    "Other": "أخرى",
-    
-    // Services
-    "Camel Training": "تدريب الهجن",
-    "Veterinary Services": "الخدمات البيطرية",
-    "Breeding Services": "خدمات التربية",
-    "Equipment Supply": "توريد المعدات",
-    "Transportation": "النقل",
-    "Feed Supply": "توريد الأعلاف",
-    "Consulting": "الاستشارات",
-    
-    // Validation Messages
-    "Institution name is required": "اسم المؤسسة مطلوب",
-    "Institution name must be at least 2 characters": "اسم المؤسسة يجب أن يكون أكثر من حرفين",
-    "Contact person name is required": "اسم الشخص المسؤول مطلوب",
-    "Contact person name must be at least 2 characters": "اسم الشخص المسؤول يجب أن يكون أكثر من حرفين",
-    "Please enter a valid email address": "يرجى إدخال عنوان بريد إلكتروني صحيح",
-    "Email is required": "البريد الإلكتروني مطلوب",
-    "Phone number is required": "رقم الهاتف مطلوب",
-    "Please enter a valid phone number": "يرجى إدخال رقم هاتف صحيح",
-    "Address is required": "العنوان مطلوب",
-    "Address must be at least 10 characters": "العنوان يجب أن يكون أكثر من 10 أحرف",
-    "Please select institution type": "يرجى اختيار نوع المؤسسة",
-    "Description must be less than 500 characters": "الوصف يجب أن يكون أقل من 500 حرف",
-    "Please enter a valid website URL": "يرجى إدخال رابط موقع إلكتروني صحيح",
-    
-    // Success/Error Messages
-    "Registration submitted successfully! We will review your application and contact you soon.": "تم إرسال التسجيل بنجاح! سنراجع طلبك ونتواصل معك قريباً.",
-    "There was an error submitting your registration. Please try again.": "حدث خطأ في إرسال التسجيل. يرجى المحاولة مرة أخرى.",
-    "Close": "إغلاق"
-
-
+    "No description available": "لا يوجد وصف متاح"
   },
 };

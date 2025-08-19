@@ -125,12 +125,6 @@ const Header = () => {
       text: t("Sign In"),
     },
     {
-      text: t("Register Institution"),
-      isButton: true,
-      variant: "contained",
-      color: "primary",
-    },
-    {
       text: t("Language"),
       dropdown: true,
       isLanguageMenu: true,
