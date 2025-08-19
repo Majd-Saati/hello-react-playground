@@ -1,0 +1,290 @@
+.dialogTitle {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.95));
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: clamp(1.5rem, 4vw, 2rem) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.titleIcon {
+  background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color)));
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.closeButton {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-radius: 12px !important;
+  width: 44px !important;
+  height: 44px !important;
+  transition: all 0.3s ease !important;
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+  color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.progressBar {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-radius: 24px 24px 0 0 !important;
+}
+
+.dialogContent {
+  padding: clamp(1.5rem, 4vw, 2rem) !important;
+  background: transparent;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.dialogContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dialogContent::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.dialogContent::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color)));
+  border-radius: 4px;
+}
+
+.dialogContent::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, hsl(var(--sec-color)), hsl(var(--main-color)));
+}
+
+.alert {
+  margin-bottom: 2rem !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600 !important;
+  color: rgba(0, 0, 0, 0.8) !important;
+  margin-bottom: 1rem !important;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.sectionIcon {
+  color: hsl(var(--main-color)) !important;
+  font-size: 1.25rem !important;
+}
+
+.inputIcon {
+  color: hsl(var(--main-color)) !important;
+  margin-right: 0.75rem !important;
+  font-size: 1.125rem !important;
+}
+
+.servicesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.serviceChip {
+  transition: all 0.3s ease !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+}
+
+.serviceChip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dialogActions {
+  padding: clamp(1.5rem, 4vw, 2rem) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.95));
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  gap: 1rem !important;
+  justify-content: flex-end !important;
+}
+
+.submitButton {
+  background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color))) !important;
+  color: white !important;
+  min-width: 160px;
+  position: relative;
+  overflow: hidden;
+}
+
+.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.submitButton:hover::before {
+  left: 100%;
+}
+
+.submitButton:disabled {
+  background: rgba(0, 0, 0, 0.12) !important;
+  color: rgba(0, 0, 0, 0.26) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dialogTitle {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .closeButton {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+  
+  .servicesContainer {
+    gap: 0.5rem;
+  }
+  
+  .serviceChip {
+    font-size: 0.875rem !important;
+  }
+  
+  .dialogActions {
+    flex-direction: column-reverse;
+    gap: 0.75rem !important;
+  }
+  
+  .dialogActions button {
+    width: 100%;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dialogTitle {
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.98));
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .closeButton {
+    background: rgba(30, 30, 30, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  .closeButton:hover {
+    background: rgba(40, 40, 40, 0.95) !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  .sectionTitle {
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .dialogActions {
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.98));
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Animation for form fields */
+.dialogContent .MuiTextField-root {
+  animation: fadeInUp 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.dialogContent .MuiTextField-root:nth-child(1) { animation-delay: 0.1s; }
+.dialogContent .MuiTextField-root:nth-child(2) { animation-delay: 0.2s; }
+.dialogContent .MuiTextField-root:nth-child(3) { animation-delay: 0.3s; }
+.dialogContent .MuiTextField-root:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus states */
+.dialogContent .MuiTextField-root:focus-within {
+  z-index: 1;
+  position: relative;
+}
+
+/* Loading state */
+.dialogContent.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Success animation */
+.alert.success {
+  animation: success 0.5s ease-out;
+}
+
+@keyframes success {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

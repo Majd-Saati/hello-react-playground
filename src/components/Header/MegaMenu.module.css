@@ -459,3 +459,54 @@
     gap: 1rem;
   }
 }
+
+/* Register Button Styling */
+.registerButton {
+  background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color))) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.registerButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.registerButton:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+.registerButton:hover::before {
+  left: 100%;
+}
+
+.registerButton:active {
+  transform: translateY(0) !important;
+  transition: transform 0.1s !important;
+}
+
+/* Mobile register button */
+@media (max-width: 1024px) {
+  .registerButton {
+    width: 100% !important;
+    margin-top: 1rem !important;
+    padding: 1rem 1.5rem !important;
+    font-size: 16px !important;
+  }
+}
