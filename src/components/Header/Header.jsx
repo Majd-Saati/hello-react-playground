@@ -80,6 +80,7 @@ const Header = () => {
 
   // Menu items data
   const menuItems = [
+    { to: "/", text: t("Home") },
     { to: "/contact", text: t("Contact") },
     {
       to: "/races",
@@ -95,49 +96,6 @@ const Header = () => {
           to: "/races/programme",
           text: t("Races Programme"),
           icon: "fa fa-calendar-alt",
-        },
-      ],
-    },
-    {
-      to: "/races",
-      text: t("Season Awards"),
-      dropdown: true,
-      subItems: [
-        {
-          to: "/Sword-of-points",
-          text: t("Sword Of Points"),
-          icon: "lucide-sword",
-        },
-        {
-          text: t("hump peak"),
-          icon: "fa fa-mountain",
-          items: [
-            {
-              to: "/camel-of-the-season",
-              text: t("Camel of the season"),
-              icon: "fa fa-crown",
-            },
-            {
-              to: "/trainer-of-the-season",
-              text: t("Trainer of the Season"),
-              icon: "fa fa-user-tie",
-            },
-            {
-              to: "/best-Photo",
-              text: t("Best Photo"),
-              icon: "fa fa-camera",
-            },
-            {
-              to: "/best-content-creator",
-              text: t("Best Content Creator"),
-              icon: "fa fa-video",
-            },
-            {
-              to: "/best-media-coverage",
-              text: t("Best media coverage"),
-              icon: "fa fa-newspaper",
-            },
-          ]
         },
       ],
     },
@@ -160,7 +118,12 @@ const Header = () => {
     },
     { to: "/news", text: t("News") },
     { to: "/regulations", text: t("Regulations") },
+    { to: "/Sword-of-points", text: t("Sword Of Points") },
     { to: "/about-us", text: t("About Us") },
+    {
+      to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
+      text: t("Sign In"),
+    },
     {
       text: t("Language"),
       dropdown: true,
@@ -172,10 +135,6 @@ const Header = () => {
         icon: "fa fa-language",
         isLanguageItem: true
       }))
-    },
-    {
-      to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
-      text: t("Sign In"),
     },
   ];
 
