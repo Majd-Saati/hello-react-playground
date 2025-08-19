@@ -14,17 +14,10 @@ export const servicesSlice = createApi({
       }),
       keepUnusedDataFor: 20,
     }),
-    getEvents: builder.mutation({
-      query: ({ headers }) => ({
-        url: ``,
-        headers: headers,
-      }),
-      keepUnusedDataFor: 20,
-    }),
- 
+
     getImages: builder.mutation({
       query: ({ headers }) => ({
-        url: ``,
+        url: `sliders`,
         headers: headers,
       }),
       keepUnusedDataFor: 20,
@@ -34,4 +27,4 @@ export const servicesSlice = createApi({
   }),
 });
 
-export const { useGetServicesMutation, useGetEventsMutation  ,useGetImagesMutation} = servicesSlice;
+export const { useGetServicesMutation, useGetImagesMutation } = servicesSlice;

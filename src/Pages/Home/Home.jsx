@@ -26,8 +26,6 @@ const Home = () => {
     useGetServicesMutation();
   const [getlatestNews, { data: latestNews, isLoading: isLoadingLatestNews }] =
     useGetlatestNewsMutation();
-  const [getEvents, { data: events, isLoading: isLoadingEvents }] =
-    useGetlatestNewsMutation();
   const [getInfo, { data: info, isLoading: isLoadingInfo,status:infoStatus }] =
     useGetInfoMutation();
   const [getImages, { data: sliderimgs, isLoading: isLoadingsliderimgs }] =
@@ -36,14 +34,13 @@ const Home = () => {
   const { services } = useSelector((state) => state.dataSlice);
   useEffect(() => {
     const fetchData = async () => {
-      await getServices({ headers: headers });
-      await getlatestNews({ headers: headers });
-      await getEvents({ headers: headers });
-      await getInfo({ headers: headers });
-      await getImages({ headers: headers });
+      await getServices({ headers });
+      await getlatestNews({ headers });
+      await getInfo({ headers });
+      await getImages({ headers });
     };
     fetchData();
-  }, []);
+  }, [getServices, getlatestNews, getInfo, getImages, headers]);
 
   useEffect(() => {
     if (status === "fulfilled") {
@@ -69,7 +66,6 @@ const Home = () => {
     isLoadingServices ||
     !isDataFetched ||
     isLoadingLatestNews ||
-    isLoadingEvents ||
     isLoadingInfo ||
     isLoadingsliderimgs;
 
@@ -81,7 +77,7 @@ const Home = () => {
           <ImgCarousel sliderimgs={sliderimgs} />
           <ScrfServices services={services} />
           <AboutUs info={info} />
-          <Calender events={events} />
+          <Calender events={latestNews} />
           <LatestNews latestNews={latestNews} />
         </Layout>
       )}
