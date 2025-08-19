@@ -3,31 +3,42 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh; /* Full viewport height */
-    width: 100vw; /* Full viewport width */
+    height: 100vh;
+    width: 100vw;
     position: fixed;
     top: 0;
     left: 0;
-  }
+    background: linear-gradient(135deg, #038739 0%, #66df98 100%);
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+}
   
-  /* Logo styles */
-  .mylogo {
-    animation: spin 2s linear infinite, growShrink 2s linear infinite;
-    width: 100px; /* Adjust size as needed */
-    height: 100px; /* Adjust size as needed */
-  }
+.center-container.fadeOut {
+    opacity: 0;
+    visibility: hidden;
+}
 
-@keyframes spin {
-    0% {
-      transform: scale(1);
-      opacity: 1;
+/* Logo styles */
+.mylogo {
+    animation: logoBreath 2s ease-in-out infinite;
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.3));
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes logoBreath {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
     }
     50% {
-      transform: scale(1.5);
-      opacity: 0.5;
+        transform: scale(1.1);
+        opacity: 1;
     }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
+}

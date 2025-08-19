@@ -70,16 +70,19 @@ const Home = () => {
     isLoadingInfo ||
     isLoadingsliderimgs;
 
-  return isPageLoading ? (
-    <LogoSpinner />
-  ) : (
-    <Layout info={info}>
-      <ImgCarousel sliderimgs={sliderimgs} />
-      <ScrfServices services={services} />
-      <AboutUs info={info} />
-      <Calender events={events} />
-      <LatestNews latestNews={latestNews} />
-    </Layout>
+  return (
+    <>
+      <LogoSpinner isVisible={isPageLoading} />
+      {!isPageLoading && (
+        <Layout info={info}>
+          <ImgCarousel sliderimgs={sliderimgs} />
+          <ScrfServices services={services} />
+          <AboutUs info={info} />
+          <Calender events={events} />
+          <LatestNews latestNews={latestNews} />
+        </Layout>
+      )}
+    </>
   );
 };
 
