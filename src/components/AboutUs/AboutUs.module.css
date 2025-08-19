@@ -1,31 +1,60 @@
+
 .main {
-  background-color: #f9f9f9; /* Light background color for better readability */
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   padding-top: var(--main-padding-top);
   padding-bottom: var(--main-padding-bottom);
+  position: relative;
 }
+
+.main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(3, 135, 57, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(192, 211, 147, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
 .imageContainer {
   text-align: center;
+  padding: 1rem;
+  position: relative;
 }
+
 .imageContainer img {
-  width: 75%;
+  width: clamp(250px, 75%, 500px);
   height: auto;
-  /* border-radius: 15px; */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow */
-  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease; /* Smooth transition for hover effect */
-  filter: brightness(1.04) contrast(1.1) saturate(1.2); /* Adjust the image filter properties */
+  border-radius: 20px;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.15),
+    0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(1.05) contrast(1.1) saturate(1.1);
+  border: 3px solid rgba(255, 255, 255, 0.8);
 }
 
 .imageContainer img:hover {
-  transform: scale(1.05); /* Slight zoom effect on hover */
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
-  /* filter: brightness(1.2) contrast(1.3) saturate(1.7);  */
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.2),
+    0 15px 30px rgba(0, 0, 0, 0.1);
+  filter: brightness(1.1) contrast(1.2) saturate(1.2);
 }
 
 .textContainer {
   position: relative;
-  padding: 1rem;
-  color: white; /* Ensures the text is readable on the background */
-  z-index: 1; /* Ensure content is above the pseudo-element */
+  padding: clamp(1rem, 3vw, 2rem);
+  color: white;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .textContainer::before {
@@ -36,44 +65,144 @@
   width: 100%;
   height: 100%;
   background-image: url("../../assets/images/logo_new.png");
-
-  background-size: 75%; /* Ensures the background covers the entire container */
-  background-position: center; /* Centers the background image */
-  background-repeat: no-repeat; /* Prevents the background image from repeating */
-  opacity: 0.05; /* Adjusts the opacity of the background image */
-  border-radius: 10px;
-  z-index: -1; /* Places the pseudo-element behind the content */
+  background-size: clamp(200px, 60%, 400px);
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.03;
+  border-radius: 20px;
+  z-index: -1;
 }
 
 .textContainer p {
-  line-height: 2.4; /* Improved readability with line height */
+  line-height: clamp(1.6, 2vw, 2.2);
   margin: 0;
-  font-size: 1rem; /* Adjust font size as needed */
+  font-size: clamp(0.875rem, 1.8vw, 1.125rem);
   color: var(--sec-color);
+  font-weight: 400;
+  text-align: justify;
+  hyphens: auto;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 1rem;
-  }
-  .textContainer {
-    padding: 0.5rem;
-  }
-}
 .title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
   color: #333;
-  margin: 16px 0;
+  margin: clamp(1rem, 2vw, 2rem) 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(3, 135, 57, 0.1);
 }
 
 .icon {
-  color: var(--main-color); /* Primary color */
-  font-size: 1.5rem;
+  color: var(--main-color);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  filter: drop-shadow(0 2px 4px rgba(3, 135, 57, 0.2));
 }
 
 .text {
-  font-weight: bold;
-  font-size: 1.25rem;
+  font-weight: 700;
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  color: var(--main-color);
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Design Enhancements */
+@media (max-width: 1024px) {
+  .main {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  
+  .textContainer {
+    margin-top: 2rem;
+  }
+  
+  .imageContainer img {
+    width: clamp(200px, 80%, 400px);
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 2rem 0;
+  }
+  
+  .textContainer {
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  
+  .textContainer p {
+    text-align: left;
+    line-height: 1.8;
+  }
+  
+  .title {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  
+  .imageContainer {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 1.5rem 0;
+  }
+  
+  .textContainer {
+    padding: 1rem;
+    border-radius: 15px;
+  }
+  
+  .textContainer::before {
+    background-size: clamp(150px, 50%, 250px);
+  }
+  
+  .imageContainer img {
+    width: clamp(180px, 90%, 300px);
+    border-radius: 15px;
+  }
+  
+  .title {
+    margin: 1rem 0;
+  }
+}
+
+/* Animation improvements */
+@media (prefers-reduced-motion: no-preference) {
+  .textContainer {
+    animation: slideInUp 0.8s ease-out;
+  }
+  
+  .imageContainer img {
+    animation: fadeInScale 0.8s ease-out;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

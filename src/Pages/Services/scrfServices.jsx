@@ -1,3 +1,4 @@
+
 /* eslint-disable react/prop-types */
 import { useTranslation } from "react-i18next";
 import Heading from "../../components/Heading/Heading";
@@ -13,7 +14,7 @@ const ScrfServices = ({ services }) => {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [serviceInfo, setServiceInfo] = useState({});
-  const [showAll, setShowAll] = useState(false); // State to toggle display
+  const [showAll, setShowAll] = useState(false);
 
   const transformedServices = services?.map((service) => {
     if (i18n.language === "en") {
@@ -38,38 +39,38 @@ const ScrfServices = ({ services }) => {
   });
 
   const getIconClassFromUrl = (url) => {
-    if (!url) return "fas fa-question-circle"; // Default icon if URL is invalid
+    if (!url) return "fas fa-question-circle";
 
     try {
       const urlObj = new URL(url);
-      const iconName = urlObj.pathname.split("/").pop(); // Extract icon name
-      const style = urlObj.searchParams.get("s") || "solid"; // Extract style
+      const iconName = urlObj.pathname.split("/").pop();
+      const style = urlObj.searchParams.get("s") || "solid";
 
       let styleClass;
       switch (style) {
         case "solid":
-          styleClass = "fas"; // For solid style
+          styleClass = "fas";
           break;
         case "regular":
-          styleClass = "far"; // For regular style
+          styleClass = "far";
           break;
         case "light":
-          styleClass = "fal"; // For light style
+          styleClass = "fal";
           break;
         case "duotone":
-          styleClass = "fad"; // For duotone style
+          styleClass = "fad";
           break;
         case "brands":
-          styleClass = "fab"; // For brand icons
+          styleClass = "fab";
           break;
         default:
-          styleClass = "fas"; // Default to solid
+          styleClass = "fas";
       }
 
       return `${styleClass} fa-${iconName}`;
     } catch (e) {
       console.error(`Invalid URL: ${url}`, e);
-      return "fas fa-question-circle"; // Default icon if URL parsing fails
+      return "fas fa-question-circle";
     }
   };
 
@@ -78,7 +79,6 @@ const ScrfServices = ({ services }) => {
     return <i className={iconClass}></i>;
   };
 
-  // Handle toggling
   const handleToggle = () => {
     setShowAll(!showAll);
   };
@@ -95,57 +95,66 @@ const ScrfServices = ({ services }) => {
             ?.slice(0, showAll ? undefined : 4)
             .map((service, index) => (
               <div
-                className={`${styles.box} `}
+                className={`${styles.box} ${styles.enhancedCard}`}
                 key={index}
                 data-aos="zoom-in-up"
                 data-aos-duration={dataAosDuration}
               >
-                <h3>{service.title}</h3>
-                <ServiceIcon iconUrl={service?.icon} />
-                <div className={styles.info}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.iconWrapper}>
+                    <ServiceIcon iconUrl={service?.icon} />
+                  </div>
+                </div>
+                <div className={styles.cardContent}>
+                  <h3 className={styles.serviceTitle}>{service.title}</h3>
+                  <p className={styles.serviceDescription}>
+                    {service.description?.length > 100 
+                      ? `${service.description.substring(0, 100)}...` 
+                      : service.description}
+                  </p>
+                </div>
+                <div className={`${styles.info} ${styles.enhancedInfo}`}>
                   <a
                     onClick={() => {
                       setOpen(true);
                       setServiceInfo(service);
                     }}
+                    className={styles.detailsLink}
                   >
                     {t("Details")}
                   </a>
                 </div>
                 {service.is_enabled === "N" && (
                   <div className={styles.overlay}>
-                    {t("This Service is not available now")}
+                    <div className={styles.overlayContent}>
+                      <i className="fas fa-clock"></i>
+                      <p>{t("This Service is not available now")}</p>
+                    </div>
                   </div>
                 )}
               </div>
             ))}
         </div>
-        <Button
-          data-aos="zoom-in-up"
-          data-aos-duration={dataAosDuration}
-          style={{
-            background: "var(--main-color)",
-            color: "#fff",
-            margin: "2em auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "0.5em", // Space between icon and text
-          }}
-          onClick={handleToggle}
-        >
-          {showAll ? (
-            <>
-              <FaArrowUp />
-              {t("Show Less")}
-            </>
-          ) : (
-            <>
-              <FaArrowDown />
-              {t("Show All")}
-            </>
-          )}
-        </Button>
+        <div className={styles.buttonContainer}>
+          <Button
+            data-aos="zoom-in-up"
+            data-aos-duration={dataAosDuration}
+            className={styles.toggleButton}
+            onClick={handleToggle}
+          >
+            {showAll ? (
+              <>
+                <FaArrowUp />
+                <span>{t("Show Less")}</span>
+              </>
+            ) : (
+              <>
+                <FaArrowDown />
+                <span>{t("Show All")}</span>
+              </>
+            )}
+          </Button>
+        </div>
       </div>
       <InfoDialog setOpen={setOpen} open={open} serviceInfo={serviceInfo} />
     </div>

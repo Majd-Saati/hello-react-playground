@@ -1,10 +1,7 @@
+
 :root {
-  /* font-family: BoutrosART, Inter, system-ui, Avenir, Helvetica, Arial,
-    sans-serif; */
   line-height: 1.5;
   font-weight: 400;
-  /* font-family: "Ubuntu", sans-serif; */
-
   font-family: "Playwrite DE Grund", cursive;
   font-optical-sizing: auto;
   font-style: normal;
@@ -16,11 +13,23 @@
   --section-background: #ececec;
   --main-padding-top: 60px;
   --main-padding-bottom: 60px;
-  /* --third-color: #b38b65;
-  --fourth-color: "#D39E95"; */
-  /* --section-padding: 50px; */
-  /* --mobile-section-padding: 40px 50px; */
   --transform-time: 0.3s;
+
+  /* Responsive spacing variables */
+  --spacing-xs: clamp(0.5rem, 1vw, 1rem);
+  --spacing-sm: clamp(0.75rem, 1.5vw, 1.5rem);
+  --spacing-md: clamp(1rem, 2vw, 2rem);
+  --spacing-lg: clamp(1.5rem, 3vw, 3rem);
+  --spacing-xl: clamp(2rem, 4vw, 4rem);
+
+  /* Responsive font sizes */
+  --text-xs: clamp(0.75rem, 2vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 2.2vw, 1rem);
+  --text-base: clamp(1rem, 2.5vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 2.8vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 3vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 4vw, 2rem);
+  --text-3xl: clamp(2rem, 5vw, 3rem);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -28,40 +37,115 @@
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
 }
+
 a {
   color: black;
   text-decoration: none;
 }
+
 ul {
   list-style: none;
 }
+
 body,
 h1,
 h2,
 h3,
 p {
-  font-family: "Playwrite DE Grund", cursive !important ;
+  font-family: "Playwrite DE Grund", cursive !important;
 }
 
+/* Responsive text utilities */
+.text-responsive-xs { font-size: var(--text-xs); }
+.text-responsive-sm { font-size: var(--text-sm); }
+.text-responsive-base { font-size: var(--text-base); }
+.text-responsive-lg { font-size: var(--text-lg); }
+.text-responsive-xl { font-size: var(--text-xl); }
+.text-responsive-2xl { font-size: var(--text-2xl); }
+.text-responsive-3xl { font-size: var(--text-3xl); }
+
+/* Responsive spacing utilities */
+.spacing-xs { margin: var(--spacing-xs); }
+.spacing-sm { margin: var(--spacing-sm); }
+.spacing-md { margin: var(--spacing-md); }
+.spacing-lg { margin: var(--spacing-lg); }
+.spacing-xl { margin: var(--spacing-xl); }
+
 .container {
-  width: 90%;
+  width: min(90%, 1200px);
   margin: 0 auto;
+  padding: 0 var(--spacing-xs);
 }
+
 body {
   margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
+
+/* Improved responsive breakpoints */
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+    padding: 0 0.75rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .container {
+    width: 92%;
+    padding: 0 1rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    width: 90%;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
 ._links_1e0vd_67 li {
   white-space: nowrap;
 }
+
 .css-1wc848c-MuiFormHelperText-root.Mui-error {
   color: darkred;
   display: flex;
 }
+
 .react-calendar {
   width: 100%;
-  /* background-color: red !important; */
   border: none;
   font-family: Arial, Helvetica, sans-serif;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+/* Selection styles */
+::selection {
+  background: var(--main-color);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--main-color);
+  color: white;
 }
