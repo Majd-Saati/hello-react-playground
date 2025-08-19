@@ -21,30 +21,43 @@ const Article = () => {
   return (
     <Layout>
       <div className={classes.article}>
-        {" "}
-        <img
-          className={classes.image}
-          decoding="async"
-          src={article.img}
-          alt={article.title}
-        />
         <div className="container">
-          <h1 className={classes.title}> {article.title}</h1>
-          <div className={classes.infoHolder}>
-            {/* <p className={classes.info}>
-              {" "}
-              <FiUser size={26} />
-              {article.author_name}
-            </p> */}
-            <p className={classes.info}>
-              {" "}
-              <CgCalendarDates size={26} />
-              {article.publish_date}
-            </p>
-          </div>
+          <article className={classes.articleContainer}>
+            <img
+              className={classes.image}
+              decoding="async"
+              src={article.img}
+              alt={article.title}
+              loading="lazy"
+            />
+            
+            <div className={classes.contentBody}>
+              <h1 className={classes.title}>{article.title}</h1>
+              
+              <div className={classes.infoHolder}>
+                {article.author_name && (
+                  <div className={classes.info}>
+                    <FiUser size={20} />
+                    <span>{article.author_name}</span>
+                  </div>
+                )}
+                <div className={classes.info}>
+                  <CgCalendarDates size={20} />
+                  <span>{article.publish_date}</span>
+                </div>
+              </div>
 
-          <p className={classes.content}>{article.content}</p>
-          {/* <p className={classes.description}>{article.description}</p> */}
+              <div className={classes.content}>
+                {article.content}
+              </div>
+              
+              {article.description && (
+                <div className={classes.description}>
+                  {article.description}
+                </div>
+              )}
+            </div>
+          </article>
         </div>
       </div>
     </Layout>
