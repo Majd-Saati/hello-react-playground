@@ -5,6 +5,7 @@ import { FaChevronDown, FaChevronRight, FaChevronUp } from 'react-icons/fa';
 import { Sword, Globe, ChevronDown, ChevronUp } from 'lucide-react';
 import ReactCountryFlag from "react-country-flag";
 import classes from './MegaMenu.module.css';
+import cookies from "js-cookie";
 
 const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   const { t } = useTranslation();
@@ -12,6 +13,13 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   const [openSubMenu, setOpenSubMenu] = useState(null);
   const [menuPosition, setMenuPosition] = useState({ left: 0 });
   const menuRefs = useRef({});
+
+  // Get current language to determine RTL
+  const currentLanguageCode = cookies.get("i18next") || "en";
+  const isRTL = currentLanguageCode === "ar";
+
+  // Reverse menu items order for RTL
+  const displayMenuItems = isRTL ? [...menuItems].reverse() : menuItems;
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -55,7 +63,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   return (
     <nav className={classes.megaMenu}>
       <ul className={classes.menuList}>
-        {menuItems.map((item, index) => {
+        {displayMenuItems.map((item, index) => {
           const menuKey = `menu-${index}`;
           
           return (
