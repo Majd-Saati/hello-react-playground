@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import useHeaders from "../../hooks/useHeaders";
 import {
   useGetImagesMutation,
@@ -21,6 +21,7 @@ const Home = () => {
   const dispatch = useDispatch();
   const [isDataFetched, setIsDataFetched] = useState(false);
   const [showContent, setShowContent] = useState(false);
+  const hasFetchedData = useRef(false);
 
   const [getServices, { data, isLoading: isLoadingServices, status }] =
     useGetServicesMutation();
@@ -33,7 +34,10 @@ const Home = () => {
 
   const { services } = useSelector((state) => state.dataSlice);
   useEffect(() => {
+    if (hasFetchedData.current) return; // Prevent duplicate calls
+    
     const fetchData = async () => {
+      hasFetchedData.current = true;
       await getServices({ headers });
       await getlatestNews({ headers });
       await getInfo({ headers });
