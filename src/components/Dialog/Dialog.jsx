@@ -28,15 +28,15 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 // Styled Dialog component with modern design
 const StyledDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialog-paper': {
-    background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.98) 100%)',
+    background: 'rgba(255, 255, 255, 0.95)',
     backdropFilter: 'blur(20px)',
-    borderRadius: '24px',
-    border: '1px solid rgba(255, 255, 255, 0.2)',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-    maxWidth: '600px',
-    width: '100%',
-    margin: '16px',
-    overflow: 'visible',
+    borderRadius: '20px',
+    border: '1px solid rgba(255, 255, 255, 0.3)',
+    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2)',
+    maxWidth: '520px',
+    width: '90%',
+    margin: '20px',
+    overflow: 'hidden',
     position: 'relative',
   },
   '& .MuiDialog-paper::before': {
@@ -45,9 +45,12 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
     top: 0,
     left: 0,
     right: 0,
-    height: '4px',
+    height: '3px',
     background: 'linear-gradient(90deg, hsl(var(--main-color)), hsl(var(--sec-color)))',
-    borderRadius: '24px 24px 0 0',
+  },
+  '& .MuiBackdrop-root': {
+    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    backdropFilter: 'blur(8px)',
   },
 }));
 
