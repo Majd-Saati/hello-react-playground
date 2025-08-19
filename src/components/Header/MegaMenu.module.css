@@ -13,9 +13,10 @@
   gap: 0.75rem;
 }
 
-/* RTL Support */
+/* RTL Support - Reverse the order of menu items */
 .menuList:dir(rtl) {
   flex-direction: row-reverse;
+  justify-content: flex-start;
 }
 
 .menuItem {
