@@ -89,6 +89,7 @@ const Footer = () => {
               )}
             </p>
           </div>
+          
           <div className={styles.box}>
             <ul className={styles.links}>
               {importantLinks.map((text, index) => (
@@ -97,7 +98,20 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+            <div className={styles.galleryGrid}>
+              {galleryImages.map((image, index) => (
+                <img
+                  key={index}
+                  className={styles.footerGalleryimg}
+                  decoding="async"
+                  loading="lazy"
+                  src={image}
+                  alt={`Gallery image ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
+
           <div className={styles.box}>
             {[
               {
@@ -135,21 +149,6 @@ const Footer = () => {
                 <div className={styles.info}>{text}</div>
               </div>
             ))}
-          </div>
-
-          <div className={styles.box}>
-            <div className={styles.galleryGrid}>
-              {galleryImages.map((image, index) => (
-                <img
-                  key={index}
-                  className={styles.footerGalleryimg}
-                  decoding="async"
-                  loading="lazy"
-                  src={image}
-                  alt={`Gallery image ${index + 1}`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>
