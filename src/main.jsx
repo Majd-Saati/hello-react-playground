@@ -2,7 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import { Provider } from "react-redux";
-import store from "./redux/store.jsx";
+import { PersistGate } from "redux-persist/integration/react";
+import store, { persistor } from "./redux/store.jsx";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "./index.css";
@@ -69,7 +70,9 @@ AOS.init({ once: true });
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <PersistGate loading={null} persistor={persistor}>
+        <RouterProvider router={router} />
+      </PersistGate>
     </Provider>
   </React.StrictMode>
 );

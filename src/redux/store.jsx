@@ -23,7 +23,11 @@ const store = configureStore({
     dataSlice: persistedDataReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
+      },
+    }).concat(
       servicesSlice.middleware,
       newsSlice.middleware,
       racesSlice.middleware
