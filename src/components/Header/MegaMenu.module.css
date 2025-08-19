@@ -13,9 +13,9 @@
   gap: 0.75rem;
 }
 
-/* RTL Support - Menu items are reversed in JavaScript, not CSS */
+/* RTL Support - Let natural flex flow handle RTL */
 .menuList:dir(rtl) {
-  justify-content: flex-start;
+  /* Remove any explicit direction, let the parent RTL handle it */
 }
 
 .menuItem {

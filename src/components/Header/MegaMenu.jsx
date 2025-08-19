@@ -18,9 +18,6 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   const currentLanguageCode = cookies.get("i18next") || "en";
   const isRTL = currentLanguageCode === "ar";
 
-  // Reverse menu items order for RTL
-  const displayMenuItems = isRTL ? [...menuItems].reverse() : menuItems;
-
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (openMenu && !menuRefs.current[openMenu]?.contains(event.target)) {
@@ -62,8 +59,8 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
 
   return (
     <nav className={classes.megaMenu}>
-      <ul className={classes.menuList}>
-        {displayMenuItems.map((item, index) => {
+      <ul className={classes.menuList} style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
+        {menuItems.map((item, index) => {
           const menuKey = `menu-${index}`;
           
           return (
