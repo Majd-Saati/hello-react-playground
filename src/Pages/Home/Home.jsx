@@ -20,6 +20,7 @@ const Home = () => {
   const headers = useHeaders();
   const dispatch = useDispatch();
   const [isDataFetched, setIsDataFetched] = useState(false);
+  const [showContent, setShowContent] = useState(false);
 
   const [getServices, { data, isLoading: isLoadingServices, status }] =
     useGetServicesMutation();
@@ -48,6 +49,8 @@ const Home = () => {
     if (status === "fulfilled") {
       dispatch(setServices(data?.items));
       setIsDataFetched(true);
+      // Add small delay to prevent flash
+      setTimeout(() => setShowContent(true), 100);
     }
   }, [status, data, dispatch]);
   useEffect(() => {
@@ -73,7 +76,7 @@ const Home = () => {
   return (
     <>
       <LogoSpinner isVisible={isPageLoading} />
-      {!isPageLoading && (
+      {!isPageLoading && showContent && (
         <Layout info={info}>
           <ImgCarousel sliderimgs={sliderimgs} />
           <ScrfServices services={services} />

@@ -22,14 +22,31 @@
 
 /* Logo styles */
 .mylogo {
-    animation: logoBreath 2s ease-in-out infinite;
-    width: 120px;
-    height: 120px;
-    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.3));
+    animation: logoBreath 1.5s ease-in-out infinite;
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(0 2px 15px rgba(255, 255, 255, 0.4));
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 15px;
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px;
+    backdrop-filter: blur(8px);
+}
+
+/* Responsive logo sizes */
+@media (max-width: 768px) {
+    .mylogo {
+        width: 60px;
+        height: 60px;
+        padding: 8px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .mylogo {
+        width: 90px;
+        height: 90px;
+        padding: 15px;
+    }
 }
 
 @keyframes logoBreath {

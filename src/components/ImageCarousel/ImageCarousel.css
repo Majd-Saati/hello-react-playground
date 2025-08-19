@@ -31,21 +31,33 @@
 }
 
 /* Custom navigation button hover effects */
-.css-1m4kj3g:hover {
+.MuiIconButton-root:hover {
   background-color: rgba(3, 135, 57, 1) !important;
-  transform: scale(1.1);
-  box-shadow: 0 4px 20px rgba(3, 135, 57, 0.4);
+  transform: scale(1.05);
+  box-shadow: 0 3px 15px rgba(3, 135, 57, 0.4);
 }
 
-/* Loading screen enhancement */
-.carousel-loading {
-  height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #038739 0%, #66df98 100%);
-  color: white;
-  font-family: 'Playwrite DE Grund', cursive;
+/* Spinner animation for loading */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Performance optimizations */
+.image-container img {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Reduce animation complexity on mobile */
+@media (max-width: 768px) {
+  .image-container:hover img {
+    transform: none;
+  }
+  
+  .image-container::before {
+    background: rgba(3, 135, 57, 0.2);
+  }
 }
 
 /* Styles for small screens (mobile) */

@@ -20,26 +20,16 @@ const items = [
 ];
 
 function ImgCarousel({ sliderimgs }) {
-  const [allImagesLoaded, setAllImagesLoaded] = useState(false);
-  const [loadedCount, setLoadedCount] = useState(0);
+  const [firstImageLoaded, setFirstImageLoaded] = useState(false);
 
   useEffect(() => {
-    // Preload all images
-    let loadedImages = 0;
-    items.forEach((item) => {
-      const img = new Image();
-      img.onload = () => {
-        loadedImages++;
-        setLoadedCount(loadedImages);
-        if (loadedImages === items.length) {
-          setAllImagesLoaded(true);
-        }
-      };
-      img.src = item.image;
-    });
+    // Only preload the first image for instant display
+    const firstImg = new Image();
+    firstImg.onload = () => setFirstImageLoaded(true);
+    firstImg.src = items[0].image;
   }, []);
 
-  if (!allImagesLoaded) {
+  if (!firstImageLoaded) {
     return (
       <div style={{ 
         height: '60vh', 
@@ -47,25 +37,15 @@ function ImgCarousel({ sliderimgs }) {
         alignItems: 'center', 
         justifyContent: 'center',
         background: 'linear-gradient(135deg, #038739 0%, #66df98 100%)',
-        color: 'white'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '18px', marginBottom: '10px' }}>Loading Images...</div>
-          <div style={{ 
-            width: '200px', 
-            height: '4px', 
-            background: 'rgba(255,255,255,0.3)', 
-            borderRadius: '2px',
-            overflow: 'hidden'
-          }}>
-            <div style={{ 
-              width: `${(loadedCount / items.length) * 100}%`, 
-              height: '100%', 
-              background: 'white',
-              transition: 'width 0.3s ease'
-            }}></div>
-          </div>
-        </div>
+        <div style={{ 
+          width: '40px', 
+          height: '40px', 
+          border: '3px solid rgba(255,255,255,0.3)',
+          borderTop: '3px solid white',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite'
+        }}></div>
       </div>
     );
   }
@@ -74,16 +54,16 @@ function ImgCarousel({ sliderimgs }) {
     <Carousel
       animation="slide"
       indicators={true}
-      duration={3000}
+      duration={800}
       navButtonsAlwaysVisible
       autoPlay={true}
       swipe={true}
-      interval={5000}
+      interval={4000}
       indicatorIconButtonProps={{
         style: {
-          padding: '6px',
-          color: 'rgba(255, 255, 255, 0.5)',
-          margin: '0 3px'
+          padding: '4px',
+          color: 'rgba(255, 255, 255, 0.6)',
+          margin: '0 2px'
         }
       }}
       activeIndicatorIconButtonProps={{
@@ -93,30 +73,30 @@ function ImgCarousel({ sliderimgs }) {
       }}
       indicatorContainerProps={{
         style: {
-          marginTop: '20px',
+          marginTop: '15px',
           textAlign: 'center'
         }
       }}
       navButtonsProps={{
         style: {
-          backgroundColor: 'rgba(3, 135, 57, 0.8)',
+          backgroundColor: 'rgba(3, 135, 57, 0.9)',
           color: 'white',
           borderRadius: '50%',
-          height: '50px',
-          width: '50px',
-          border: '2px solid rgba(255, 255, 255, 0.3)',
-          backdropFilter: 'blur(10px)',
-          transition: 'all 0.3s ease',
+          height: '45px',
+          width: '45px',
+          border: '2px solid rgba(255, 255, 255, 0.2)',
+          backdropFilter: 'blur(5px)',
+          transition: 'all 0.2s ease',
         },
       }}
       navButtonsWrapperProps={{
         style: {
-          top: "calc(50% - 25px)",
-          height: '50px',
+          top: "calc(50% - 22px)",
+          height: '45px',
         },
       }}
-      NextIcon={<ArrowForwardIos style={{ fontSize: 24 }} />}
-      PrevIcon={<ArrowBackIos style={{ fontSize: 24 }} />}
+      NextIcon={<ArrowForwardIos style={{ fontSize: 20 }} />}
+      PrevIcon={<ArrowBackIos style={{ fontSize: 20 }} />}
     >
       {items.map((item, i) => (
         <Item key={i} item={item} />
