@@ -56,15 +56,7 @@ const Footer = () => {
   // const importantLinks = ["Home", "News", "Contact Us", "Regulations"].map(t);
 
   const galleryImages = [f1, f2, f3, f4, f5, f6];
-  const handleMouseEnter = (e) => {
-    e.currentTarget.style.paddingLeft = isRTL ? "0px" : "20px";
-    e.currentTarget.style.paddingRight = isRTL ? "20px" : "0px";
-  };
-
-  const handleMouseLeave = (e) => {
-    e.currentTarget.style.paddingLeft = isRTL ? "0px" : "10px";
-    e.currentTarget.style.paddingRight = isRTL ? "10px" : "0px";
-  };
+  
   return (
     <div className={styles.footer}>
       <div className="container">
@@ -100,13 +92,8 @@ const Footer = () => {
           <div className={styles.box}>
             <ul className={styles.links}>
               {importantLinks.map((text, index) => (
-                <li
-                  key={index}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
-                >
+                <li key={index}>
                   <Link to={text.href}>{text.title}</Link>
-                  {/* <a  >{text.title}</a> */}
                 </li>
               ))}
             </ul>
@@ -151,15 +138,18 @@ const Footer = () => {
           </div>
 
           <div className={styles.box}>
-            {galleryImages.map((image, index) => (
-              <img
-                key={index}
-                className={styles.footerGalleryimg}
-                decoding="async"
-                src={image}
-                alt={`Gallery image ${index + 1}`}
-              />
-            ))}
+            <div className={styles.galleryGrid}>
+              {galleryImages.map((image, index) => (
+                <img
+                  key={index}
+                  className={styles.footerGalleryimg}
+                  decoding="async"
+                  loading="lazy"
+                  src={image}
+                  alt={`Gallery image ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
