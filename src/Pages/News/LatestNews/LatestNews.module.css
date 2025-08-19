@@ -53,11 +53,40 @@
 }
 .articles .box .content h3 {
   margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
 }
+
+@media (min-width: 768px) {
+  .articles .box .content h3 {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .articles .box .content h3 {
+    font-size: 1.25rem;
+  }
+}
+
 .articles .box .content p {
   margin: 10px 0 0;
   line-height: 1.5;
   color: #777;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .articles .box .content p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .articles .box .content p {
+    font-size: 1rem;
+  }
 }
 .articles .box .info {
   width: 100%;
