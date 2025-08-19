@@ -40,7 +40,7 @@ const Home = () => {
       await getImages({ headers });
     };
     fetchData();
-  }, [getServices, getlatestNews, getInfo, getImages, headers]);
+  }, []); // Empty dependency array to run only once on mount
 
   useEffect(() => {
     if (status === "fulfilled") {
