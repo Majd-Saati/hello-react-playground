@@ -6,14 +6,14 @@
   position: relative;
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
-  padding: clamp(1.5rem, 5vw, 2rem) !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1.25rem !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .titleContainer {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 3vw, 1.5rem);
+  gap: 1rem;
   flex: 1;
 }
 
@@ -23,18 +23,18 @@
 }
 
 .serviceIcon {
-  width: clamp(50px, 12vw, 70px) !important;
-  height: clamp(50px, 12vw, 70px) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
   object-fit: cover;
 }
 
 .serviceIcon:hover {
-  transform: scale(1.05);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transform: scale(1.02);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .titleContent {
@@ -44,47 +44,42 @@
 
 .title {
   font-weight: 600 !important;
-  font-size: clamp(1.1rem, 4vw, 1.5rem) !important;
-  color: rgba(0, 0, 0, 0.9) !important;
-  margin: 0 0 0.75rem 0 !important;
+  font-size: 1.25rem !important;
+  color: hsl(var(--main-color)) !important;
+  margin: 0 0 0.5rem 0 !important;
   line-height: 1.3 !important;
   word-wrap: break-word;
 }
 
 .statusChip {
-  border-radius: 20px !important;
+  border-radius: 16px !important;
   font-weight: 500 !important;
   font-size: 0.75rem !important;
-  height: 28px !important;
-  border-width: 1.5px !important;
+  height: 24px !important;
+  border-width: 1px !important;
   transition: all 0.3s ease !important;
-}
-
-.statusChip:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
 }
 
 .closeButton {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 0.75rem;
+  right: 0.75rem;
   background: rgba(255, 255, 255, 0.9) !important;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  border-radius: 10px !important;
-  width: 36px !important;
-  height: 36px !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
   transition: all 0.3s ease !important;
-  color: rgba(0, 0, 0, 0.6) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
 }
 
 .closeButton:hover {
   background: rgba(244, 67, 54, 0.1) !important;
   color: #f44336 !important;
-  transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.2) !important;
+  transform: scale(1.05);
 }
 
 .divider {
@@ -92,28 +87,28 @@
 }
 
 .dialogContent {
-  padding: clamp(1.5rem, 5vw, 2rem) !important;
+  padding: 1.25rem !important;
   background: transparent;
   max-height: 60vh;
   overflow-y: auto;
 }
 
 .dialogContent::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .dialogContent::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.02);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .dialogContent::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
+  background: hsla(var(--main-color), 0.3);
+  border-radius: 2px;
 }
 
 .dialogContent::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.2);
+  background: hsla(var(--main-color), 0.5);
 }
 
 .contentText {
@@ -124,22 +119,22 @@
 .infoSection {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .infoItem {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 16px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .infoItem::before {
@@ -147,29 +142,29 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
+  width: 3px;
   height: 100%;
   background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color)));
-  opacity: 0.8;
+  opacity: 0.7;
 }
 
 .infoItem:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: hsla(var(--main-color), 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .infoIcon {
   color: hsl(var(--main-color)) !important;
-  font-size: 1.25rem !important;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 0.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(10px);
-  min-width: 36px;
-  min-height: 36px;
+  font-size: 1.1rem !important;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.4rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(8px);
+  min-width: 30px;
+  min-height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -178,48 +173,48 @@
 
 .infoLabel {
   font-weight: 600 !important;
-  color: rgba(0, 0, 0, 0.7) !important;
-  font-size: 0.8rem !important;
+  color: hsl(var(--main-color)) !important;
+  font-size: 0.75rem !important;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  margin-bottom: 0.5rem !important;
-  opacity: 0.8;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem !important;
+  opacity: 0.9;
 }
 
 .infoValue {
-  color: rgba(0, 0, 0, 0.9) !important;
+  color: rgba(0, 0, 0, 0.85) !important;
   font-weight: 400 !important;
-  font-size: clamp(0.9rem, 2.5vw, 1rem) !important;
-  line-height: 1.6 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
   word-wrap: break-word;
   max-width: 100%;
 }
 
 .dialogActions {
-  padding: clamp(1rem, 4vw, 1.5rem) clamp(1.5rem, 5vw, 2rem) clamp(1.5rem, 5vw, 2rem) !important;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1rem 1.25rem !important;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
   justify-content: center !important;
 }
 
 .closeActionButton {
   background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color))) !important;
   color: white !important;
-  border-radius: 25px !important;
-  padding: 0.75rem 2rem !important;
+  border-radius: 20px !important;
+  padding: 0.6rem 1.5rem !important;
   font-weight: 500 !important;
-  font-size: 0.9rem !important;
+  font-size: 0.85rem !important;
   text-transform: none !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  min-width: 120px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s ease !important;
+  min-width: 100px;
+  box-shadow: 0 2px 12px hsla(var(--main-color), 0.3) !important;
   border: none !important;
 }
 
 .closeActionButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px hsla(var(--main-color), 0.4) !important;
   filter: brightness(1.05);
 }
 
@@ -231,58 +226,56 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .dialogTitle {
-    padding: 1.25rem !important;
-    text-align: left;
+    padding: 1rem !important;
   }
   
   .titleContainer {
-    gap: 1rem;
+    gap: 0.75rem;
   }
   
   .closeButton {
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 32px !important;
-    height: 32px !important;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 28px !important;
+    height: 28px !important;
   }
   
   .serviceIcon {
-    width: 50px !important;
-    height: 50px !important;
+    width: 42px !important;
+    height: 42px !important;
   }
   
   .title {
     font-size: 1.1rem !important;
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 0.4rem !important;
   }
   
   .infoItem {
-    padding: 1rem;
-    gap: 0.75rem;
+    padding: 0.75rem;
+    gap: 0.6rem;
   }
   
   .infoIcon {
-    min-width: 32px;
-    min-height: 32px;
-    padding: 0.4rem;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0.35rem;
   }
   
   .infoLabel {
-    font-size: 0.75rem !important;
+    font-size: 0.7rem !important;
   }
   
   .infoValue {
-    font-size: 0.9rem !important;
+    font-size: 0.85rem !important;
   }
   
   .closeActionButton {
     width: 100%;
-    padding: 1rem 2rem !important;
-    font-size: 1rem !important;
+    padding: 0.75rem 1.5rem !important;
   }
   
   .dialogActions {
-    padding: 1rem 1.25rem 1.25rem !important;
+    padding: 0.75rem 1rem 1rem !important;
   }
 }
 
@@ -291,27 +284,29 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
   
   .closeButton {
-    top: 0.5rem;
-    right: 0.5rem;
+    top: 0.4rem;
+    right: 0.4rem;
   }
   
   .title {
     text-align: center;
+    font-size: 1rem !important;
   }
   
   .infoItem {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
+    padding: 0.75rem;
   }
   
-  .infoIcon {
-    margin-bottom: 0.25rem;
+  .dialogContent {
+    padding: 1rem !important;
   }
 }
 
