@@ -1,13 +1,15 @@
 import React, { useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FileText, Download, Shield, Users, Trophy, Gavel, Scale } from "lucide-react";
+import { FileText, Download, Shield, Users, Trophy, Gavel, Scale, BookOpen, AlertCircle, CheckCircle } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedRegulationCard from "./EnhancedRegulationCard/EnhancedRegulationCard";
 import "./EnhancedRegulations.css";
 
 const EnhancedRegulations = () => {
   const { t } = useTranslation();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 300], [0, 100]);
   
   const regulationsData = [
     {
@@ -59,31 +61,151 @@ const EnhancedRegulations = () => {
   return (
     <Layout>
       <div className="enhanced-regulations">
-        {/* Hero Section */}
+        {/* Enhanced Hero Section */}
         <motion.div 
           className="regulations-hero"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="hero-background">
-            <div className="hero-shapes">
-              <div className="shape shape-1"></div>
-              <div className="shape shape-2"></div>
-              <div className="shape shape-3"></div>
+          <motion.div 
+            className="hero-background"
+            style={{ y }}
+          >
+            <div className="hero-patterns">
+              <div className="pattern pattern-1"></div>
+              <div className="pattern pattern-2"></div>
             </div>
-          </div>
+            <div className="hero-shapes">
+              <motion.div 
+                className="shape shape-1"
+                animate={{ 
+                  rotate: 360,
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{ 
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              ></motion.div>
+              <motion.div 
+                className="shape shape-2"
+                animate={{ 
+                  rotate: -360,
+                  scale: [1, 0.9, 1]
+                }}
+                transition={{ 
+                  duration: 25,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              ></motion.div>
+              <motion.div 
+                className="shape shape-3"
+                animate={{ 
+                  y: [-10, 10, -10]
+                }}
+                transition={{ 
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              ></motion.div>
+            </div>
+            <div className="floating-elements">
+              <motion.div 
+                className="floating-icon"
+                animate={{ 
+                  y: [-20, 20, -20],
+                  rotate: [0, 10, 0]
+                }}
+                transition={{ 
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <BookOpen size={32} />
+              </motion.div>
+              <motion.div 
+                className="floating-icon floating-icon-2"
+                animate={{ 
+                  y: [20, -20, 20],
+                  rotate: [0, -10, 0]
+                }}
+                transition={{ 
+                  duration: 7,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Shield size={28} />
+              </motion.div>
+              <motion.div 
+                className="floating-icon floating-icon-3"
+                animate={{ 
+                  y: [-15, 15, -15],
+                  rotate: [0, 5, 0]
+                }}
+                transition={{ 
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Scale size={30} />
+              </motion.div>
+            </div>
+          </motion.div>
           <div className="hero-content">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 1, delay: 0.3 }}
             >
-              <FileText size={48} className="hero-icon" />
-              <h1 className="hero-title">{t("Official Regulations")}</h1>
-              <p className="hero-subtitle">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.5, type: "spring" }}
+              >
+                <FileText size={64} className="hero-icon" />
+              </motion.div>
+              <motion.h1 
+                className="hero-title"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.7 }}
+              >
+                {t("Official Regulations")}
+              </motion.h1>
+              <motion.p 
+                className="hero-subtitle"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.9 }}
+              >
                 {t("Comprehensive documentation ensuring fair play, safety, and excellence in all competitions")}
-              </p>
+              </motion.p>
+              <motion.div 
+                className="hero-stats"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 1.1 }}
+              >
+                <div className="stat">
+                  <CheckCircle size={20} />
+                  <span>{t("Official Documents")}</span>
+                </div>
+                <div className="stat">
+                  <Download size={20} />
+                  <span>{t("Free Access")}</span>
+                </div>
+                <div className="stat">
+                  <AlertCircle size={20} />
+                  <span>{t("Regular Updates")}</span>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
         </motion.div>

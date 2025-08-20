@@ -6,7 +6,7 @@ import News from "./Pages/News/News";
 import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
 import NotFound from "./Pages/NotFound/NotFound";
 import Article from "./Pages/News/Article/Article";
-import Regulations from "./Pages/Regulations/Regulations";
+import EnhancedRegulations from "./Pages/Regulations/EnhancedRegulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
 import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage";
 import BestPhoto from "./Pages/BestPhoto/BestPhoto";
@@ -24,7 +24,7 @@ const AppRoutes = () => {
       <Route path="/races/programme" element={<RacesProgramme />} />
       <Route path="/news" element={<News />} />
       <Route path="/news/:articleId" element={<Article />} />
-      <Route path="/regulations" element={<Regulations />} />
+      <Route path="/regulations" element={<EnhancedRegulations />} />
       <Route path="/Sword-of-points" element={<SwordOfPoints />} />
       <Route path="/about-us" element={<AboutsUsPage />} />
       <Route path="/trainer-of-the-season" element={<TrainerSeason />} />
