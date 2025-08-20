@@ -35,6 +35,7 @@ const AboutsUsPage = () => {
   const info = useSelector((state) => state.dataSlice.info);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activeSection, setActiveSection] = useState(0);
+  const [statsAnimated, setStatsAnimated] = useState(false);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
@@ -48,13 +49,9 @@ const AboutsUsPage = () => {
     { number: 100, label: t("Events Organized"), icon: MapPin },
   ];
 
-  // Mouse follower effect
+  // Mouse follower effect - REMOVED
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.scroll(0, 0);
   }, []);
 
   const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
@@ -176,14 +173,15 @@ const AboutsUsPage = () => {
     window.scroll(0, 0);
   }, []);
 
-  // Animated counter component
+  // Enhanced Animated counter component - counts only once
   const AnimatedCounter = ({ number, duration = 2000 }) => {
     const [count, setCount] = useState(0);
     const countRef = useRef(null);
-    const isInView = useInView(countRef, { once: true });
+    const isInView = useInView(countRef, { once: true, threshold: 0.5 });
 
     useEffect(() => {
-      if (isInView) {
+      if (isInView && !statsAnimated) {
+        setStatsAnimated(true);
         let startTime;
         const animate = (timestamp) => {
           if (!startTime) startTime = timestamp;
@@ -198,7 +196,7 @@ const AboutsUsPage = () => {
         };
         requestAnimationFrame(animate);
       }
-    }, [isInView, number, duration]);
+    }, [isInView, number, duration, statsAnimated]);
 
     return <span ref={countRef}>{count}</span>;
   };
@@ -206,17 +204,8 @@ const AboutsUsPage = () => {
   return (
     <Layout>
       <div className="enhanced-about-us">
-        {/* Mouse Follower */}
-        <div 
-          className="mouse-follower"
-          style={{
-            left: mousePosition.x - 10,
-            top: mousePosition.y - 10,
-          }}
-        />
-
-        {/* Enhanced Hero Section */}
-        <motion.div 
+        {/* Enhanced Hero Section - No Mouse Follower */}
+        <motion.div
           ref={heroRef}
           className="about-hero-enhanced"
           style={{ y, opacity }}
@@ -326,6 +315,7 @@ const AboutsUsPage = () => {
                   name={section.name}
                   text={section.text}
                   img={section.img}
+                  enhanced={true}
                 />
               </motion.div>
             ))}
@@ -345,25 +335,42 @@ const AboutsUsPage = () => {
                 {members.map((member, index) => (
                   <Grid item xs={12} sm={6} md={4} key={index}>
                     <motion.div
-                      initial={{ opacity: 0, rotateX: -90 }}
-                      whileInView={{ opacity: 1, rotateX: 0 }}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
                       transition={{ 
-                        duration: 0.8, 
-                        delay: index * 0.05,
+                        duration: 0.5, 
+                        delay: index * 0.1,
                         type: "spring",
-                        stiffness: 100
+                        stiffness: 120
                       }}
                       viewport={{ once: true, margin: "-50px" }}
                       whileHover={{ 
-                        scale: 1.02,
+                        scale: 1.05,
+                        boxShadow: "0 10px 30px rgba(3, 135, 57, 0.2)",
                         transition: { duration: 0.2 }
                       }}
+                      className="member-flash-container"
                     >
-                      <Member
-                        name={member.name}
-                        position={member.position}
-                        imgSrc={member.imgSrc}
-                      />
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        whileInView={{ 
+                          opacity: [0, 1, 0.8, 1],
+                          scale: [0.8, 1.1, 1]
+                        }}
+                        transition={{ 
+                          duration: 0.8,
+                          delay: index * 0.1,
+                          times: [0, 0.5, 0.7, 1]
+                        }}
+                        viewport={{ once: true }}
+                      >
+                        <Member
+                          name={member.name}
+                          position={member.position}
+                          imgSrc={member.imgSrc}
+                          enhanced={true}
+                        />
+                      </motion.div>
                     </motion.div>
                   </Grid>
                 ))}
@@ -382,15 +389,7 @@ const AboutsUsPage = () => {
         }
 
         .mouse-follower {
-          position: fixed;
-          width: 20px;
-          height: 20px;
-          background: radial-gradient(circle, var(--main-color) 0%, var(--third-color) 70%, transparent 70%);
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 9999;
-          transition: transform 0.1s ease;
-          mix-blend-mode: difference;
+          display: none;
         }
 
         .about-hero-enhanced {
@@ -553,8 +552,20 @@ const AboutsUsPage = () => {
           letter-spacing: 0.5px;
         }
 
+        .stat-card-enhanced:hover .stat-icon-enhanced {
+          transform: scale(1.1) rotate(10deg);
+        }
+
+        .member-flash-container {
+          filter: drop-shadow(0 4px 12px rgba(3, 135, 57, 0.1));
+          transition: filter 0.3s ease;
+        }
+
+        .member-flash-container:hover {
+          filter: drop-shadow(0 8px 25px rgba(3, 135, 57, 0.2));
+        }
+
         @media (max-width: 768px) {
-          .mouse-follower { display: none; }
           .floating-elements { opacity: 0.5; }
           .stats-grid-enhanced { grid-template-columns: repeat(2, 1fr); }
         }
