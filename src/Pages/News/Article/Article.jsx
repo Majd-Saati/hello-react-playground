@@ -4,20 +4,42 @@ import classes from "./Article.module.css"; // Import the CSS file
 import Layout from "../../../Layout/MainLayout";
 import { FiUser } from "react-icons/fi";
 import { CgCalendarDates } from "react-icons/cg";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 const Article = () => {
   const { t } = useTranslation();
   const location = useLocation();
-  const { article } = location.state || {};
-  console.log("article", article);
+  
+  // Memoize article to prevent unnecessary re-renders
+  const article = useMemo(() => {
+    return location.state?.article;
+  }, [location.state?.article]);
+
+  // Scroll to top only once when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  // Log only when article changes, not on every render
+  useEffect(() => {
+    if (article) {
+      console.log("Article loaded:", article.id);
+    }
+  }, [article]);
 
   if (!article) {
-    return <div>{t("Loading...")}</div>;
+    return (
+      <Layout>
+        <div className={classes.article}>
+          <div className="container">
+            <div style={{ textAlign: 'center', padding: '2rem' }}>
+              {t("Loading...")}
+            </div>
+          </div>
+        </div>
+      </Layout>
+    );
   }
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [])
   return (
     <Layout>
       <div className={classes.article}>
