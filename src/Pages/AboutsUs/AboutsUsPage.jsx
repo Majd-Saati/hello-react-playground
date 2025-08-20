@@ -176,12 +176,13 @@ const AboutsUsPage = () => {
   // Enhanced Animated counter component - counts only once
   const AnimatedCounter = ({ number, duration = 2000 }) => {
     const [count, setCount] = useState(0);
+    const [hasAnimated, setHasAnimated] = useState(false);
     const countRef = useRef(null);
     const isInView = useInView(countRef, { once: true, threshold: 0.5 });
 
     useEffect(() => {
-      if (isInView && !statsAnimated) {
-        setStatsAnimated(true);
+      if (isInView && !hasAnimated) {
+        setHasAnimated(true);
         let startTime;
         const animate = (timestamp) => {
           if (!startTime) startTime = timestamp;
@@ -196,7 +197,7 @@ const AboutsUsPage = () => {
         };
         requestAnimationFrame(animate);
       }
-    }, [isInView, number, duration, statsAnimated]);
+    }, [isInView, number, duration, hasAnimated]);
 
     return <span ref={countRef}>{count}</span>;
   };
@@ -254,14 +255,24 @@ const AboutsUsPage = () => {
           </div>
         </motion.div>
 
-        {/* Statistics Section */}
+        {/* Enhanced Statistics Section */}
         <section className="stats-section-enhanced">
           <div className="container">
+            <motion.div 
+              className="stats-header-enhanced"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="stats-title-enhanced">Our Achievements</h2>
+              <p className="stats-subtitle-enhanced">Numbers that speak for our dedication and success</p>
+            </motion.div>
             <motion.div 
               className="stats-grid-enhanced"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
             >
               {stats.map((stat, index) => (
@@ -273,19 +284,35 @@ const AboutsUsPage = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
                   whileHover={{ 
-                    scale: 1.05, 
-                    rotateY: 10,
-                    boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)"
+                    scale: 1.08, 
+                    y: -10,
+                    rotateX: 5,
+                    boxShadow: "0 25px 50px rgba(3, 135, 57, 0.2)"
                   }}
                 >
-                  <div className="stat-icon-enhanced">
-                    <stat.icon size={28} />
+                  <div className="stat-icon-container-enhanced">
+                    <div className="stat-icon-background-enhanced"></div>
+                    <div className="stat-icon-enhanced">
+                      <stat.icon size={36} />
+                    </div>
+                    <div className="stat-icon-glow-enhanced"></div>
                   </div>
-                  <div className="stat-number-enhanced">
-                    <AnimatedCounter number={stat.number} />
-                    {stat.number > 1000 ? "+" : ""}
+                  <div className="stat-content-enhanced">
+                    <div className="stat-number-enhanced">
+                      <AnimatedCounter number={stat.number} />
+                      {stat.number > 1000 ? "+" : ""}
+                    </div>
+                    <div className="stat-label-enhanced">{stat.label}</div>
+                    <div className="stat-description-enhanced">
+                      {index === 0 && "Years of Excellence"}
+                      {index === 1 && "Successful Events"}
+                      {index === 2 && "Community Members"}
+                      {index === 3 && "Awards Won"}
+                    </div>
                   </div>
-                  <div className="stat-label-enhanced">{stat.label}</div>
+                  <div className="stat-decoration-enhanced">
+                    <div className="decoration-line-enhanced"></div>
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
@@ -481,32 +508,71 @@ const AboutsUsPage = () => {
         }
 
         .stats-section-enhanced {
-          padding: 80px 0;
-          background: linear-gradient(135deg, rgba(3, 135, 57, 0.03) 0%, rgba(102, 223, 152, 0.03) 100%);
+          background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+          padding: 100px 0;
           position: relative;
-          margin: -60px 0 60px 0;
+          overflow: hidden;
+        }
+
+        .stats-section-enhanced::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(3,135,57,0.1)"/></svg>') repeat;
+          background-size: 50px 50px;
+          opacity: 0.3;
+        }
+
+        .stats-header-enhanced {
+          text-align: center;
+          margin-bottom: 60px;
+          position: relative;
+          z-index: 1;
+        }
+
+        .stats-title-enhanced {
+          font-size: 2.5rem;
+          font-weight: 800;
+          background: linear-gradient(135deg, var(--main-color), var(--third-color));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          margin-bottom: 15px;
+        }
+
+        .stats-subtitle-enhanced {
+          font-size: 1.2rem;
+          color: #64748b;
+          font-weight: 500;
+          max-width: 600px;
+          margin: 0 auto;
         }
 
         .stats-grid-enhanced {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-          gap: 2rem;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 40px;
           max-width: 1200px;
           margin: 0 auto;
           position: relative;
-          z-index: 2;
+          z-index: 1;
         }
 
         .stat-card-enhanced {
           background: white;
-          padding: 2.5rem 2rem;
-          border-radius: 20px;
+          padding: 50px 30px;
+          border-radius: 25px;
           text-align: center;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-          transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+          border: 1px solid rgba(3, 135, 57, 0.1);
           position: relative;
           overflow: hidden;
-          cursor: pointer;
+          perspective: 1000px;
+          transform-style: preserve-3d;
+          transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .stat-card-enhanced::before {
@@ -515,44 +581,130 @@ const AboutsUsPage = () => {
           top: 0;
           left: 0;
           right: 0;
-          height: 4px;
-          background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+          height: 5px;
+          background: linear-gradient(90deg, var(--main-color), var(--third-color));
+        }
+
+        .stat-card-enhanced::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(135deg, rgba(3, 135, 57, 0.02) 0%, rgba(102, 223, 152, 0.02) 100%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+
+        .stat-card-enhanced:hover::after {
+          opacity: 1;
+        }
+
+        .stat-icon-container-enhanced {
+          position: relative;
+          width: 100px;
+          height: 100px;
+          margin: 0 auto 30px;
+        }
+
+        .stat-icon-background-enhanced {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(135deg, var(--main-color), var(--third-color));
+          border-radius: 50%;
+          opacity: 0.9;
         }
 
         .stat-icon-enhanced {
-          width: 60px;
-          height: 60px;
-          margin: 0 auto 1.5rem;
-          background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
-          border-radius: 50%;
+          position: relative;
+          width: 100%;
+          height: 100%;
           display: flex;
           align-items: center;
           justify-content: center;
           color: white;
+          z-index: 2;
           transition: transform 0.3s ease;
         }
 
+        .stat-card-enhanced:hover .stat-icon-enhanced {
+          transform: scale(1.1) rotate(5deg);
+        }
+
+        .stat-icon-glow-enhanced {
+          position: absolute;
+          top: -10px;
+          left: -10px;
+          right: -10px;
+          bottom: -10px;
+          background: linear-gradient(135deg, var(--main-color), var(--third-color));
+          border-radius: 50%;
+          opacity: 0;
+          filter: blur(15px);
+          transition: opacity 0.3s ease;
+          z-index: 1;
+        }
+
+        .stat-card-enhanced:hover .stat-icon-glow-enhanced {
+          opacity: 0.4;
+        }
+
+        .stat-content-enhanced {
+          position: relative;
+          z-index: 2;
+        }
+
         .stat-number-enhanced {
-          font-size: 3rem;
-          font-weight: 800;
-          color: var(--sec-color);
-          margin-bottom: 0.5rem;
-          background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+          font-size: 3.5rem;
+          font-weight: 900;
+          background: linear-gradient(135deg, var(--main-color), var(--third-color));
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
+          margin-bottom: 15px;
+          font-family: 'Arial', sans-serif;
+          line-height: 1;
         }
 
         .stat-label-enhanced {
-          font-size: 1.1rem;
-          color: #6b7280;
-          font-weight: 600;
+          font-size: 1.2rem;
+          color: #1e293b;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: 1px;
+          margin-bottom: 8px;
         }
 
-        .stat-card-enhanced:hover .stat-icon-enhanced {
-          transform: scale(1.1) rotate(10deg);
+        .stat-description-enhanced {
+          font-size: 0.95rem;
+          color: #64748b;
+          font-weight: 500;
+          font-style: italic;
+        }
+
+        .stat-decoration-enhanced {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 60px;
+          height: 3px;
+        }
+
+        .decoration-line-enhanced {
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, var(--third-color), transparent);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+
+        .stat-card-enhanced:hover .decoration-line-enhanced {
+          opacity: 1;
         }
 
         .member-flash-container {
