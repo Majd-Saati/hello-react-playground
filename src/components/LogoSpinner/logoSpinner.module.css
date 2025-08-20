@@ -23,10 +23,13 @@
 /* Logo styles */
 .mylogo {
     animation: logoBreath 1.5s ease-in-out infinite;
-    width: 120px;
-    height: auto;
-    max-width: 120px;
+    width: 100px;
+    height: 100px;
     filter: drop-shadow(0 2px 15px rgba(255, 255, 255, 0.4));
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    backdrop-filter: blur(8px);
     object-fit: contain;
 }
 
@@ -34,14 +37,16 @@
 @media (max-width: 768px) {
     .mylogo {
         width: 80px;
-        max-width: 80px;
+        height: 80px;
+        padding: 15px;
     }
 }
 
 @media (min-width: 1200px) {
     .mylogo {
-        width: 140px;
-        max-width: 140px;
+        width: 120px;
+        height: 120px;
+        padding: 25px;
     }
 }
 
