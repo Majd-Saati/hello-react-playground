@@ -1,0 +1,243 @@
+.enhanced-regulation-card {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.enhanced-regulation-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.enhanced-regulation-card:hover .card-hover-effect {
+  opacity: 1;
+}
+
+.enhanced-regulation-card:hover .download-icon {
+  transform: translateY(-2px);
+}
+
+.enhanced-regulation-card:hover .external-icon {
+  transform: translate(2px, -2px);
+}
+
+.enhanced-regulation-card:hover .icon-background {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.card-hover-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.03) 0%, rgba(102, 223, 152, 0.03) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.icon-container {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.card-icon {
+  position: relative;
+  z-index: 2;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.category-badge {
+  background: rgba(107, 114, 128, 0.1);
+  color: #374151;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-content {
+  flex-grow: 1;
+  margin-bottom: 2rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sec-color);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.card-description {
+  color: #6b7280;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.card-footer {
+  margin-top: auto;
+}
+
+.download-button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.875rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.download-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(3, 135, 57, 0.3);
+}
+
+.download-button:active {
+  transform: translateY(0);
+}
+
+.download-icon,
+.external-icon {
+  transition: transform 0.3s ease;
+}
+
+.external-icon {
+  opacity: 0.7;
+}
+
+/* Color variants */
+.color-blue .icon-background {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+.color-blue .category-badge {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e40af;
+}
+
+.color-green .icon-background {
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+}
+
+.color-green .category-badge {
+  background: rgba(3, 135, 57, 0.1);
+  color: #065f46;
+}
+
+.color-purple .icon-background {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+}
+
+.color-purple .category-badge {
+  background: rgba(139, 92, 246, 0.1);
+  color: #5b21b6;
+}
+
+.color-orange .icon-background {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.color-orange .category-badge {
+  background: rgba(245, 158, 11, 0.1);
+  color: #92400e;
+}
+
+.color-red .icon-background {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+}
+
+.color-red .category-badge {
+  background: rgba(239, 68, 68, 0.1);
+  color: #991b1b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enhanced-regulation-card {
+    padding: 1.5rem;
+  }
+  
+  .icon-container {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .card-icon {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .card-title {
+    font-size: 1.1rem;
+  }
+  
+  .card-description {
+    font-size: 0.875rem;
+  }
+  
+  .download-button {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .enhanced-regulation-card {
+    padding: 1.25rem;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  
+  .category-badge {
+    align-self: flex-end;
+  }
+}
