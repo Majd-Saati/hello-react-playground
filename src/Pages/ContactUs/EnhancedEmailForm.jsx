@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable no-undef */
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Formik, Form, Field } from "formik";
@@ -10,14 +12,18 @@ import {
   InputBase,
   FormControl,
 } from "@mui/material";
+import emailjs from "emailjs-com";
 import { styled } from "@material-ui/core";
 import { useTranslation } from "react-i18next";
+import Select from "react-select";
+import { customStyles } from "../../util/util";
 import { Send, User, Mail, Phone, MessageSquare, Hash, FileText } from "lucide-react";
 import { useSendEmailMutation } from "../../redux/RtkSlices/newsSlice";
 import "./EnhancedEmailForm.css";
 
-// Enhanced validation schemas
+// English validation schema
 const EmailSchema = Yup.object().shape({
+  // department: Yup.string().required("Department is required"),
   name: Yup.string().required("Name is required"),
   nationalNumber: Yup.string().required("National number is required"),
   email: Yup.string().email("Invalid email").required("Email is required"),
@@ -28,9 +34,13 @@ const EmailSchema = Yup.object().shape({
   message: Yup.string().required("Message is required"),
 });
 
+// Arabic validation schema
 const arEmailSchema = Yup.object().shape({
-  name: Yup.string().required("حقل الاسم مطلوب"),
-  nationalNumber: Yup.string().required("حقل رقم الهوية مطلوب"),
+  // department: Yup.string().required("حقل القسم مطلوب"),
+  name: Yup.string()
+    .required("حقل الاسم  مطلوب"),
+  nationalNumber: Yup.string()
+    .required("حقل رقم الهوية مطلوب"),
   email: Yup.string()
     .email("بريد الكتروني غير صالح")
     .required("حقل البريد الالكتروني مطلوب"),
@@ -38,10 +48,43 @@ const arEmailSchema = Yup.object().shape({
   PhoneNumber: Yup.string()
     .required("حقل رقم الجوال مطلوب")
     .matches(/^[0-9]{7,15}$/, "رقم الجوال غير صالح"),
+
   message: Yup.string().required("حقل الرسالة مطلوب"),
 });
 
-// Enhanced input component
+// Styled input component
+const BootstrapInput = styled(InputBase)(({ theme }) => ({
+  "label + &": {
+    marginTop: theme.spacing(3),
+  },
+  "& .MuiInputBase-input": {
+    borderRadius: 4,
+    position: "relative",
+    border: "1px solid",
+    borderColor: "#ccc",
+    fontSize: 16,
+    width: "100%",
+    padding: "10px 12px",
+    transition: theme.transitions.create(["border-color", "background-color", "box-shadow"]),
+    fontFamily: [
+      "-apple-system",
+      "BlinkMacSystemFont",
+      '"Segoe UI"',
+      "Roboto",
+      '"Helvetica Neue"',
+      "Arial",
+      "sans-serif",
+      '"Apple Color Emoji"',
+      '"Segoe UI Emoji"',
+      '"Segoe UI Symbol"',
+    ].join(","),
+    "&:focus": {
+      borderColor: "var(--main-color)",
+    },
+  },
+}));
+
+// Enhanced input component for styling
 const EnhancedInput = styled(InputBase)(({ theme }) => ({
   "& .MuiInputBase-input": {
     borderRadius: 12,
@@ -77,13 +120,19 @@ const EnhancedInput = styled(InputBase)(({ theme }) => ({
 const EnhancedEmailForm = () => {
   const { t, i18n } = useTranslation();
   const [sendEmail] = useSendEmailMutation();
-  const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("");
-  const [severity, setSeverity] = useState("success");
 
   const validationSchema = useMemo(() => {
     return i18n.language === "ar" ? arEmailSchema : EmailSchema;
   }, [i18n.language]);
+
+  const options = [
+    { value: "Suggestions and Complaints Department", label: t("Suggestions_Complaints") },
+    { value: "Media Department", label: t("Media_Department") },
+  ];
+
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [severity, setSeverity] = useState("success");
 
   const handleClose = () => setOpen(false);
 
@@ -111,44 +160,63 @@ const EnhancedEmailForm = () => {
       <Formik
         initialValues={{
           department: "Suggestions and Complaints Department",
+
           name: "",
           nationalNumber: "",
           email: "",
-          subject: "",
-          message: "",
-          PhoneNumber: ""
+
+          subject: "", message: "", PhoneNumber: ""
         }}
         validationSchema={validationSchema}
         onSubmit={async (values, { setSubmitting, resetForm }) => {
+          console.log('values', values);
+
           const body = {
-            email: "info@scrf.sa",
+            email: "info@scrf.sa", // Receiver
+            // subject: values.subject,
+            // email: "magdsaati2@gmail.com", // Receiver
             mail_body: `
-              <html lang="${i18n.language}" dir="${i18n.language === 'ar' ? 'rtl' : 'ltr'}">
-                <head>
-                  <meta charset="UTF-8" />
-                  <style>
-                    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-                    .container { padding: 20px; }
-                    .field { margin-bottom: 10px; }
-                    .label { font-weight: bold; }
-                    .message-content { margin-${i18n.language === "ar" ? "right" : "left"}: 10px; white-space: pre-line; }
-                  </style>
-                </head>
-                <body>
-                  <div class="container">
-                    <div class="field"><span class="label">Name:</span> ${values.name}</div>
-                    <div class="field"><span class="label">ID number:</span> ${values.nationalNumber}</div>
-                    <div class="field"><span class="label">Phone Number:</span> ${values.PhoneNumber}</div>
-                    <div class="field"><span class="label">Email:</span> ${values.email}</div>
-                    <div class="field"><span class="label">Department:</span> ${values.department}</div>
-                    <div class="field">
-                      <span class="label">Message:</span>
-                      <div class="message-content">${values.message.replace(/\n/g, "<br/>")}</div>
-                    </div>
-                  </div>
-                </body>
-              </html>
-            `
+  <html lang="${i18n.language}" dir="${i18n.language === 'ar' ? 'rtl' : 'ltr'}">
+    <head>
+      <meta charset="UTF-8" />
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { padding: 20px; }
+        .field { margin-bottom: 10px; }
+        .label { font-weight: bold; }
+        .message-content { margin-${i18n.language === "ar" ? "right" : "left"}: 10px; white-space: pre-line; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="field">
+          <span class="label">${("Name")}:</span> ${values.name}
+        </div>
+         <div class="field">
+          <span class="label">${("ID number")}:</span> ${values.nationalNumber}
+        </div>
+        
+        <div class="field">
+          <span class="label">${("Phone Number")}:</span> ${values.PhoneNumber}
+        </div>
+        <div class="field">
+          <span class="label">${("Email")}:</span> ${values.email}
+        </div>
+        <div class="field">
+          <span class="label">${("Department")}:</span> ${values.department}
+        </div>
+        <div class="field">
+          <span class="label">${("Message")}:</span>
+          <div class="message-content">
+            ${values.message.replace(/\n/g, "<br/>")}
+          </div>
+        </div>
+      </div>
+    </body>
+  </html>
+`
+
+
           };
 
           try {
@@ -166,50 +234,186 @@ const EnhancedEmailForm = () => {
           }
         }}
       >
-        {({ isSubmitting, touched, errors, values, handleChange, handleBlur }) => (
+        {({ isSubmitting, touched, errors, setFieldValue }) => (
           <Form className="form-container">
-            {formFields.map((field, index) => (
-              <motion.div
-                key={field.name}
-                className="form-field"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-              >
-                <div className="input-wrapper">
-                  <div className="input-icon">
-                    <field.icon size={20} />
-                  </div>
-                  <Field
-                    as={EnhancedInput}
-                    fullWidth
-                    name={field.name}
-                    placeholder={field.placeholder}
-                    type={field.type}
-                    value={values[field.name]}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    className={touched[field.name] && errors[field.name] ? "error" : ""}
-                  />
+            {/* <FormControl fullWidth variant="outlined" margin="normal">
+              <Select
+                options={options}
+                onChange={(option) => setFieldValue("department", option.value)}
+                placeholder={t("Department")}
+                name="department"
+                styles={customStyles}
+              />
+              {touched.department && errors.department && (
+                <div style={{ color: "red", marginTop: "8px" }}>{errors.department}</div>
+              )}
+            </FormControl> */}
+
+            <motion.div
+              className="form-field"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+            >
+              <div className="input-wrapper">
+                <div className="input-icon">
+                  <User size={20} />
                 </div>
-                {touched[field.name] && errors[field.name] && (
-                  <motion.div
-                    className="error-message"
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {errors[field.name]}
-                  </motion.div>
-                )}
-              </motion.div>
-            ))}
+                <Field
+                  as={EnhancedInput}
+                  fullWidth
+                  name="name"
+                  placeholder={t("Name")}
+                  type="text"
+                  helperText={touched.name && errors.name ? errors.name : ""}
+                  error={touched.name && Boolean(errors.name)}
+                />
+              </div>
+              {touched.name && errors.name && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {errors.name}
+                </motion.div>
+              )}
+            </motion.div>
+
+            <motion.div
+              className="form-field"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+            >
+              <div className="input-wrapper">
+                <div className="input-icon">
+                  <Hash size={20} />
+                </div>
+                <Field
+                  as={EnhancedInput}
+                  fullWidth
+                  name="nationalNumber"
+                  placeholder={t("nationalNumber")}
+                  type="number"
+                  helperText={touched.nationalNumber && errors.nationalNumber ? errors.nationalNumber : ""}
+                  error={touched.nationalNumber && Boolean(errors.nationalNumber)}
+                />
+              </div>
+              {touched.nationalNumber && errors.nationalNumber && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {errors.nationalNumber}
+                </motion.div>
+              )}
+            </motion.div>
+
+            <motion.div
+              className="form-field"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.3 }}
+            >
+              <div className="input-wrapper">
+                <div className="input-icon">
+                  <Phone size={20} />
+                </div>
+                <Field
+                  as={EnhancedInput}
+                  fullWidth
+                  name="PhoneNumber"
+                  placeholder={t("PhoneNumber")}
+                  type="number"
+                  helperText={touched.PhoneNumber && errors.PhoneNumber ? errors.PhoneNumber : ""}
+                  error={touched.PhoneNumber && Boolean(errors.PhoneNumber)}
+                />
+              </div>
+              {touched.PhoneNumber && errors.PhoneNumber && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {errors.PhoneNumber}
+                </motion.div>
+              )}
+            </motion.div>
+
+            <motion.div
+              className="form-field"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.4 }}
+            >
+              <div className="input-wrapper">
+                <div className="input-icon">
+                  <Mail size={20} />
+                </div>
+                <Field
+                  as={EnhancedInput}
+                  fullWidth
+                  name="email"
+                  placeholder={t("Email")}
+                  type="email"
+                  helperText={touched.email && errors.email ? errors.email : ""}
+                  error={touched.email && Boolean(errors.email)}
+                />
+              </div>
+              {touched.email && errors.email && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {errors.email}
+                </motion.div>
+              )}
+            </motion.div>
 
             <motion.div
               className="form-field"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.5 }}
+            >
+              <div className="input-wrapper">
+                <div className="input-icon">
+                  <FileText size={20} />
+                </div>
+                <Field
+                  as={EnhancedInput}
+                  fullWidth
+                  name="subject"
+                  placeholder={t("Subject")}
+                  type="text"
+                  helperText={touched.subject && errors.subject ? errors.subject : ""}
+                  error={touched.subject && Boolean(errors.subject)}
+                />
+              </div>
+              {touched.subject && errors.subject && (
+                <motion.div
+                  className="error-message"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {errors.subject}
+                </motion.div>
+              )}
+            </motion.div>
+
+            <motion.div
+              className="form-field"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.6 }}
             >
               <div className="input-wrapper textarea-wrapper">
                 <div className="input-icon">
@@ -222,10 +426,8 @@ const EnhancedEmailForm = () => {
                   placeholder={t("Message")}
                   multiline
                   rows={4}
-                  value={values.message}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  className={touched.message && errors.message ? "error" : ""}
+                  helperText={touched.message && errors.message ? errors.message : ""}
+                  error={touched.message && Boolean(errors.message)}
                 />
               </div>
               {touched.message && errors.message && (
@@ -243,16 +445,16 @@ const EnhancedEmailForm = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.6 }}
+              transition={{ duration: 0.4, delay: 0.7 }}
             >
               <Button
                 type="submit"
                 variant="contained"
                 disabled={isSubmitting}
                 className="submit-button"
-                startIcon={<Send size={20} />}
+                style={{ marginTop: "16px", background: "var(--main-color)" }}
               >
-                {isSubmitting ? t("Sending...") : t("Send Message")}
+                {t("Send")}
               </Button>
             </motion.div>
           </Form>
