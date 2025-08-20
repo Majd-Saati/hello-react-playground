@@ -1,31 +1,39 @@
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import classes from "./Article.module.css"; // Import the CSS file
+import classes from "./Article.module.css";
 import Layout from "../../../Layout/MainLayout";
-import { FiUser } from "react-icons/fi";
 import { CgCalendarDates } from "react-icons/cg";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 
 const Article = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const [imageError, setImageError] = useState(false);
   
   // Memoize article to prevent unnecessary re-renders
   const article = useMemo(() => {
     return location.state?.article;
   }, [location.state?.article]);
 
+  // Check if image source is valid
+  const isValidImageSource = useCallback((src) => {
+    if (!src) return false;
+    if (src.includes('data:null') || src.includes('base64,null')) return false;
+    if (src === 'null' || src === 'undefined') return false;
+    return true;
+  }, []);
+
   // Scroll to top only once when component mounts
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  // Log only when article changes, not on every render
-  useEffect(() => {
-    if (article) {
-      console.log("Article loaded:", article.id);
-    }
-  }, [article]);
+  // Handle image error without causing re-renders
+  const handleImageError = useCallback((e) => {
+    console.error('Image failed to load:', article?.img);
+    setImageError(true);
+    e.target.style.display = 'none';
+  }, [article?.img]);
 
   if (!article) {
     return (
@@ -43,37 +51,24 @@ const Article = () => {
   return (
     <Layout>
       <div className={classes.article}>
-        {" "}
-        {article.img && (
+        {isValidImageSource(article.img) && !imageError && (
           <img
             className={classes.image}
             src={article.img}
             alt={article.title}
             loading="eager"
-            onLoad={() => console.log('Image loaded successfully')}
-            onError={(e) => {
-              console.error('Image failed to load:', article.img);
-              e.target.src = '/placeholder-image.jpg';
-            }}
+            onError={handleImageError}
           />
         )}
         <div className="container">
-          <h1 className={classes.title}> {article.title}</h1>
+          <h1 className={classes.title}>{article.title}</h1>
           <div className={classes.infoHolder}>
-            {/* <p className={classes.info}>
-              {" "}
-              <FiUser size={26} />
-              {article.author_name}
-            </p> */}
             <p className={classes.info}>
-              {" "}
               <CgCalendarDates size={26} />
               {article.publish_date}
             </p>
           </div>
-
           <p className={classes.content}>{article.content}</p>
-          {/* <p className={classes.description}>{article.description}</p> */}
         </div>
       </div>
     </Layout>
