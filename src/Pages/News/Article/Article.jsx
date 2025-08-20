@@ -27,6 +27,10 @@ const Article = () => {
           decoding="async"
           src={article.img}
           alt={article.title}
+          onError={(e) => {
+            console.error('Image failed to load:', article.img);
+            e.target.style.display = 'none';
+          }}
         />
         <div className="container">
           <h1 className={classes.title}> {article.title}</h1>
