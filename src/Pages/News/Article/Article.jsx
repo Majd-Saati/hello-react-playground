@@ -16,22 +16,25 @@ const Article = () => {
     return <div>{t("Loading...")}</div>;
   }
   useEffect(() => {
-    window.scroll(0, 0)
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
   return (
     <Layout>
       <div className={classes.article}>
         {" "}
-        <img
-          className={classes.image}
-          decoding="async"
-          src={article.img}
-          alt={article.title}
-          onError={(e) => {
-            console.error('Image failed to load:', article.img);
-            e.target.style.display = 'none';
-          }}
-        />
+        {article.img && (
+          <img
+            className={classes.image}
+            src={article.img}
+            alt={article.title}
+            loading="eager"
+            onLoad={() => console.log('Image loaded successfully')}
+            onError={(e) => {
+              console.error('Image failed to load:', article.img);
+              e.target.src = '/placeholder-image.jpg';
+            }}
+          />
+        )}
         <div className="container">
           <h1 className={classes.title}> {article.title}</h1>
           <div className={classes.infoHolder}>
