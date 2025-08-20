@@ -293,7 +293,6 @@ const AboutsUsPage = () => {
         </section>
 
         <div className="container">
-          {/* Vision & Mission Section */}
           <Box className={styles.sectionsContainer}>
             {sections?.map((section, index) => (
               <motion.div
