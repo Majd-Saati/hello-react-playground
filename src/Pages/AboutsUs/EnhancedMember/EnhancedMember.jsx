@@ -2,7 +2,7 @@ import React from "react";
 import { Crown, Star, User } from "lucide-react";
 import "./EnhancedMember.css";
 
-const EnhancedMember = ({ name, position, imgSrc, isChairman = false, isViceChairman = false }) => {
+const EnhancedMember = ({ name, position, imgSrc, isChairman = false, isViceChairman = false, index = 0 }) => {
   const getRoleIcon = () => {
     if (isChairman) return Crown;
     if (isViceChairman) return Star;
@@ -18,7 +18,7 @@ const EnhancedMember = ({ name, position, imgSrc, isChairman = false, isViceChai
   const Icon = getRoleIcon();
 
   return (
-    <div className={`enhanced-member ${getRoleClass()}`}>
+    <div className={`enhanced-member ${getRoleClass()}`} style={{ animationDelay: `${index * 0.1}s` }}>
       <div className="member-card">
         <div className="member-image-container">
           <img src={imgSrc} alt={name} className="member-image" />

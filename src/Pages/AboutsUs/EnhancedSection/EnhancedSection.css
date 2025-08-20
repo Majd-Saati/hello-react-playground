@@ -13,6 +13,12 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
+.enhanced-section.active {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(3, 135, 57, 0.2);
+  border: 2px solid rgba(3, 135, 57, 0.1);
+}
+
 .section-content {
   display: grid;
   grid-template-columns: 1fr;
