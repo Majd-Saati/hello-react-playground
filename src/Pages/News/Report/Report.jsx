@@ -25,7 +25,7 @@ const useStyles = makeStyles((theme) => ({
       height: 300,
     },
   },
-  content: {
+  cardContent: {
     display: "flex",
     flex: 1,
     flexDirection: "column",
@@ -42,11 +42,46 @@ const useStyles = makeStyles((theme) => ({
   },
   title: {
     lineHeight: "1.9",
+    fontSize: "1.25rem",
+    [theme.breakpoints.up("md")]: {
+      fontSize: "1.5rem",
+    },
+    [theme.breakpoints.up("lg")]: {
+      fontSize: "1.75rem",
+    },
+  },
+  description: {
+    fontSize: "0.875rem",
+    lineHeight: "1.6",
+    [theme.breakpoints.up("md")]: {
+      fontSize: "1rem",
+    },
+    [theme.breakpoints.up("lg")]: {
+      fontSize: "1.125rem",
+    },
+  },
+  content: {
+    fontSize: "0.875rem",
+    lineHeight: "1.8",
+    [theme.breakpoints.up("md")]: {
+      fontSize: "1rem",
+    },
+    [theme.breakpoints.up("lg")]: {
+      fontSize: "1.125rem",
+    },
   },
   news: {
     color: "var(--main-color)",
-    fontWeight: "500",
-    fontSize: "12px",
+    fontWeight: "600",
+    fontSize: "0.75rem",
+    letterSpacing: "0.5px",
+    textTransform: "uppercase",
+    [theme.breakpoints.up("md")]: {
+      fontSize: "0.875rem",
+    },
+    [theme.breakpoints.up("lg")]: {
+      fontSize: "1rem",
+    },
     "&:hover": {
       color: "var(--sec-color)",
       transition: "var(--main-transition)",
@@ -58,6 +93,13 @@ const useStyles = makeStyles((theme) => ({
     fontWeight: 500,
     color: "#8d8585",
     marginTop: "auto",
+    fontSize: "0.75rem",
+    [theme.breakpoints.up("md")]: {
+      fontSize: "0.875rem",
+    },
+    [theme.breakpoints.up("lg")]: {
+      fontSize: "1rem",
+    },
   },
 }));
 
@@ -99,7 +141,7 @@ const Report = ({
           image={image}
           title={title}
         />
-        <CardContent className={classes.content}>
+        <CardContent className={classes.cardContent}>
           <Box>
             <Typography
               gutterBottom
@@ -111,28 +153,25 @@ const Report = ({
             </Typography>
             <Typography
               gutterBottom
-              lineHeight={1.9}
+              className={classes.title}
               variant="h5"
               component="h2"
-              style={{ lineHeight: "1.8" }}
             >
               {title}
             </Typography>
             <Typography
               gutterBottom
-              variant="body2"
-              lineHeight={1.9}
+              className={classes.description}
               component="p"
             >
               {description}
             </Typography>
 
             <Typography
-              my={3}
-              variant="body2"
-              sx={{ lineHeight: "2 !important" }}
+              className={classes.content}
               color="textSecondary"
               component="p"
+              style={{ marginTop: "1rem" }}
             >
               {content.length > 500
                 ? `${content.substring(0, 500)}...`
