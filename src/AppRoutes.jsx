@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import Home from "./Pages/Home/Home";
-import ContactUs from "./Pages/ContactUs/ContactUs";
+import ContactUs from "./Pages/ContactUs/EnhancedContactUs";
 import Races from "./Pages/Races/Races";
 import News from "./Pages/News/News";
 import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
