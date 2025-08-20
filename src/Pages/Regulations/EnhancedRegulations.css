@@ -73,6 +73,37 @@
   padding: 0 20px;
 }
 
+.floating-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.floating-icon {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.floating-icon-1 {
+  top: 15%;
+  left: 8%;
+}
+
+.floating-icon-2 {
+  top: 20%;
+  right: 12%;
+}
+
+.floating-icon-3 {
+  bottom: 25%;
+  left: 15%;
+}
+
 .hero-icon {
   margin-bottom: 30px;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
@@ -247,6 +278,10 @@
 @media (max-width: 768px) {
   .regulations-hero {
     padding: 80px 0;
+  }
+  
+  .floating-elements {
+    display: none;
   }
   
   .regulations-grid {

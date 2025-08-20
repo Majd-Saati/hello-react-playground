@@ -109,6 +109,50 @@ const EnhancedRegulations = () => {
                 }}
               ></motion.div>
             </div>
+            <div className="floating-elements">
+              <motion.div 
+                className="floating-icon floating-icon-1"
+                animate={{ 
+                  y: [-20, 20, -20],
+                  rotate: [0, 10, 0]
+                }}
+                transition={{ 
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <BookOpen size={32} />
+              </motion.div>
+              <motion.div 
+                className="floating-icon floating-icon-2"
+                animate={{ 
+                  y: [20, -20, 20],
+                  rotate: [0, -10, 0]
+                }}
+                transition={{ 
+                  duration: 7,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Shield size={28} />
+              </motion.div>
+              <motion.div 
+                className="floating-icon floating-icon-3"
+                animate={{ 
+                  y: [-15, 15, -15],
+                  rotate: [0, 5, 0]
+                }}
+                transition={{ 
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Scale size={30} />
+              </motion.div>
+            </div>
           </motion.div>
           <div className="hero-content">
             <motion.div
