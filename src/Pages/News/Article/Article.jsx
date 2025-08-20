@@ -1,5 +1,6 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ArrowLeft } from "lucide-react";
 import classes from "./Article.module.css";
 import Layout from "../../../Layout/MainLayout";
 import { CgCalendarDates } from "react-icons/cg";
@@ -8,6 +9,7 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 const Article = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Memoize article to prevent unnecessary re-renders
   const article = location.state?.article
@@ -36,6 +38,18 @@ console.log('article',article);
   return (
     <Layout>
       <div className={classes.article}>
+        {/* Back Button */}
+        <div className={classes.backButtonContainer}>
+          <button 
+            className={classes.backButton}
+            onClick={() => navigate('/news')}
+            aria-label={t("Back to News")}
+          >
+            <ArrowLeft size={20} />
+            <span>{t("Back to News")}</span>
+          </button>
+        </div>
+        
         {
           <img
             className={classes.image}

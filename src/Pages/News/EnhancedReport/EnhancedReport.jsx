@@ -15,6 +15,7 @@ const EnhancedReport = ({
   file_blob,
   file_mime_type,
   file_name,
+  viewMode = 'grid',
 }) => {
   const { t } = useTranslation();
   
@@ -33,7 +34,7 @@ const EnhancedReport = ({
 
   return (
     <Link to={`/news/${id}`} state={{ article }} className="report-link">
-      <article className="enhanced-report">
+      <article className={`enhanced-report ${viewMode === 'horizontal' ? 'horizontal-layout' : ''}`}>
         <div className="report-image-container">
           <img 
             src={image || '/api/placeholder/400/250'} 
@@ -53,7 +54,16 @@ const EnhancedReport = ({
             <h3 className="report-title">{title}</h3>
             <p className="report-description">{description}</p>
             
-            {content && (
+            {content && viewMode === 'horizontal' && (
+              <p className="report-excerpt">
+                {content.length > 200 
+                  ? `${content.substring(0, 200)}...` 
+                  : content
+                }
+              </p>
+            )}
+            
+            {content && viewMode === 'grid' && (
               <p className="report-excerpt">
                 {content.length > 120 
                   ? `${content.substring(0, 120)}...` 

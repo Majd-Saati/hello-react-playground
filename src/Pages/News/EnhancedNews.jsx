@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Newspaper, Clock, User, Calendar, BookOpen, TrendingUp } from "lucide-react";
+import { Newspaper, Clock, User, Calendar, BookOpen, TrendingUp, Grid3X3, List, ArrowLeft } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedReport from "./EnhancedReport/EnhancedReport";
 import { useGetNewsMutation } from "../../redux/RtkSlices/newsSlice";
@@ -15,6 +15,7 @@ const EnhancedNews = () => {
   const [getNews, { data, isLoading }] = useGetNewsMutation();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 300], [0, 100]);
+  const [viewMode, setViewMode] = React.useState('grid'); // 'grid' or 'horizontal'
 
   useEffect(() => {
     getNews({ headers: headers });
@@ -220,14 +221,35 @@ const EnhancedNews = () => {
               <p className="section-subtitle">
                 {t("Discover the latest stories and updates from our newsroom")}
               </p>
+              
+              {/* View Mode Switcher */}
+              <div className="view-mode-switcher">
+                <button
+                  className={`mode-button ${viewMode === 'grid' ? 'active' : ''}`}
+                  onClick={() => setViewMode('grid')}
+                  aria-label={t("Grid View")}
+                >
+                  <Grid3X3 size={20} />
+                  <span>{t("Grid")}</span>
+                </button>
+                <button
+                  className={`mode-button ${viewMode === 'horizontal' ? 'active' : ''}`}
+                  onClick={() => setViewMode('horizontal')}
+                  aria-label={t("List View")}
+                >
+                  <List size={20} />
+                  <span>{t("List")}</span>
+                </button>
+              </div>
             </div>
-            <div className="news-grid">
+            <div className={`news-grid ${viewMode === 'horizontal' ? 'horizontal-view' : ''}`}>
               {transformedNews?.map((article, index) => (
                 <motion.div
                   key={article.id}
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
+                  className={viewMode === 'horizontal' ? 'horizontal-item' : ''}
                 >
                   <EnhancedReport
                     id={article.id}
@@ -240,6 +262,7 @@ const EnhancedNews = () => {
                     file_blob={article.file_blob}
                     file_mime_type={article.file_mime_type}
                     file_name={article.file_name}
+                    viewMode={viewMode}
                   />
                 </motion.div>
               ))}
