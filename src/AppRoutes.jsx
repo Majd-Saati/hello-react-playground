@@ -8,7 +8,7 @@ import NotFound from "./Pages/NotFound/NotFound";
 import Article from "./Pages/News/Article/Article";
 import Regulations from "./Pages/Regulations/Regulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
-import TestAboutUs from "./Pages/AboutsUs/TestAboutUs";
+import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage";
 import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
@@ -26,7 +26,7 @@ const AppRoutes = () => {
       <Route path="/news/:articleId" element={<Article />} />
       <Route path="/regulations" element={<Regulations />} />
       <Route path="/Sword-of-points" element={<SwordOfPoints />} />
-      <Route path="/about-us" element={<TestAboutUs />} />
+      <Route path="/about-us" element={<AboutsUsPage />} />
       <Route path="/trainer-of-the-season" element={<TrainerSeason />} />
       <Route path="/camel-of-the-season" element={<CamelSeason />} />
       <Route path="/best-photo" element={<BestPhoto />} />
