@@ -53,7 +53,7 @@ function ImgCarousel({ sliderimgs }) {
   return (
     <Carousel
       animation="slide"
-      indicators={true}
+      indicators={false}
       duration={800}
       navButtonsAlwaysVisible
       autoPlay={true}
