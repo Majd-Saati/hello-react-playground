@@ -8,9 +8,10 @@ import { Grid } from "@mui/material";
 import Map from "../../components/Map/Map";
 import EnhancedInfoBox from "./EnhancedInfoBox/EnhancedInfoBox";
 import EnhancedEmailForm from "./EnhancedEmailForm";
-import "./EnhancedContact.css";
+import "./EnhancedContactUs.css";
 
 const EnhancedContactUs = () => {
+  console.log("EnhancedContactUs component is loading!"); // Debug log
   const { t, i18n } = useTranslation();
   const info = useSelector((state) => state.dataSlice.info);
   const [activeSection, setActiveSection] = useState(0);
