@@ -8,32 +8,17 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 const Article = () => {
   const { t } = useTranslation();
   const location = useLocation();
-  const [imageError, setImageError] = useState(false);
-  
-  // Memoize article to prevent unnecessary re-renders
-  const article = useMemo(() => {
-    return location.state?.article;
-  }, [location.state?.article]);
 
-  // Check if image source is valid
-  const isValidImageSource = useCallback((src) => {
-    if (!src) return false;
-    if (src.includes('data:null') || src.includes('base64,null')) return false;
-    if (src === 'null' || src === 'undefined') return false;
-    return true;
-  }, []);
+  // Memoize article to prevent unnecessary re-renders
+  const article = location.state?.article
+console.log('article',article);
 
   // Scroll to top only once when component mounts
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0 });
   }, []);
 
-  // Handle image error without causing re-renders
-  const handleImageError = useCallback((e) => {
-    console.error('Image failed to load:', article?.img);
-    setImageError(true);
-    e.target.style.display = 'none';
-  }, [article?.img]);
+
 
   if (!article) {
     return (
@@ -51,16 +36,15 @@ const Article = () => {
   return (
     <Layout>
       <div className={classes.article}>
-        {isValidImageSource(article.img) && !imageError && (
+        {
           <img
             className={classes.image}
-            src={article.img}
+            src={article.imgUrl}
             alt={article.title}
             loading="eager"
-            onError={handleImageError}
           />
-        )}
-        <div className="container">
+        }
+        <div className="">
           <h1 className={classes.title}>{article.title}</h1>
           <div className={classes.infoHolder}>
             <p className={classes.info}>
