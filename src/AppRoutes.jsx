@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./Pages/Home/Home";
 import EnhancedContactUs from "./Pages/ContactUs/EnhancedContactUs";
 import Races from "./Pages/Races/Races";
-import News from "./Pages/News/News";
+import EnhancedNews from "./Pages/News/EnhancedNews";
 import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
 import NotFound from "./Pages/NotFound/NotFound";
 import Article from "./Pages/News/Article/Article";
@@ -22,7 +22,7 @@ const AppRoutes = () => {
       <Route path="/contact" element={<EnhancedContactUs />} />
       <Route path="/races/results" element={<Races />} />
       <Route path="/races/programme" element={<RacesProgramme />} />
-      <Route path="/news" element={<News />} />
+      <Route path="/news" element={<EnhancedNews />} />
       <Route path="/news/:articleId" element={<Article />} />
       <Route path="/regulations" element={<EnhancedRegulations />} />
       <Route path="/Sword-of-points" element={<SwordOfPoints />} />
