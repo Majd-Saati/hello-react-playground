@@ -8,11 +8,25 @@
     position: fixed;
     top: 0;
     left: 0;
-    background: linear-gradient(135deg, #038739 0%, #66df98 100%);
+    background: linear-gradient(135deg, #038739 0%, #2d8f5c 25%, #66df98 75%, #4bc373 100%);
     z-index: 9999;
     opacity: 1;
     visibility: visible;
     transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+    overflow: hidden;
+}
+
+.center-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: floatingDots 20s linear infinite;
+    opacity: 0.3;
 }
   
 .center-container.fadeOut {
@@ -20,17 +34,71 @@
     visibility: hidden;
 }
 
-/* Logo styles */
-.mylogo {
-    animation: logoBreath 1.5s ease-in-out infinite;
+/* Logo wrapper */
+.loader-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Rotating rings */
+.ring-outer {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 2px solid transparent;
+    border-top: 2px solid rgba(255, 255, 255, 0.6);
+    border-right: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: rotateClockwise 3s linear infinite;
+}
+
+.ring-middle {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border: 2px solid transparent;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: rotateCounterClockwise 2s linear infinite;
+}
+
+.ring-inner {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Glow effect */
+.glow-effect {
+    position: absolute;
     width: 100px;
     height: 100px;
-    filter: drop-shadow(0 2px 15px rgba(255, 255, 255, 0.4));
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
+    animation: glowPulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* Logo styles */
+.mylogo {
+    animation: logoBreathEnhanced 2s ease-in-out infinite;
+    width: 100px;
+    height: 100px;
+    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.5));
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
     padding: 20px;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
     object-fit: contain;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* Responsive logo sizes */
@@ -40,6 +108,26 @@
         height: 80px;
         padding: 15px;
     }
+    
+    .ring-outer {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .ring-middle {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .ring-inner {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .glow-effect {
+        width: 80px;
+        height: 80px;
+    }
 }
 
 @media (min-width: 1200px) {
@@ -47,6 +135,95 @@
         width: 120px;
         height: 120px;
         padding: 25px;
+    }
+    
+    .ring-outer {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .ring-middle {
+        width: 170px;
+        height: 170px;
+    }
+    
+    .ring-inner {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .glow-effect {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Enhanced Animations */
+@keyframes logoBreathEnhanced {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.9;
+    }
+    25% {
+        transform: scale(1.05) rotate(1deg);
+        opacity: 0.95;
+    }
+    50% {
+        transform: scale(1.1) rotate(0deg);
+        opacity: 1;
+    }
+    75% {
+        transform: scale(1.05) rotate(-1deg);
+        opacity: 0.95;
+    }
+}
+
+@keyframes rotateClockwise {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateCounterClockwise {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+@keyframes floatingDots {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(-50px, -50px);
     }
 }
 

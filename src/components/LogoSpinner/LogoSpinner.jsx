@@ -18,7 +18,22 @@ const LogoSpinner = ({ isVisible = true }) => {
 
   return (
     <div className={`${classes['center-container']} ${!isVisible ? classes.fadeOut : ''}`}>
-      <img className={classes.mylogo} src={logo} alt="Saudi Camel Federation Logo" />
+      <div className={classes['loader-wrapper']}>
+        {/* Outer rotating ring */}
+        <div className={classes['ring-outer']}></div>
+        
+        {/* Middle rotating ring */}
+        <div className={classes['ring-middle']}></div>
+        
+        {/* Inner pulsing ring */}
+        <div className={classes['ring-inner']}></div>
+        
+        {/* Logo */}
+        <img className={classes.mylogo} src={logo} alt="Saudi Camel Federation Logo" />
+        
+        {/* Glow effect */}
+        <div className={classes['glow-effect']}></div>
+      </div>
     </div>
   );
 };
