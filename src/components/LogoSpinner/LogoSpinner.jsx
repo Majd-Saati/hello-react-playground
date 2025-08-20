@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import classes from './logoSpinner.module.css';
-import logo from '../../assets/images/logo_new.png';
+import logo from '../../assets/images/loader-logo.png';
 
 const LogoSpinner = ({ isVisible = true }) => {
   const [shouldRender, setShouldRender] = useState(isVisible);
