@@ -737,37 +737,45 @@
   box-shadow: 0 6px 18px rgba(0, 197, 81, 0.4);
 }
 
-/* React Select dropdown fixes - Complete isolation from backdrop effects */
+/* React Select dropdown fixes - Proper positioning and layering */
 .search :global([class*="react-select__menu"]),
 .search :global([class*="__menu"]),
 .search :global(.css-26l3qy-menu) {
-  z-index: 99999 !important;
-  position: fixed !important;
+  z-index: 999999 !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
   background: #ffffff !important;
   border: 1px solid #ddd !important;
   border-radius: 4px !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
   max-height: 200px !important;
   overflow-y: auto !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  margin-top: 2px !important;
 }
 
 .mobileSearchContainer :global([class*="react-select__menu"]),
 .mobileSearchContainer :global([class*="__menu"]),
 .mobileSearchContainer :global(.css-26l3qy-menu) {
-  z-index: 99999 !important;
-  position: fixed !important;
+  z-index: 999999 !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
   background: #ffffff !important;
   border: 1px solid #ddd !important;
   border-radius: 4px !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
   max-height: 200px !important;
   overflow-y: auto !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  margin-top: 2px !important;
 }
 
 /* Ensure dropdown options are completely opaque */
@@ -777,9 +785,10 @@
   background: #ffffff !important;
   color: #333333 !important;
   opacity: 1 !important;
-  z-index: 100000 !important;
+  z-index: 1000000 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  padding: 8px 12px !important;
 }
 
 .mobileSearchContainer :global([class*="react-select__option"]),
@@ -788,9 +797,10 @@
   background: #ffffff !important;
   color: #333333 !important;
   opacity: 1 !important;
-  z-index: 100000 !important;
+  z-index: 1000000 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  padding: 8px 12px !important;
 }
 
 /* Hover states */
@@ -813,19 +823,6 @@
   color: #ffffff !important;
 }
 
-/* Ensure dropdown containers don't cause overflow */
-.search .MuiGrid-item,
-.mobileSearchContainer .search .MuiGrid-item {
-  overflow: visible !important;
-  position: relative;
-}
-
-/* Prevent horizontal scroll from dropdowns */
-.search .MuiGrid-container,
-.mobileSearchContainer .search .MuiGrid-container {
-  overflow-x: visible !important;
-}
-
 /* Fix react-select container positioning */
 .search :global([class*="react-select__control"]),
 .mobileSearchContainer :global([class*="react-select__control"]) {
@@ -833,4 +830,22 @@
   z-index: 1 !important;
   background: #ffffff !important;
   opacity: 1 !important;
+}
+
+/* Ensure proper container stacking context */
+.search > div[class*="MuiGrid-item"],
+.mobileSearchContainer .search > div[class*="MuiGrid-item"] {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Prevent layout shifts */
+.search,
+.mobileSearchContainer .search {
+  overflow: visible !important;
+}
+
+.search .MuiGrid-container,
+.mobileSearchContainer .search .MuiGrid-container {
+  overflow: visible !important;
 }
