@@ -321,14 +321,14 @@ const Races = () => {
                 </div>
                 <Grid
                   container
-                  spacing={isLargeScreen ? 2 : 1}
+                  spacing={1}
                   style={{
                     justifyContent: "center",
                     alignItems: "flex-end",
                     width: "100%",
                   }}
                 >
-                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
+                  <Grid item xs={12} sm={6} md={6} lg={2.4} xl={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Event")}
                     </Typography>
@@ -341,7 +341,7 @@ const Races = () => {
                       }}
                     />
                   </Grid>
-                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
+                  <Grid item xs={12} sm={6} md={6} lg={2.4} xl={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Type")}
                     </Typography>
@@ -361,12 +361,14 @@ const Races = () => {
                       }}
                     />
                   </Grid>
-                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
+                  <Grid item xs={12} sm={6} md={6} lg={2.4} xl={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Sex")}
                     </Typography>
                     {sexLoading ? (
-                      <CircularProgress size={20} sx={{ color: "#00c551" }} />
+                      <Box display="flex" justifyContent="center" py={2}>
+                        <CircularProgress size={20} sx={{ color: "#00c551" }} />
+                      </Box>
                     ) : (
                       <Select
                         styles={customStyles}
@@ -384,12 +386,14 @@ const Races = () => {
                       />
                     )}
                   </Grid>
-                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
+                  <Grid item xs={12} sm={6} md={6} lg={2.4} xl={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Age")}
                     </Typography>
                     {ageLoading ? (
-                      <CircularProgress size={20} sx={{ color: "#00c551" }} />
+                      <Box display="flex" justifyContent="center" py={2}>
+                        <CircularProgress size={20} sx={{ color: "#00c551" }} />
+                      </Box>
                     ) : (
                       <Select
                         styles={customStyles}
@@ -407,7 +411,8 @@ const Races = () => {
                     xs={12}
                     sm={12}
                     md={12}
-                    lg={3.2}
+                    lg={2.4}
+                    xl={2.2}
                     display="flex"
                     justifyContent="center"
                     alignItems="center"
@@ -419,7 +424,7 @@ const Races = () => {
                         justifyContent="center"
                         alignItems="center"
                         height="100%"
-                        mt={{ xs: 1, lg: 0 }}
+                        py={2}
                       >
                         <CircularProgress size={20} sx={{ color: "#00c551" }} />
                       </Box>
@@ -429,7 +434,7 @@ const Races = () => {
                         justifyContent="center"
                         alignItems="center"
                         height="100%"
-                        mt={{ xs: 1, lg: 0 }}
+                        py={{ xs: 1, lg: 0 }}
                       >
                         <SearchIcon
                           className={classes.icon}
