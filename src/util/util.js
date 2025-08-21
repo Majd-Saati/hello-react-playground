@@ -9,6 +9,7 @@ export const customStyles = {
     },
     padding: "5px",
     zIndex: 1,
+    minHeight: "38px",
   }),
   placeholder: (provided) => ({
     ...provided,
@@ -26,15 +27,22 @@ export const customStyles = {
     position: "absolute",
     backgroundColor: "white",
     border: "1px solid #ddd",
+    maxHeight: "200px",
+    overflowY: "auto",
   }),
   menuPortal: (provided) => ({
     ...provided,
     zIndex: 9999,
   }),
+  menuList: (provided) => ({
+    ...provided,
+    maxHeight: "200px",
+    overflowY: "auto",
+  }),
   option: (provided, state) => ({
     ...provided,
     backgroundColor: state.isSelected
-      ? "var(--main-color)!important"
+      ? "#009879"
       : state.isFocused
       ? "#e9e9e9"
       : "white",
@@ -42,6 +50,8 @@ export const customStyles = {
     "&:hover": {
       backgroundColor: "#f1f1f1",
     },
+    padding: "8px 12px",
+    cursor: "pointer",
   }),
 };
 export const dataAosDuration="3000"
