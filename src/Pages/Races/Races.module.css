@@ -150,14 +150,27 @@
 /* Mobile-specific styles - search widget outside background */
 .mobileSearchContainer {
   display: block;
-  padding: 1rem;
+  padding: 0.75rem;
   background: #f8f9fa;
+  margin: 0;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
   .mobileSearchContainer {
     display: none;
   }
+}
+
+/* Mobile search widget specific styles */
+.mobileSearchContainer .search {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  background: rgba(24, 37, 21, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .desktopSearchContainer {
@@ -354,7 +367,7 @@
     font-size: 1.3rem;
   }
 }
-/* Responsive styles */
+/* Mobile responsive improvements */
 @media (max-width: 480px) {
   .searchHolder {
     padding: 1rem 10px;
@@ -386,6 +399,23 @@
     font-size: 0.7rem;
     padding: 0.3rem 0.6rem;
     gap: 0.3rem;
+  }
+
+  /* Mobile search container adjustments */
+  .mobileSearchContainer {
+    padding: 0.5rem;
+  }
+  
+  .mobileSearchContainer .search {
+    padding: 0.75rem;
+    border-radius: 10px;
+  }
+  
+  .mobileSearchContainer .searchHeader {
+    font-size: 0.7rem;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
   }
 }
 
