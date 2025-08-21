@@ -321,14 +321,14 @@ const Races = () => {
                 </div>
                 <Grid
                   container
-                  spacing={isLargeScreen ? 3 : 2}
+                  spacing={isLargeScreen ? 2 : 1}
                   style={{
                     justifyContent: "center",
-                    alignItems: "center",
+                    alignItems: "flex-end",
                     width: "100%",
                   }}
                 >
-                  <Grid item xs={6} lg={2}>
+                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Event")}
                     </Typography>
@@ -341,7 +341,7 @@ const Races = () => {
                       }}
                     />
                   </Grid>
-                  <Grid item xs={6} lg={2}>
+                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Type")}
                     </Typography>
@@ -361,12 +361,12 @@ const Races = () => {
                       }}
                     />
                   </Grid>
-                  <Grid item xs={6} lg={2}>
+                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Sex")}
                     </Typography>
                     {sexLoading ? (
-                      <CircularProgress size={20} sx={{ color: "#fff" }} />
+                      <CircularProgress size={20} sx={{ color: "#00c551" }} />
                     ) : (
                       <Select
                         styles={customStyles}
@@ -374,22 +374,22 @@ const Races = () => {
                         placeholder={t("Sex")}
                         onChange={(selected) => {
                           setSelectedSex(selected.value);
-                           getAge({
-                             headers: headers,
-                             selectedRaceId,
-                             type,
-                             sex: selected.value,
-                           });
+                          getAge({
+                            headers: headers,
+                            selectedRaceId,
+                            type,
+                            sex: selected.value,
+                          });
                         }}
                       />
                     )}
                   </Grid>
-                  <Grid item xs={6} lg={2}>
+                  <Grid item xs={12} sm={6} md={3} lg={2.2}>
                     <Typography variant="body2" className={classes.selectLabel}>
                       {t("Age")}
                     </Typography>
                     {ageLoading ? (
-                      <CircularProgress size={20} sx={{ color: "#fff" }} />
+                      <CircularProgress size={20} sx={{ color: "#00c551" }} />
                     ) : (
                       <Select
                         styles={customStyles}
@@ -404,10 +404,13 @@ const Races = () => {
 
                   <Grid
                     item
-                    xs={6}
-                    lg={1}
+                    xs={12}
+                    sm={12}
+                    md={12}
+                    lg={3.2}
                     display="flex"
-                    flexDirection={"column"}
+                    justifyContent="center"
+                    alignItems="center"
                     className={classes.searchIcon}
                   >
                     {RoundsLoading ? (
@@ -416,9 +419,9 @@ const Races = () => {
                         justifyContent="center"
                         alignItems="center"
                         height="100%"
-                        mt={{ xs: 2, lg: "2rem" }}
+                        mt={{ xs: 1, lg: 0 }}
                       >
-                        <CircularProgress size={20} sx={{ color: "#fff" }} />
+                        <CircularProgress size={20} sx={{ color: "#00c551" }} />
                       </Box>
                     ) : (
                       <Box
@@ -426,7 +429,7 @@ const Races = () => {
                         justifyContent="center"
                         alignItems="center"
                         height="100%"
-                        mt={{ xs: 2, lg: "2rem" }}
+                        mt={{ xs: 1, lg: 0 }}
                       >
                         <SearchIcon
                           className={classes.icon}

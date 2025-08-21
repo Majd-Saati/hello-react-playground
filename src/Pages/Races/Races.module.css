@@ -90,9 +90,11 @@
 
 /* Search holder styles */
 .searchHolder {
-  padding: 2rem 20px;
+  padding: 1.5rem 15px;
   position: relative;
   z-index: 10;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .headerHolder {
@@ -101,41 +103,50 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .iconHeader {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .headerIcon {
   color: #00c551;
   filter: drop-shadow(0 0 10px rgba(0, 197, 81, 0.3));
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
 .statsRow {
   display: flex;
-  gap: 2rem;
-  margin-top: 1.5rem;
+  gap: 1rem;
+  margin-top: 1rem;
   flex-wrap: wrap;
   justify-content: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .statItem {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   background: rgba(255, 255, 255, 0.1);
-  padding: 0.5rem 1rem;
-  border-radius: 25px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
 .statItem:hover {
@@ -145,7 +156,7 @@
 }
 
 .searchHolder h1,
-h4 {
+.searchHolder h4 {
   color: #fff;
   position: relative;
   z-index: 3;
@@ -155,59 +166,123 @@ h4 {
 
 .searchHolder h1 {
   font-weight: 700;
-  font-size: 2.5em;
+  font-size: 1.8rem;
   background: linear-gradient(135deg, #fff, #00c551);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  line-height: 1.2;
 }
 
 .searchHolder h4 {
   font-weight: 400 !important;
-  font-size: 1.2em;
+  font-size: 1rem;
   opacity: 0.9;
+  line-height: 1.3;
 }
-/* Define responsive styles for headers */
-@media (max-width: 768px) {
+/* Responsive styles */
+@media (max-width: 480px) {
+  .searchHolder {
+    padding: 1rem 10px;
+  }
+  
   .iconHeader {
-    flex-direction: column;
     gap: 0.5rem;
   }
   
+  .headerIcon {
+    width: 20px;
+    height: 20px;
+  }
+  
   .searchHolder h1 {
-    font-size: 2em;
+    font-size: 1.4rem;
   }
   
   .searchHolder h4 {
-    font-size: 1.1em;
+    font-size: 0.9rem;
   }
   
   .statsRow {
-    gap: 1rem;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  
+  .statItem {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    gap: 0.3rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .searchHolder {
+    padding: 1.2rem 15px;
+  }
+  
+  .searchHolder h1 {
+    font-size: 1.6rem;
+  }
+  
+  .searchHolder h4 {
+    font-size: 0.95rem;
+  }
+  
+  .statsRow {
+    gap: 0.8rem;
   }
   
   .statItem {
     font-size: 0.8rem;
-    padding: 0.4rem 0.8rem;
+    padding: 0.35rem 0.7rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .searchHolder {
+    padding: 2rem 20px;
+  }
+  
+  .searchHolder h1 {
+    font-size: 2.2rem;
+  }
+  
+  .searchHolder h4 {
+    font-size: 1.1rem;
+  }
+  
+  .headerIcon {
+    width: 32px;
+    height: 32px;
   }
 }
 
 @media (min-width: 1200px) {
   .searchHolder {
-    padding: 3rem 20px;
+    padding: 2.5rem 30px;
   }
   
   .searchHolder h1 {
-    font-size: 3.5rem;
+    font-size: 2.8rem;
   }
   
   .searchHolder h4 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
   
   .headerIcon {
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .statsRow {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .statItem {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
   }
 }
 
@@ -216,50 +291,90 @@ h4 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 90%;
+  width: 95%;
   max-width: 1200px;
-  margin: 2rem auto 0;
-  background: rgba(24, 37, 21, 0.9);
-  padding: 2rem;
-  border-radius: 20px;
+  margin: 1rem auto 0;
+  background: rgba(24, 37, 21, 0.92);
+  padding: 1.5rem;
+  border-radius: 16px;
   z-index: 10;
   position: relative;
-  gap: 1.5rem;
+  gap: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(15px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
 
 .searchHeader {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   color: #00c551;
   font-weight: 600;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
   border-bottom: 1px solid rgba(0, 197, 81, 0.2);
 }
 
-@media (max-width: 768px) {
+/* Search responsive styles */
+@media (max-width: 480px) {
   .search {
-    width: 95%;
-    padding: 1.5rem;
-    gap: 1rem;
+    width: 98%;
+    padding: 1rem;
+    gap: 0.8rem;
+    border-radius: 12px;
+    margin: 0.5rem auto 0;
+  }
+  
+  .searchHeader {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    gap: 0.4rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .search {
+    width: 96%;
+    padding: 1.3rem;
+    gap: 0.9rem;
+  }
+  
+  .searchHeader {
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .search {
+    width: 92%;
+    padding: 1.8rem;
+    gap: 1.2rem;
   }
   
   .searchHeader {
     font-size: 1rem;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
   }
 }
 
 @media (min-width: 1200px) {
   .search {
-    margin-top: 3rem;
-    padding: 2.5rem;
+    width: 88%;
+    margin: 1.5rem auto 0;
+    padding: 2rem;
+    gap: 1.3rem;
+  }
+  
+  .searchHeader {
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
   }
 }
 /* Select component styles */
@@ -285,25 +400,79 @@ h4 {
 .selectLabel {
   color: #00c551 !important;
   font-weight: 600 !important;
-  margin-bottom: 8px !important;
-  font-size: 0.95em !important;
+  margin-bottom: 6px !important;
+  font-size: 0.8rem !important;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+}
+
+.searchIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .icon {
-  padding: 0.6em !important;
+  padding: 0.7rem !important;
   border-radius: 8px;
   background: linear-gradient(135deg, #00c551, #00a644);
   color: #fff;
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(0, 197, 81, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .icon:hover {
   background: linear-gradient(135deg, #00a644, #008f3a);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(0, 197, 81, 0.4);
+}
+
+/* Select label responsive styles */
+@media (max-width: 480px) {
+  .selectLabel {
+    font-size: 0.7rem !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.2px;
+  }
+  
+  .icon {
+    padding: 0.6rem !important;
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .selectLabel {
+    font-size: 0.75rem !important;
+    margin-bottom: 5px !important;
+  }
+  
+  .icon {
+    padding: 0.65rem !important;
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .selectLabel {
+    font-size: 0.85rem !important;
+    margin-bottom: 8px !important;
+    letter-spacing: 0.4px;
+  }
+  
+  .icon {
+    padding: 0.8rem !important;
+    min-width: 48px;
+    min-height: 48px;
+  }
 }
