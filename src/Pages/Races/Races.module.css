@@ -116,7 +116,7 @@
 .searchHolder {
   padding: 1rem 10px;
   position: relative;
-  z-index: 10;
+  z-index: 9999;
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -159,6 +159,8 @@
   width: 100%;
   box-sizing: border-box;
   overflow-x: hidden;
+  z-index: 9999;
+  position: relative;
 }
 
 @media (min-width: 768px) {
@@ -511,7 +513,7 @@
   background: rgba(24, 37, 21, 0.92);
   padding: 0.8rem;
   border-radius: 10px;
-  z-index: 10;
+  z-index: 9999;
   position: relative;
   gap: 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -733,4 +735,22 @@
   background: linear-gradient(135deg, #00a644, #008f3a);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 197, 81, 0.4);
+}
+
+/* React Select dropdown z-index override */
+:global(.css-26l3qy-menu) {
+  z-index: 10000 !important;
+}
+
+:global(.css-1pahdxg-control) {
+  z-index: 9999 !important;
+}
+
+/* Ensure all react-select dropdowns have high z-index */
+:global([class*="react-select"]) {
+  z-index: 9999 !important;
+}
+
+:global([class*="react-select"] [class*="menu"]) {
+  z-index: 10000 !important;
 }
