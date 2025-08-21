@@ -223,13 +223,13 @@ const EnhancedRaces = () => {
     },
   ] = useGetWinnersMutation();
 
-  // Effects - preserving all original logic
+  // Effects - preserving all original logic with single API call
   useEffect(() => {
     const fetchData = async () => {
       await getRaces({ headers: headers });
     };
     fetchData();
-  }, []);
+  }, [getRaces]); // Fixed dependency to prevent duplicate calls
 
   useEffect(() => {
     if (status === "fulfilled") setRacesInfo(data?.items);
@@ -299,14 +299,14 @@ const EnhancedRaces = () => {
   return (
     <Layout>
       <div className="enhanced-races">
-        {/* Hero Section */}
+        {/* Enhanced Hero Section with Background Image and Search */}
         <motion.section 
           ref={heroRef}
-          className="races-hero"
+          className="races-hero-banner"
           style={{ y, opacity }}
         >
-          <div className="hero-background">
-            <div className="hero-pattern"></div>
+          <div className="hero-background-image">
+            <div className="hero-overlay"></div>
             
             {/* Floating Elements */}
             <motion.div
@@ -321,48 +321,174 @@ const EnhancedRaces = () => {
                 ease: "easeInOut",
               }}
             >
-              <div className="floating-element" style={{ top: "15%", left: "10%" }}>
+              <div className="floating-element" style={{ top: "15%", left: "8%" }}>
                 <Trophy size={28} />
               </div>
-              <div className="floating-element" style={{ top: "25%", right: "15%" }}>
+              <div className="floating-element" style={{ top: "25%", right: "12%" }}>
                 <Timer size={24} />
               </div>
-              <div className="floating-element" style={{ bottom: "30%", left: "20%" }}>
+              <div className="floating-element" style={{ bottom: "25%", left: "15%" }}>
                 <Flag size={26} />
               </div>
-              <div className="floating-element" style={{ bottom: "15%", right: "25%" }}>
+              <div className="floating-element" style={{ bottom: "15%", right: "20%" }}>
                 <Target size={22} />
               </div>
             </motion.div>
           </div>
 
-          <div className="hero-content">
+          <div className="hero-banner-content">
             <motion.div
-              className="hero-icon"
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              <Trophy size={80} />
-            </motion.div>
-
-            <motion.h1
-              className="hero-title"
+              className="hero-text-section"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              {t("Race Results and Highlights")}
-            </motion.h1>
+              <div className="hero-icon-banner">
+                <Trophy size={60} />
+              </div>
+              <h1 className="hero-title-banner">{t("Race Results and Highlights")}</h1>
+              <p className="hero-subtitle-banner">{t("Track Your Race Performance")}</p>
+            </motion.div>
 
-            <motion.p
-              className="hero-subtitle"
-              initial={{ opacity: 0, y: 30 }}
+            {/* Enhanced Search Section */}
+            <motion.div
+              className="search-section-overlay"
+              initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              {t("Track Your Race Performance")}
-            </motion.p>
+              <div className="search-wrapper-banner">
+                <Grid
+                  container
+                  spacing={isLargeScreen ? 3 : 2}
+                  style={{
+                    justifyContent: "center",
+                    alignItems: "center",
+                    width: "100%",
+                  }}
+                >
+                  <Grid item xs={6} lg={2}>
+                    <Typography variant="body2" className="select-label-banner">
+                      {t("Event")}
+                    </Typography>
+                    <Select
+                      styles={customStyles}
+                      options={racesOptions}
+                      placeholder={t("Event")}
+                      onChange={(selected) => {
+                        setSRaceId(selected.value);
+                      }}
+                    />
+                  </Grid>
+                  <Grid item xs={6} lg={2}>
+                    <Typography variant="body2" className="select-label-banner">
+                      {t("Type")}
+                    </Typography>
+                    <Select
+                      styles={customStyles}
+                      options={typeOptions}
+                      placeholder={t("Type")}
+                      onChange={(selected) => {
+                        selected.value === "G" ? setType("G") : setType("O");
+                        setType(selected.value);
+                        getSex({
+                          headers: headers,
+                          selectedRaceId,
+                          type: selected.value,
+                        });
+                      }}
+                    />
+                  </Grid>
+                  <Grid item xs={6} lg={2}>
+                    <Typography variant="body2" className="select-label-banner">
+                      {t("Sex")}
+                    </Typography>
+                    {sexLoading ? (
+                      <CircularProgress size={20} sx={{ color: "#fff" }} />
+                    ) : (
+                      <Select
+                        styles={customStyles}
+                        options={sexOptions}
+                        placeholder={t("Sex")}
+                        onChange={(selected) => {
+                          setSelectedSex(selected.value);
+                          getAge({
+                            headers: headers,
+                            selectedRaceId,
+                            type,
+                            sex: selected.value,
+                          });
+                        }}
+                      />
+                    )}
+                  </Grid>
+                  <Grid item xs={6} lg={2}>
+                    <Typography variant="body2" className="select-label-banner">
+                      {t("Age")}
+                    </Typography>
+                    {ageLoading ? (
+                      <CircularProgress size={20} sx={{ color: "#fff" }} />
+                    ) : (
+                      <Select
+                        styles={customStyles}
+                        options={ageOptions}
+                        placeholder={t("Age")}
+                        onChange={(selected) => {
+                          setSelectedAge(selected.value);
+                        }}
+                      />
+                    )}
+                  </Grid>
+
+                  <Grid
+                    item
+                    xs={6}
+                    lg={1}
+                    display="flex"
+                    flexDirection={"column"}
+                    className="search-icon-container-banner"
+                  >
+                    {RoundsLoading ? (
+                      <Box
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        height="100%"
+                        mt={{ xs: 2, lg: "2rem" }}
+                      >
+                        <CircularProgress size={20} sx={{ color: "#fff" }} />
+                      </Box>
+                    ) : (
+                      <Box
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        height="100%"
+                        mt={{ xs: 2, lg: "2rem" }}
+                      >
+                        <motion.div
+                          whileHover={{ scale: 1.1 }}
+                          whileTap={{ scale: 0.95 }}
+                        >
+                          <SearchIcon
+                            className="search-icon-banner"
+                            onClick={() =>
+                              getRounds({
+                                headers: headers,
+                                selectedRaceId,
+                                type,
+                                sex: selectedSex,
+                                age: selectedAge,
+                              })
+                            }
+                          />
+                        </motion.div>
+                      </Box>
+                    )}
+                  </Grid>
+                </Grid>
+              </div>
+            </motion.div>
           </div>
         </motion.section>
 
@@ -404,150 +530,6 @@ const EnhancedRaces = () => {
           </div>
         </section>
 
-        {/* Search Section */}
-        <section className="search-section">
-          <div className="container">
-            <motion.div
-              className="search-container"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <div className="search-wrapper">
-                <Grid
-                  container
-                  spacing={isLargeScreen ? 3 : 2}
-                  style={{
-                    justifyContent: "center",
-                    alignItems: "center",
-                    width: "100%",
-                  }}
-                >
-                  <Grid item xs={6} lg={2}>
-                    <Typography variant="body2" className="select-label">
-                      {t("Event")}
-                    </Typography>
-                    <Select
-                      styles={customStyles}
-                      options={racesOptions}
-                      placeholder={t("Event")}
-                      onChange={(selected) => {
-                        setSRaceId(selected.value);
-                      }}
-                    />
-                  </Grid>
-                  <Grid item xs={6} lg={2}>
-                    <Typography variant="body2" className="select-label">
-                      {t("Type")}
-                    </Typography>
-                    <Select
-                      styles={customStyles}
-                      options={typeOptions}
-                      placeholder={t("Type")}
-                      onChange={(selected) => {
-                        selected.value === "G" ? setType("G") : setType("O");
-                        setType(selected.value);
-                        getSex({
-                          headers: headers,
-                          selectedRaceId,
-                          type: selected.value,
-                        });
-                      }}
-                    />
-                  </Grid>
-                  <Grid item xs={6} lg={2}>
-                    <Typography variant="body2" className="select-label">
-                      {t("Sex")}
-                    </Typography>
-                    {sexLoading ? (
-                      <CircularProgress size={20} sx={{ color: "#fff" }} />
-                    ) : (
-                      <Select
-                        styles={customStyles}
-                        options={sexOptions}
-                        placeholder={t("Sex")}
-                        onChange={(selected) => {
-                          setSelectedSex(selected.value);
-                          getAge({
-                            headers: headers,
-                            selectedRaceId,
-                            type,
-                            sex: selected.value,
-                          });
-                        }}
-                      />
-                    )}
-                  </Grid>
-                  <Grid item xs={6} lg={2}>
-                    <Typography variant="body2" className="select-label">
-                      {t("Age")}
-                    </Typography>
-                    {ageLoading ? (
-                      <CircularProgress size={20} sx={{ color: "#fff" }} />
-                    ) : (
-                      <Select
-                        styles={customStyles}
-                        options={ageOptions}
-                        placeholder={t("Age")}
-                        onChange={(selected) => {
-                          setSelectedAge(selected.value);
-                        }}
-                      />
-                    )}
-                  </Grid>
-
-                  <Grid
-                    item
-                    xs={6}
-                    lg={1}
-                    display="flex"
-                    flexDirection={"column"}
-                    className="search-icon-container"
-                  >
-                    {RoundsLoading ? (
-                      <Box
-                        display="flex"
-                        justifyContent="center"
-                        alignItems="center"
-                        height="100%"
-                        mt={{ xs: 2, lg: "2rem" }}
-                      >
-                        <CircularProgress size={20} sx={{ color: "#fff" }} />
-                      </Box>
-                    ) : (
-                      <Box
-                        display="flex"
-                        justifyContent="center"
-                        alignItems="center"
-                        height="100%"
-                        mt={{ xs: 2, lg: "2rem" }}
-                      >
-                        <motion.div
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.95 }}
-                        >
-                          <SearchIcon
-                            className="search-icon"
-                            onClick={() =>
-                              getRounds({
-                                headers: headers,
-                                selectedRaceId,
-                                type,
-                                sex: selectedSex,
-                                age: selectedAge,
-                              })
-                            }
-                          />
-                        </motion.div>
-                      </Box>
-                    )}
-                  </Grid>
-                </Grid>
-              </div>
-            </motion.div>
-          </div>
-        </section>
 
         {/* Tables Section */}
         <section className="tables-section">
