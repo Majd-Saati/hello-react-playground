@@ -745,11 +745,12 @@
   background: white !important;
   border: 1px solid #ddd !important;
   border-radius: 4px !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
   max-height: 200px !important;
   overflow-y: auto !important;
   width: 100% !important;
   left: 0 !important;
+  opacity: 1 !important;
 }
 
 .mobileSearchContainer :global(.css-26l3qy-menu),
@@ -759,11 +760,29 @@
   background: white !important;
   border: 1px solid #ddd !important;
   border-radius: 4px !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
   max-height: 200px !important;
   overflow-y: auto !important;
   width: 100% !important;
   left: 0 !important;
+  opacity: 1 !important;
+}
+
+/* Ensure dropdown options are fully visible */
+.search :global(.css-1n7v3ny-option),
+.search :global([class*="__option"]) {
+  background: white !important;
+  color: #333 !important;
+  opacity: 1 !important;
+  z-index: 10000 !important;
+}
+
+.mobileSearchContainer :global(.css-1n7v3ny-option),
+.mobileSearchContainer :global([class*="__option"]) {
+  background: white !important;
+  color: #333 !important;
+  opacity: 1 !important;
+  z-index: 10000 !important;
 }
 
 /* Ensure dropdown containers don't cause overflow */
@@ -783,4 +802,11 @@
 .search :global([class*="react-select__control"]),
 .mobileSearchContainer :global([class*="react-select__control"]) {
   position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Override any backdrop filter interference */
+.search :global([class*="react-select__menu"]),
+.mobileSearchContainer :global([class*="react-select__menu"]) {
+  backdrop-filter: none !important;
 }
