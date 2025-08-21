@@ -2,13 +2,13 @@ export const customStyles = {
   control: (provided, state) => ({
     ...provided,
     backgroundColor: "white",
-
     borderColor: state.isFocused ? "#009879" : "#ddd",
     boxShadow: state.isFocused ? "0 0 0 1px #009879" : "none",
     "&:hover": {
       borderColor: "var(--main-color)!important",
     },
     padding: "5px",
+    zIndex: 1,
   }),
   placeholder: (provided) => ({
     ...provided,
@@ -22,6 +22,14 @@ export const customStyles = {
     ...provided,
     borderRadius: "4px",
     boxShadow: "0 2px 10px rgba(0, 0, 0, 0.1)",
+    zIndex: 9999,
+    position: "absolute",
+    backgroundColor: "white",
+    border: "1px solid #ddd",
+  }),
+  menuPortal: (provided) => ({
+    ...provided,
+    zIndex: 9999,
   }),
   option: (provided, state) => ({
     ...provided,

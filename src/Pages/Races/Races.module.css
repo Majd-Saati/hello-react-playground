@@ -737,15 +737,29 @@
   box-shadow: 0 6px 18px rgba(0, 197, 81, 0.4);
 }
 
-/* React Select dropdown z-index fix */
+/* React Select dropdown fixes */
 .search :global(.css-26l3qy-menu),
 .search :global([class*="__menu"]) {
-  z-index: 1000 !important;
-  position: relative;
+  z-index: 9999 !important;
+  position: absolute !important;
+  background: white !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
 }
 
 .mobileSearchContainer :global(.css-26l3qy-menu),
 .mobileSearchContainer :global([class*="__menu"]) {
-  z-index: 1000 !important;
-  position: relative;
+  z-index: 9999 !important;
+  position: absolute !important;
+  background: white !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Ensure dropdown containers don't clip */
+.search > div,
+.mobileSearchContainer .search > div {
+  overflow: visible !important;
 }
