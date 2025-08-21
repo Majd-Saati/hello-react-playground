@@ -11,6 +11,7 @@ import "./localization/index.jsx";
 
 // Pages
 import Home from "./Pages/Home/Home";
+import ContactUs from "./Pages/ContactUs/ContactUs";
 import Races from "./Pages/Races/Races";
 import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
 import News from "./Pages/News/News";
@@ -24,9 +25,6 @@ import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
 import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
-import EnhancedContactUs from "./Pages/ContactUs/EnhancedContactUs.jsx";
-import EnhancedRegulations from "./Pages/Regulations/EnhancedRegulations.jsx";
-import EnhancedNews from "./Pages/News/EnhancedNews.jsx";
 
 // Layout with <Outlet />
 const MainLayout = () => {
@@ -46,12 +44,12 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <Home /> },
-      { path: "contact", element: <EnhancedContactUs /> },
+      { path: "contact", element: <ContactUs /> },
       { path: "races/results", element: <Races /> },
       { path: "races/programme", element: <RacesProgramme /> },
-      { path: "news", element: <EnhancedNews /> },
+      { path: "news", element: <News /> },
       { path: "news/:articleId", element: <Article /> },
-      { path: "regulations", element: <EnhancedRegulations /> },
+      { path: "regulations", element: <Regulations /> },
       { path: "Sword-of-points", element: <SwordOfPoints /> },
       { path: "about-us", element: <AboutsUsPage /> },
       { path: "trainer-of-the-season", element: <TrainerSeason /> },
