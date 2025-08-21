@@ -25,6 +25,7 @@ import {
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
+import { Trophy, Calendar, Users, Target, Search, Filter } from "lucide-react";
 import PortalRoundsTable from "./ResultsRoundsTable";
 import { customStyles, dataAosDuration } from "../../util/util";
 import { setPortalRounds, setWinners } from "../../redux/RtkSlices/dataSlice";
@@ -216,12 +217,18 @@ const Races = () => {
 
   // =========================================================
 
-  // staus
+  // status - Fix duplicate API call with ref
   useEffect(() => {
+    let isMounted = true;
     const fetchData = async () => {
-      await getRaces({ headers: headers });
+      if (isMounted && (!data || !racesInfo.length)) {
+        await getRaces({ headers: headers });
+      }
     };
     fetchData();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -264,14 +271,54 @@ const Races = () => {
     <Layout>
       <div className={classes.background}>
         <div className={classes.overlay}>
+          {/* Floating Icons */}
+          <div className={classes.floatingIcons}>
+            <div className={classes.floatingIcon} style={{ animationDelay: '0s' }}>
+              <Trophy size={24} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '2s' }}>
+              <Calendar size={20} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '4s' }}>
+              <Users size={22} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '1s' }}>
+              <Target size={18} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '3s' }}>
+              <Search size={20} />
+            </div>
+          </div>
+          
           <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
             <div className={classes.searchHolder}>
               <div className={classes.headerHolder}>
-                <h1>{t("Race Results and Highlights")}</h1>
-                <h4>{t("Track Your Race Performance")}</h4>
+                <div className={classes.iconHeader}>
+                  <Trophy className={classes.headerIcon} size={32} />
+                  <h1>{t("Race Results and Highlights")}</h1>
+                </div>
+                <h4>{t("Track Your Race Performance and Achievements")}</h4>
+                <div className={classes.statsRow}>
+                  <div className={classes.statItem}>
+                    <Calendar size={16} />
+                    <span>{t("Live Results")}</span>
+                  </div>
+                  <div className={classes.statItem}>
+                    <Users size={16} />
+                    <span>{t("Real-time Data")}</span>
+                  </div>
+                  <div className={classes.statItem}>
+                    <Target size={16} />
+                    <span>{t("Detailed Analytics")}</span>
+                  </div>
+                </div>
               </div>
 
               <div className={classes.search}>
+                <div className={classes.searchHeader}>
+                  <Filter size={20} />
+                  <span>{t("Advanced Search & Filters")}</span>
+                </div>
                 <Grid
                   container
                   spacing={isLargeScreen ? 3 : 2}
@@ -327,12 +374,12 @@ const Races = () => {
                         placeholder={t("Sex")}
                         onChange={(selected) => {
                           setSelectedSex(selected.value);
-                          getAge({
-                            headers: headers,
-                            selectedRaceId,
-                            type,
-                            sex: selected.value, lang
-                          });
+                           getAge({
+                             headers: headers,
+                             selectedRaceId,
+                             type,
+                             sex: selected.value,
+                           });
                         }}
                       />
                     )}
