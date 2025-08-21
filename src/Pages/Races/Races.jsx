@@ -314,147 +314,293 @@ const Races = () => {
                 </div>
               </div>
 
-              <div className={classes.search}>
-                <div className={classes.searchHeader}>
-                  <Filter size={20} />
-                  <span>{t("Advanced Search & Filters")}</span>
-                </div>
-                <Grid
-                  container
-                  spacing={0.5}
-                  style={{
-                    justifyContent: "center",
-                    alignItems: "flex-end",
-                    width: "100%",
-                  }}
-                >
-                  <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
-                    <Typography variant="body2" className={classes.selectLabel}>
-                      {t("Event")}
-                    </Typography>
-                    <Select
-                      styles={customStyles}
-                      options={racesOptions}
-                      placeholder={t("Event")}
-                      onChange={(selected) => {
-                        setSRaceId(selected.value);
-                      }}
-                    />
-                  </Grid>
-                  <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
-                    <Typography variant="body2" className={classes.selectLabel}>
-                      {t("Type")}
-                    </Typography>
-
-                    <Select
-                      styles={customStyles}
-                      options={typeOptions}
-                      placeholder={t("Type")}
-                      onChange={(selected) => {
-                        selected.value === "G" ? setType("G") : setType("O");
-                        setType(selected.value);
-                        getSex({
-                          headers: headers,
-                          selectedRaceId,
-                          type: selected.value,
-                        });
-                      }}
-                    />
-                  </Grid>
-                  <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
-                    <Typography variant="body2" className={classes.selectLabel}>
-                      {t("Sex")}
-                    </Typography>
-                    {sexLoading ? (
-                      <Box display="flex" justifyContent="center" py={1}>
-                        <CircularProgress size={16} sx={{ color: "#00c551" }} />
-                      </Box>
-                    ) : (
+              {/* Desktop Search Widget - Overlaid on banner */}
+              <div className={classes.desktopSearchContainer}>
+                <div className={classes.search}>
+                  <div className={classes.searchHeader}>
+                    <Filter size={20} />
+                    <span>{t("Advanced Search & Filters")}</span>
+                  </div>
+                  <Grid
+                    container
+                    spacing={0.5}
+                    style={{
+                      justifyContent: "center",
+                      alignItems: "flex-end",
+                      width: "100%",
+                    }}
+                  >
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Event")}
+                      </Typography>
                       <Select
                         styles={customStyles}
-                        options={sexOptions}
-                        placeholder={t("Sex")}
+                        options={racesOptions}
+                        placeholder={t("Event")}
                         onChange={(selected) => {
-                          setSelectedSex(selected.value);
-                          getAge({
+                          setSRaceId(selected.value);
+                        }}
+                      />
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Type")}
+                      </Typography>
+
+                      <Select
+                        styles={customStyles}
+                        options={typeOptions}
+                        placeholder={t("Type")}
+                        onChange={(selected) => {
+                          selected.value === "G" ? setType("G") : setType("O");
+                          setType(selected.value);
+                          getSex({
                             headers: headers,
                             selectedRaceId,
-                            type,
-                            sex: selected.value,
+                            type: selected.value,
                           });
                         }}
                       />
-                    )}
-                  </Grid>
-                  <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
-                    <Typography variant="body2" className={classes.selectLabel}>
-                      {t("Age")}
-                    </Typography>
-                    {ageLoading ? (
-                      <Box display="flex" justifyContent="center" py={1}>
-                        <CircularProgress size={16} sx={{ color: "#00c551" }} />
-                      </Box>
-                    ) : (
-                      <Select
-                        styles={customStyles}
-                        options={ageOptions}
-                        placeholder={t("Age")}
-                        onChange={(selected) => {
-                          setSelectedAge(selected.value);
-                        }}
-                      />
-                    )}
-                  </Grid>
-
-                  <Grid
-                    item
-                    xs={12}
-                    sm={12}
-                    md={12}
-                    lg={2.4}
-                    xl={2.2}
-                    display="flex"
-                    justifyContent="center"
-                    alignItems="center"
-                    className={classes.searchIcon}
-                    sx={{ mt: { xs: 1, lg: 0 } }}
-                  >
-                    {RoundsLoading ? (
-                      <Box
-                        display="flex"
-                        justifyContent="center"
-                        alignItems="center"
-                        height="100%"
-                        py={1}
-                      >
-                        <CircularProgress size={18} sx={{ color: "#00c551" }} />
-                      </Box>
-                    ) : (
-                      <Box
-                        display="flex"
-                        justifyContent="center"
-                        alignItems="center"
-                        height="100%"
-                      >
-                        <SearchIcon
-                          className={classes.icon}
-                          onClick={() =>
-                            getRounds({
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Sex")}
+                      </Typography>
+                      {sexLoading ? (
+                        <Box display="flex" justifyContent="center" py={1}>
+                          <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                        </Box>
+                      ) : (
+                        <Select
+                          styles={customStyles}
+                          options={sexOptions}
+                          placeholder={t("Sex")}
+                          onChange={(selected) => {
+                            setSelectedSex(selected.value);
+                            getAge({
                               headers: headers,
                               selectedRaceId,
                               type,
-                              sex: selectedSex,
-                              age: selectedAge,
-                            })
-                          }
+                              sex: selected.value,
+                            });
+                          }}
                         />
-                      </Box>
-                    )}
+                      )}
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Age")}
+                      </Typography>
+                      {ageLoading ? (
+                        <Box display="flex" justifyContent="center" py={1}>
+                          <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                        </Box>
+                      ) : (
+                        <Select
+                          styles={customStyles}
+                          options={ageOptions}
+                          placeholder={t("Age")}
+                          onChange={(selected) => {
+                            setSelectedAge(selected.value);
+                          }}
+                        />
+                      )}
+                    </Grid>
+
+                    <Grid
+                      item
+                      xs={12}
+                      sm={12}
+                      md={12}
+                      lg={2.4}
+                      xl={2.2}
+                      display="flex"
+                      justifyContent="center"
+                      alignItems="center"
+                      className={classes.searchIcon}
+                      sx={{ mt: { xs: 1, lg: 0 } }}
+                    >
+                      {RoundsLoading ? (
+                        <Box
+                          display="flex"
+                          justifyContent="center"
+                          alignItems="center"
+                          height="100%"
+                          py={1}
+                        >
+                          <CircularProgress size={18} sx={{ color: "#00c551" }} />
+                        </Box>
+                      ) : (
+                        <Box
+                          display="flex"
+                          justifyContent="center"
+                          alignItems="center"
+                          height="100%"
+                        >
+                          <SearchIcon
+                            className={classes.icon}
+                            onClick={() =>
+                              getRounds({
+                                headers: headers,
+                                selectedRaceId,
+                                type,
+                                sex: selectedSex,
+                                age: selectedAge,
+                              })
+                            }
+                          />
+                        </Box>
+                      )}
+                    </Grid>
                   </Grid>
-                </Grid>
+                </div>
               </div>
             </div>{" "}
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Search Widget - Below banner */}
+      <div className={classes.mobileSearchContainer}>
+        <div className={classes.search}>
+          <div className={classes.searchHeader}>
+            <Filter size={20} />
+            <span>{t("Advanced Search & Filters")}</span>
+          </div>
+          <Grid
+            container
+            spacing={0.5}
+            style={{
+              justifyContent: "center",
+              alignItems: "flex-end",
+              width: "100%",
+            }}
+          >
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Event")}
+              </Typography>
+              <Select
+                styles={customStyles}
+                options={racesOptions}
+                placeholder={t("Event")}
+                onChange={(selected) => {
+                  setSRaceId(selected.value);
+                }}
+              />
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Type")}
+              </Typography>
+
+              <Select
+                styles={customStyles}
+                options={typeOptions}
+                placeholder={t("Type")}
+                onChange={(selected) => {
+                  selected.value === "G" ? setType("G") : setType("O");
+                  setType(selected.value);
+                  getSex({
+                    headers: headers,
+                    selectedRaceId,
+                    type: selected.value,
+                  });
+                }}
+              />
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Sex")}
+              </Typography>
+              {sexLoading ? (
+                <Box display="flex" justifyContent="center" py={1}>
+                  <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                </Box>
+              ) : (
+                <Select
+                  styles={customStyles}
+                  options={sexOptions}
+                  placeholder={t("Sex")}
+                  onChange={(selected) => {
+                    setSelectedSex(selected.value);
+                    getAge({
+                      headers: headers,
+                      selectedRaceId,
+                      type,
+                      sex: selected.value,
+                    });
+                  }}
+                />
+              )}
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Age")}
+              </Typography>
+              {ageLoading ? (
+                <Box display="flex" justifyContent="center" py={1}>
+                  <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                </Box>
+              ) : (
+                <Select
+                  styles={customStyles}
+                  options={ageOptions}
+                  placeholder={t("Age")}
+                  onChange={(selected) => {
+                    setSelectedAge(selected.value);
+                  }}
+                />
+              )}
+            </Grid>
+
+            <Grid
+              item
+              xs={12}
+              sm={12}
+              md={12}
+              lg={2.4}
+              xl={2.2}
+              display="flex"
+              justifyContent="center"
+              alignItems="center"
+              className={classes.searchIcon}
+              sx={{ mt: { xs: 1, lg: 0 } }}
+            >
+              {RoundsLoading ? (
+                <Box
+                  display="flex"
+                  justifyContent="center"
+                  alignItems="center"
+                  height="100%"
+                  py={1}
+                >
+                  <CircularProgress size={18} sx={{ color: "#00c551" }} />
+                </Box>
+              ) : (
+                <Box
+                  display="flex"
+                  justifyContent="center"
+                  alignItems="center"
+                  height="100%"
+                >
+                  <SearchIcon
+                    className={classes.icon}
+                    onClick={() =>
+                      getRounds({
+                        headers: headers,
+                        selectedRaceId,
+                        type,
+                        sex: selectedSex,
+                        age: selectedAge,
+                      })
+                    }
+                  />
+                </Box>
+              )}
+            </Grid>
+          </Grid>
         </div>
       </div>
       {/* <Heading
