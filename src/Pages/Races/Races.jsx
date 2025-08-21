@@ -470,14 +470,14 @@ const Races = () => {
           </div>
           <Grid
             container
-            spacing={1}
+            spacing={0.5}
             style={{
               justifyContent: "center",
               alignItems: "flex-end",
               width: "100%",
             }}
           >
-            <Grid item xs={6} sm={6}>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
               <Typography variant="body2" className={classes.selectLabel}>
                 {t("Event")}
               </Typography>
@@ -490,7 +490,7 @@ const Races = () => {
                 }}
               />
             </Grid>
-            <Grid item xs={6} sm={6}>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
               <Typography variant="body2" className={classes.selectLabel}>
                 {t("Type")}
               </Typography>
@@ -510,7 +510,7 @@ const Races = () => {
                 }}
               />
             </Grid>
-            <Grid item xs={6} sm={6}>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
               <Typography variant="body2" className={classes.selectLabel}>
                 {t("Sex")}
               </Typography>
@@ -535,7 +535,7 @@ const Races = () => {
                 />
               )}
             </Grid>
-            <Grid item xs={6} sm={6}>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
               <Typography variant="body2" className={classes.selectLabel}>
                 {t("Age")}
               </Typography>
@@ -568,42 +568,37 @@ const Races = () => {
               className={classes.searchIcon}
               sx={{ mt: { xs: 1, lg: 0 } }}
             >
-              <Box
-                display="flex"
-                justifyContent="center"
-                alignItems="center"
-                height="100%"
-                position="relative"
-              >
-                <SearchIcon
-                  className={classes.icon}
-                  onClick={() =>
-                    getRounds({
-                      headers: headers,
-                      selectedRaceId,
-                      type,
-                      sex: selectedSex,
-                      age: selectedAge,
-                    })
-                  }
-                />
-                {RoundsLoading && (
-                  <Box
-                    position="absolute"
-                    display="flex"
-                    justifyContent="center"
-                    alignItems="center"
-                    width="100%"
-                    height="100%"
-                    sx={{
-                      backgroundColor: 'rgba(0, 197, 81, 0.1)',
-                      borderRadius: '6px'
-                    }}
-                  >
-                    <CircularProgress size={18} sx={{ color: "#00c551" }} />
-                  </Box>
-                )}
-              </Box>
+              {RoundsLoading ? (
+                <Box
+                  display="flex"
+                  justifyContent="center"
+                  alignItems="center"
+                  height="100%"
+                  py={1}
+                >
+                  <CircularProgress size={18} sx={{ color: "#00c551" }} />
+                </Box>
+              ) : (
+                <Box
+                  display="flex"
+                  justifyContent="center"
+                  alignItems="center"
+                  height="100%"
+                >
+                  <SearchIcon
+                    className={classes.icon}
+                    onClick={() =>
+                      getRounds({
+                        headers: headers,
+                        selectedRaceId,
+                        type,
+                        sex: selectedSex,
+                        age: selectedAge,
+                      })
+                    }
+                  />
+                </Box>
+              )}
             </Grid>
           </Grid>
         </div>
