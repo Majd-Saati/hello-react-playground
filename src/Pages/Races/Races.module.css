@@ -737,52 +737,80 @@
   box-shadow: 0 6px 18px rgba(0, 197, 81, 0.4);
 }
 
-/* React Select dropdown fixes */
-.search :global(.css-26l3qy-menu),
-.search :global([class*="__menu"]) {
-  z-index: 9999 !important;
-  position: absolute !important;
-  background: white !important;
+/* React Select dropdown fixes - Complete isolation from backdrop effects */
+.search :global([class*="react-select__menu"]),
+.search :global([class*="__menu"]),
+.search :global(.css-26l3qy-menu) {
+  z-index: 99999 !important;
+  position: fixed !important;
+  background: #ffffff !important;
   border: 1px solid #ddd !important;
   border-radius: 4px !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
   max-height: 200px !important;
   overflow-y: auto !important;
-  width: 100% !important;
-  left: 0 !important;
   opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-.mobileSearchContainer :global(.css-26l3qy-menu),
-.mobileSearchContainer :global([class*="__menu"]) {
-  z-index: 9999 !important;
-  position: absolute !important;
-  background: white !important;
+.mobileSearchContainer :global([class*="react-select__menu"]),
+.mobileSearchContainer :global([class*="__menu"]),
+.mobileSearchContainer :global(.css-26l3qy-menu) {
+  z-index: 99999 !important;
+  position: fixed !important;
+  background: #ffffff !important;
   border: 1px solid #ddd !important;
   border-radius: 4px !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
   max-height: 200px !important;
   overflow-y: auto !important;
-  width: 100% !important;
-  left: 0 !important;
   opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* Ensure dropdown options are fully visible */
-.search :global(.css-1n7v3ny-option),
-.search :global([class*="__option"]) {
-  background: white !important;
-  color: #333 !important;
+/* Ensure dropdown options are completely opaque */
+.search :global([class*="react-select__option"]),
+.search :global([class*="__option"]),
+.search :global(.css-1n7v3ny-option) {
+  background: #ffffff !important;
+  color: #333333 !important;
   opacity: 1 !important;
-  z-index: 10000 !important;
+  z-index: 100000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-.mobileSearchContainer :global(.css-1n7v3ny-option),
-.mobileSearchContainer :global([class*="__option"]) {
-  background: white !important;
-  color: #333 !important;
+.mobileSearchContainer :global([class*="react-select__option"]),
+.mobileSearchContainer :global([class*="__option"]),
+.mobileSearchContainer :global(.css-1n7v3ny-option) {
+  background: #ffffff !important;
+  color: #333333 !important;
   opacity: 1 !important;
-  z-index: 10000 !important;
+  z-index: 100000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Hover states */
+.search :global([class*="react-select__option"]:hover),
+.search :global([class*="__option"]:hover) {
+  background: #f1f1f1 !important;
+  color: #333333 !important;
+}
+
+.mobileSearchContainer :global([class*="react-select__option"]:hover),
+.mobileSearchContainer :global([class*="__option"]:hover) {
+  background: #f1f1f1 !important;
+  color: #333333 !important;
+}
+
+/* Selected states */
+.search :global([class*="react-select__option--is-selected"]),
+.mobileSearchContainer :global([class*="react-select__option--is-selected"]) {
+  background: #009879 !important;
+  color: #ffffff !important;
 }
 
 /* Ensure dropdown containers don't cause overflow */
@@ -803,10 +831,6 @@
 .mobileSearchContainer :global([class*="react-select__control"]) {
   position: relative !important;
   z-index: 1 !important;
-}
-
-/* Override any backdrop filter interference */
-.search :global([class*="react-select__menu"]),
-.mobileSearchContainer :global([class*="react-select__menu"]) {
-  backdrop-filter: none !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
 }

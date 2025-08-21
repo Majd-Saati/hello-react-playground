@@ -1,11 +1,11 @@
 export const customStyles = {
   control: (provided, state) => ({
     ...provided,
-    backgroundColor: "white",
+    backgroundColor: "#ffffff",
     borderColor: state.isFocused ? "#009879" : "#ddd",
     boxShadow: state.isFocused ? "0 0 0 1px #009879" : "none",
     "&:hover": {
-      borderColor: "var(--main-color)!important",
+      borderColor: "#009879",
     },
     padding: "5px",
     zIndex: 1,
@@ -25,42 +25,48 @@ export const customStyles = {
   menu: (provided) => ({
     ...provided,
     borderRadius: "4px",
-    boxShadow: "0 4px 15px rgba(0, 0, 0, 0.15)",
-    zIndex: 9999,
-    position: "absolute",
-    backgroundColor: "white",
+    boxShadow: "0 4px 15px rgba(0, 0, 0, 0.25)",
+    zIndex: 99999,
+    position: "fixed",
+    backgroundColor: "#ffffff",
     border: "1px solid #ddd",
     maxHeight: "200px",
     overflowY: "auto",
     opacity: 1,
+    backdropFilter: "none",
+    WebkitBackdropFilter: "none",
   }),
   menuPortal: (provided) => ({
     ...provided,
-    zIndex: 9999,
+    zIndex: 99999,
     opacity: 1,
+    position: "fixed",
   }),
   menuList: (provided) => ({
     ...provided,
     maxHeight: "200px",
     overflowY: "auto",
-    backgroundColor: "white",
+    backgroundColor: "#ffffff",
     opacity: 1,
+    padding: 0,
   }),
   option: (provided, state) => ({
     ...provided,
     backgroundColor: state.isSelected
       ? "#009879"
       : state.isFocused
-      ? "#e9e9e9"
-      : "white",
-    color: state.isSelected ? "white" : "#333",
+      ? "#f1f1f1"
+      : "#ffffff",
+    color: state.isSelected ? "#ffffff" : "#333333",
     "&:hover": {
       backgroundColor: "#f1f1f1",
-      color: "#333",
+      color: "#333333",
     },
     padding: "8px 12px",
     cursor: "pointer",
     opacity: 1,
+    backdropFilter: "none",
+    WebkitBackdropFilter: "none",
   }),
 };
 export const dataAosDuration="3000"
