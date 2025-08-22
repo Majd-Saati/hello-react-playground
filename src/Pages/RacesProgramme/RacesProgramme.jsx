@@ -36,6 +36,29 @@ const RacesProgramme = () => {
   const { t, i18n } = useTranslation();
   let isEn = i18n.language === "en";
 
+  // Filter states
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [selectedType, setSelectedType] = useState(null);
+  const [selectedSex, setSelectedSex] = useState(null);
+  const [selectedAge, setSelectedAge] = useState(null);
+
+  // Filter options
+  const typeOptions = [
+    { label: t("Open category"), value: "O" },
+    { label: t("General category"), value: "G" },
+  ];
+
+  const sexOptions = [
+    { label: t("Male"), value: "M" },
+    { label: t("Female"), value: "F" },
+  ];
+
+  const ageOptions = [
+    { label: t("Young"), value: "Y" },
+    { label: t("Adult"), value: "A" },
+    { label: t("Senior"), value: "S" },
+  ];
+
   const columns = [
     {
       Header: t("Name"),
@@ -83,7 +106,6 @@ const RacesProgramme = () => {
   const isLargeScreen = useMediaQuery(theme.breakpoints.up("lg"));
   const headers = useHeaders();
   const [racesInfo, setRacesInfo] = useState([]);
-  const [selectedEvent, setSelectedEvent] = useState(null);
 
   // السباقات
   const racesOptions =
@@ -191,14 +213,14 @@ const RacesProgramme = () => {
                   </div>
                   <Grid
                     container
-                    spacing={isLargeScreen ? 3 : 2}
+                    spacing={0.5}
                     style={{
                       justifyContent: "center",
-                      alignItems: "center",
+                      alignItems: "flex-end",
                       width: "100%",
                     }}
                   >
-                    <Grid item xs={6} lg={2}>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
                       <Typography variant="body2" className={classes.selectLabel}>
                         {t("Event")}
                       </Typography>
@@ -212,13 +234,60 @@ const RacesProgramme = () => {
                         }}
                       />
                     </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Type")}
+                      </Typography>
+                      <Select
+                        value={selectedType}
+                        styles={customStyles}
+                        options={typeOptions}
+                        placeholder={t("Type")}
+                        onChange={(selected) => {
+                          setSelectedType(selected);
+                        }}
+                      />
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Sex")}
+                      </Typography>
+                      <Select
+                        value={selectedSex}
+                        styles={customStyles}
+                        options={sexOptions}
+                        placeholder={t("Sex")}
+                        onChange={(selected) => {
+                          setSelectedSex(selected);
+                        }}
+                      />
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Age")}
+                      </Typography>
+                      <Select
+                        value={selectedAge}
+                        styles={customStyles}
+                        options={ageOptions}
+                        placeholder={t("Age")}
+                        onChange={(selected) => {
+                          setSelectedAge(selected);
+                        }}
+                      />
+                    </Grid>
                     <Grid
                       item
-                      xs={6}
-                      lg={1}
+                      xs={12}
+                      sm={12}
+                      md={12}
+                      lg={2.4}
+                      xl={2.2}
                       display="flex"
-                      flexDirection={"column"}
+                      justifyContent="center"
+                      alignItems="center"
                       className={classes.searchIcon}
+                      sx={{ mt: { xs: 1, lg: 0 } }}
                     >
                       {raceDataLoading ? (
                         <Box
@@ -226,9 +295,9 @@ const RacesProgramme = () => {
                           justifyContent="center"
                           alignItems="center"
                           height="100%"
-                          mt={{ xs: 2, lg: "2rem" }}
+                          py={1}
                         >
-                          <CircularProgress size={20} sx={{ color: "#fff" }} />
+                          <CircularProgress size={18} sx={{ color: "#00c551" }} />
                         </Box>
                       ) : (
                         <Box
@@ -236,7 +305,6 @@ const RacesProgramme = () => {
                           justifyContent="center"
                           alignItems="center"
                           height="100%"
-                          mt={{ xs: 2, lg: "2rem" }}
                         >
                           <SearchIcon
                             className={classes.icon}
@@ -266,14 +334,14 @@ const RacesProgramme = () => {
           </div>
           <Grid
             container
-            spacing={isLargeScreen ? 3 : 2}
+            spacing={0.5}
             style={{
               justifyContent: "center",
-              alignItems: "center",
+              alignItems: "flex-end",
               width: "100%",
             }}
           >
-            <Grid item xs={6} lg={2}>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
               <Typography variant="body2" className={classes.selectLabel}>
                 {t("Event")}
               </Typography>
@@ -287,13 +355,60 @@ const RacesProgramme = () => {
                 }}
               />
             </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Type")}
+              </Typography>
+              <Select
+                value={selectedType}
+                styles={customStyles}
+                options={typeOptions}
+                placeholder={t("Type")}
+                onChange={(selected) => {
+                  setSelectedType(selected);
+                }}
+              />
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Sex")}
+              </Typography>
+              <Select
+                value={selectedSex}
+                styles={customStyles}
+                options={sexOptions}
+                placeholder={t("Sex")}
+                onChange={(selected) => {
+                  setSelectedSex(selected);
+                }}
+              />
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Age")}
+              </Typography>
+              <Select
+                value={selectedAge}
+                styles={customStyles}
+                options={ageOptions}
+                placeholder={t("Age")}
+                onChange={(selected) => {
+                  setSelectedAge(selected);
+                }}
+              />
+            </Grid>
             <Grid
               item
-              xs={6}
-              lg={1}
+              xs={12}
+              sm={12}
+              md={12}
+              lg={2.4}
+              xl={2.2}
               display="flex"
-              flexDirection={"column"}
+              justifyContent="center"
+              alignItems="center"
               className={classes.searchIcon}
+              sx={{ mt: { xs: 1, lg: 0 } }}
             >
               {raceDataLoading ? (
                 <Box
@@ -301,9 +416,9 @@ const RacesProgramme = () => {
                   justifyContent="center"
                   alignItems="center"
                   height="100%"
-                  mt={{ xs: 2, lg: "2rem" }}
+                  py={1}
                 >
-                  <CircularProgress size={20} sx={{ color: "#fff" }} />
+                  <CircularProgress size={18} sx={{ color: "#00c551" }} />
                 </Box>
               ) : (
                 <Box
@@ -311,7 +426,6 @@ const RacesProgramme = () => {
                   justifyContent="center"
                   alignItems="center"
                   height="100%"
-                  mt={{ xs: 2, lg: "2rem" }}
                 >
                   <SearchIcon
                     className={classes.icon}
