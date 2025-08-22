@@ -187,7 +187,7 @@ const RacesProgramme = () => {
                 <div className={classes.search}>
                   <div className={classes.searchHeader}>
                     <Filter size={20} />
-                    <span>{t("Programme Search & Filters")}</span>
+                    <span>{t("Advanced Search & Filters")}</span>
                   </div>
                   <Grid
                     container
@@ -198,7 +198,7 @@ const RacesProgramme = () => {
                       width: "100%",
                     }}
                   >
-                    <Grid item xs={6} sm={6} md={6} lg={4} xl={4}>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
                       <Typography variant="body2" className={classes.selectLabel}>
                         {t("Event")}
                       </Typography>
@@ -212,14 +212,47 @@ const RacesProgramme = () => {
                         }}
                       />
                     </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Type")}
+                      </Typography>
+                      <Select
+                        styles={customStyles}
+                        options={[]}
+                        placeholder={t("Type")}
+                        isDisabled={true}
+                      />
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Sex")}
+                      </Typography>
+                      <Select
+                        styles={customStyles}
+                        options={[]}
+                        placeholder={t("Sex")}
+                        isDisabled={true}
+                      />
+                    </Grid>
+                    <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Age")}
+                      </Typography>
+                      <Select
+                        styles={customStyles}
+                        options={[]}
+                        placeholder={t("Age")}
+                        isDisabled={true}
+                      />
+                    </Grid>
 
                     <Grid
                       item
                       xs={12}
                       sm={12}
                       md={12}
-                      lg={2}
-                      xl={2}
+                      lg={2.4}
+                      xl={2.2}
                       display="flex"
                       justifyContent="center"
                       alignItems="center"
@@ -267,7 +300,7 @@ const RacesProgramme = () => {
         <div className={classes.search}>
           <div className={classes.searchHeader}>
             <Filter size={20} />
-            <span>{t("Programme Search & Filters")}</span>
+            <span>{t("Advanced Search & Filters")}</span>
           </div>
           <Grid
             container
@@ -278,7 +311,7 @@ const RacesProgramme = () => {
               width: "100%",
             }}
           >
-            <Grid item xs={6} sm={6} md={6} lg={4} xl={4}>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
               <Typography variant="body2" className={classes.selectLabel}>
                 {t("Event")}
               </Typography>
@@ -292,14 +325,47 @@ const RacesProgramme = () => {
                 }}
               />
             </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Type")}
+              </Typography>
+              <Select
+                styles={customStyles}
+                options={[]}
+                placeholder={t("Type")}
+                isDisabled={true}
+              />
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Sex")}
+              </Typography>
+              <Select
+                styles={customStyles}
+                options={[]}
+                placeholder={t("Sex")}
+                isDisabled={true}
+              />
+            </Grid>
+            <Grid item xs={6} sm={6} md={6} lg={2.4} xl={2.2}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Age")}
+              </Typography>
+              <Select
+                styles={customStyles}
+                options={[]}
+                placeholder={t("Age")}
+                isDisabled={true}
+              />
+            </Grid>
 
             <Grid
               item
               xs={12}
               sm={12}
               md={12}
-              lg={2}
-              xl={2}
+              lg={2.4}
+              xl={2.2}
               display="flex"
               justifyContent="center"
               alignItems="center"
