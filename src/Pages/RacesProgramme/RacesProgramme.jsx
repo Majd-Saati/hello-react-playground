@@ -29,6 +29,16 @@ import SearchIcon from "@mui/icons-material/Search";
 import PortalRoundsTable from "../Races/PortalRoundsTable";
 import ProgrammePortalRoundsTable from "./ProgrammePortalRoundsTable";
 import Heading from "../../components/Heading/Heading";
+import { 
+  Trophy, 
+  Calendar, 
+  Users, 
+  Clock, 
+  Award,
+  Flag,
+  Target,
+  Star 
+} from "lucide-react";
 
 // import AOS from "aos";
 const RacesProgramme = () => {
@@ -137,15 +147,65 @@ const RacesProgramme = () => {
   return (
     <Layout>
       <div className={classes.background}>
-        <div className={classes.overlay}>
-          <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
-            <div className={classes.searchHolder}>
-              <div className={classes.headerHolder}>
-                <h1>{t("Meet the Race Champions")}</h1>
-                <h4>{t("Discover the Winners")}</h4>
-              </div>
+        <div className={classes.overlay}></div>
+        
+        {/* Floating Icons */}
+        <div className={classes.floatingIcons}>
+          <div className={classes.floatingIcon}>
+            <Trophy size={20} />
+          </div>
+          <div className={classes.floatingIcon}>
+            <Calendar size={18} />
+          </div>
+          <div className={classes.floatingIcon}>
+            <Users size={22} />
+          </div>
+          <div className={classes.floatingIcon}>
+            <Clock size={19} />
+          </div>
+          <div className={classes.floatingIcon}>
+            <Award size={21} />
+          </div>
+        </div>
 
+        <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
+          <div className={classes.searchHolder}>
+            <div className={classes.headerHolder}>
+              <div className={classes.iconHeader}>
+                <Flag className={classes.headerIcon} />
+                <h1>{t("Races Programme")}</h1>
+                <Target className={classes.headerIcon} />
+              </div>
+              <h4>{t("Discover Upcoming Races and Events")}</h4>
+              
+              {/* Stats Row */}
+              <div className={classes.statsRow}>
+                <div className={classes.statItem}>
+                  <Calendar size={14} />
+                  <span>{t("Scheduled Events")}</span>
+                </div>
+                <div className={classes.statItem}>
+                  <Users size={14} />
+                  <span>{t("Participants")}</span>
+                </div>
+                <div className={classes.statItem}>
+                  <Star size={14} />
+                  <span>{t("Premium Races")}</span>
+                </div>
+                <div className={classes.statItem}>
+                  <Trophy size={14} />
+                  <span>{t("Championships")}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop Search Container */}
+            <div className={classes.desktopSearchContainer}>
               <div className={classes.search}>
+                <div className={classes.searchHeader}>
+                  <SearchIcon style={{ width: 16, height: 16 }} />
+                  <span>{t("Find Your Race")}</span>
+                </div>
                 <Grid
                   container
                   spacing={isLargeScreen ? 3 : 2}
@@ -166,7 +226,6 @@ const RacesProgramme = () => {
                       placeholder={t("Event")}
                       onChange={(selected) => {
                         console.log("s", selected);
-
                         setSelectedEvent(selected);
                       }}
                     />
@@ -200,7 +259,9 @@ const RacesProgramme = () => {
                         <SearchIcon
                           className={classes.icon}
                           onClick={() => {
-                            getRace({ id: selectedEvent.value });
+                            if (selectedEvent?.value) {
+                              getRace({ id: selectedEvent.value });
+                            }
                           }}
                         />
                       </Box>
@@ -208,8 +269,64 @@ const RacesProgramme = () => {
                   </Grid>
                 </Grid>
               </div>
-            </div>{" "}
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Search Container */}
+      <div className={classes.mobileSearchContainer}>
+        <div className={classes.search}>
+          <div className={classes.searchHeader}>
+            <SearchIcon style={{ width: 16, height: 16 }} />
+            <span>{t("Find Your Race")}</span>
+          </div>
+          <Grid
+            container
+            spacing={2}
+            style={{
+              justifyContent: "center",
+              alignItems: "center",
+              width: "100%",
+            }}
+          >
+            <Grid item xs={8}>
+              <Typography variant="body2" className={classes.selectLabel}>
+                {t("Event")}
+              </Typography>
+              <Select
+                value={selectedEvent}
+                styles={customStyles}
+                options={racesOptions}
+                placeholder={t("Event")}
+                onChange={(selected) => {
+                  console.log("s", selected);
+                  setSelectedEvent(selected);
+                }}
+              />
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              display="flex"
+              justifyContent="center"
+              alignItems="center"
+              className={classes.searchIcon}
+            >
+              {raceDataLoading ? (
+                <CircularProgress size={20} sx={{ color: "#fff" }} />
+              ) : (
+                <SearchIcon
+                  className={classes.icon}
+                  onClick={() => {
+                    if (selectedEvent?.value) {
+                      getRace({ id: selectedEvent.value });
+                    }
+                  }}
+                />
+              )}
+            </Grid>
+          </Grid>
         </div>
       </div>
       <Box my={3}>
