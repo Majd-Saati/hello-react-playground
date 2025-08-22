@@ -47,8 +47,6 @@
   cursor: pointer;
   border: 2px solid rgba(3, 135, 57, 0.1);
   backdrop-filter: blur(25px);
-  transform-style: preserve-3d;
-  perspective: 1000px;
   min-height: 320px;
   display: flex;
   flex-direction: column;
@@ -57,16 +55,15 @@
     0 8px 32px rgba(3, 135, 57, 0.12),
     0 2px 8px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  transition: all var(--main-transition) cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--main-transition) ease;
 }
 
 .partnerCard:hover {
-  transform: translateY(-8px) rotateX(2deg);
-  border-color: rgba(3, 135, 57, 0.3);
+  transform: translateY(-4px);
+  border-color: rgba(3, 135, 57, 0.25);
   box-shadow: 
-    0 20px 60px rgba(3, 135, 57, 0.25),
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 12px 40px rgba(3, 135, 57, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
 .cardBackground {
@@ -104,15 +101,9 @@
   right: 0;
   bottom: 0;
   background-image: 
-    radial-gradient(circle at 30% 30%, rgba(3, 135, 57, 0.03) 1px, transparent 1px),
-    radial-gradient(circle at 70% 70%, rgba(102, 223, 152, 0.04) 1px, transparent 1px);
+    radial-gradient(circle at 30% 30%, rgba(3, 135, 57, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 70% 70%, rgba(102, 223, 152, 0.03) 1px, transparent 1px);
   background-size: 30px 30px, 40px 40px;
-  animation: patternFloat 15s ease-in-out infinite;
-}
-
-@keyframes patternFloat {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-5px, -3px); }
 }
 
 .cardContent {
@@ -145,9 +136,8 @@
 }
 
 .partnerCard:hover .partnerLogo {
-  border-color: rgba(3, 135, 57, 0.3);
-  box-shadow: 0 8px 24px rgba(3, 135, 57, 0.2);
-  transform: scale(1.05);
+  border-color: rgba(3, 135, 57, 0.25);
+  transform: scale(1.02);
 }
 
 .logoBackground {
@@ -161,24 +151,6 @@
   color: white;
   position: relative;
   z-index: 2;
-}
-
-.logoGlow {
-  position: absolute;
-  top: -3px;
-  left: -3px;
-  right: -3px;
-  bottom: -3px;
-  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
-  border-radius: 21px;
-  opacity: 0;
-  filter: blur(12px);
-  transition: opacity var(--main-transition) ease;
-  z-index: 1;
-}
-
-.partnerCard:hover .logoGlow {
-  opacity: 0.8;
 }
 
 .defaultLogo {
@@ -225,8 +197,7 @@
 
 .partnerCard:hover .partnerCategory {
   background: linear-gradient(135deg, rgba(3, 135, 57, 0.15) 0%, rgba(102, 223, 152, 0.2) 100%);
-  border-color: rgba(3, 135, 57, 0.4);
-  transform: scale(1.05);
+  border-color: rgba(3, 135, 57, 0.3);
 }
 
 .partnerDescription {
@@ -255,54 +226,16 @@
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: all var(--main-transition) cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
+  transition: all var(--main-transition) ease;
   align-self: flex-start;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 
-    0 4px 16px rgba(3, 135, 57, 0.3),
-    0 1px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(3, 135, 57, 0.3);
 }
 
 .viewInfoButton:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 
-    0 8px 32px rgba(3, 135, 57, 0.4),
-    0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
-.viewInfoButton::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: left 0.8s ease;
-}
-
-.viewInfoButton:hover::before {
-  left: 100%;
-}
-
-.viewInfoButton::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-  border-radius: 20px;
-  opacity: 0;
-  transition: opacity var(--main-transition) ease;
-}
-
-.viewInfoButton:hover::after {
-  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(3, 135, 57, 0.4);
 }
 
 /* Card Decoration */
@@ -332,7 +265,6 @@
 
 .partnerCard:hover .decorationIcon {
   opacity: 1;
-  transform: scale(1.1) rotate(5deg);
 }
 
 /* Modal Styles */
@@ -397,14 +329,6 @@
     radial-gradient(circle at 25% 25%, rgba(3, 135, 57, 0.02) 2px, transparent 2px),
     radial-gradient(circle at 75% 75%, rgba(102, 223, 152, 0.03) 2px, transparent 2px);
   background-size: 50px 50px, 60px 60px;
-  animation: modalPatternFloat 25s ease-in-out infinite;
-}
-
-@keyframes modalPatternFloat {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(5px, -3px) rotate(0.5deg); }
-  50% { transform: translate(-3px, 5px) rotate(-0.5deg); }
-  75% { transform: translate(3px, 2px) rotate(0.3deg); }
 }
 
 /* Modal Header */
@@ -586,9 +510,8 @@
 }
 
 .stat:hover {
-  transform: translateY(-4px);
-  border-color: rgba(3, 135, 57, 0.3);
-  box-shadow: 0 8px 32px rgba(3, 135, 57, 0.15);
+  transform: translateY(-2px);
+  border-color: rgba(3, 135, 57, 0.25);
 }
 
 .statNumber {
@@ -637,23 +560,8 @@
 }
 
 .modalActionButton:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 40px rgba(3, 135, 57, 0.4);
-}
-
-.modalActionButton::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: left 0.8s ease;
-}
-
-.modalActionButton:hover::before {
-  left: 100%;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(3, 135, 57, 0.4);
 }
 
 /* Responsive Design */
