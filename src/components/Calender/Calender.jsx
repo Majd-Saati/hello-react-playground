@@ -117,43 +117,16 @@ const Calender = () => {
 
   const localeDayNames = getLocaleDayNames();
 
-  // Calculate statistics for the dashboard
-  const totalEvents = events.length;
-  const currentMonth = new Date().getMonth();
-  const currentYear = new Date().getFullYear();
-  const eventsThisMonth = events.filter(event => 
-    event.start.getMonth() === currentMonth && event.start.getFullYear() === currentYear
-  ).length;
-  const upcomingEvents = events.filter(event => event.start > new Date()).length;
-
   return (
     <div className={classes.main}>
       <div className="container">
-        <Heading title={t("SCRF Calendar")} subTitle={t("Saudi Camel Racing Federation - All Competitions & Events")} />
-        
-        {/* Statistics Section */}
-        <div className={classes.statsSection} data-aos="fade-up" data-aos-duration={dataAosDuration}>
-          <div className={classes.statCard}>
-            <div className={classes.statNumber}>{totalEvents}</div>
-            <div className={classes.statLabel}>{t("Total Events")}</div>
-          </div>
-          <div className={classes.statCard}>
-            <div className={classes.statNumber}>{eventsThisMonth}</div>
-            <div className={classes.statLabel}>{t("This Month")}</div>
-          </div>
-          <div className={classes.statCard}>
-            <div className={classes.statNumber}>{upcomingEvents}</div>
-            <div className={classes.statLabel}>{t("Upcoming")}</div>
-          </div>
-        </div>
-
+        <Heading title={t("Scrf calender")} subTitle={t("All Competitions")} />
         <div className={classes.container}>
           <div className={classes.dotsHolder}>
             <img className={`${classes.dots} ${classes.dotsUp}`} src={dots} />
             <img className={`${classes.dots} ${classes.dotsDown}`} src={dots} />
           </div>
-          
-          <div className={classes.calendarWrapper} data-aos="fade-up" data-aos-duration={dataAosDuration}>
+          <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
             <Calendar
               onChange={onDateChange}
               value={date}
