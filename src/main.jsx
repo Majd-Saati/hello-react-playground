@@ -11,12 +11,12 @@ import "./localization/index.jsx";
 
 // Pages
 import Home from "./Pages/Home/Home";
-import ContactUs from "./Pages/ContactUs/ContactUs";
+import EnhancedContactUs from "./Pages/ContactUs/EnhancedContactUs.jsx";
 import Races from "./Pages/Races/Races";
 import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
-import News from "./Pages/News/News";
+import EnhancedNews from "./Pages/News/EnhancedNews";
 import Article from "./Pages/News/Article/Article";
-import Regulations from "./Pages/Regulations/Regulations";
+import EnhancedRegulations from "./Pages/Regulations/EnhancedRegulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
 import NotFound from "./Pages/NotFound/NotFound";
 import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage.jsx";
@@ -25,15 +25,16 @@ import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
 import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
-import EnhancedContactUs from "./Pages/ContactUs/EnhancedContactUs.jsx";
+import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
 
 // Layout with <Outlet />
 const MainLayout = () => {
   return (
     <div>
-      {/* Header, Navbar, etc. */}
+      <Header />
       <Outlet />
-      {/* Footer */}
+      <Footer />
     </div>
   );
 };
@@ -48,9 +49,9 @@ const router = createBrowserRouter([
       { path: "contact", element: <EnhancedContactUs /> },
       { path: "races/results", element: <Races /> },
       { path: "races/programme", element: <RacesProgramme /> },
-      { path: "news", element: <News /> },
+      { path: "news", element: <EnhancedNews /> },
       { path: "news/:articleId", element: <Article /> },
-      { path: "regulations", element: <Regulations /> },
+      { path: "regulations", element: <EnhancedRegulations /> },
       { path: "Sword-of-points", element: <SwordOfPoints /> },
       { path: "about-us", element: <AboutsUsPage /> },
       { path: "trainer-of-the-season", element: <TrainerSeason /> },
