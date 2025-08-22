@@ -119,24 +119,41 @@ const Calender = () => {
 
   return (
     <div className={classes.main}>
-      <div className="container">
-        <Heading title={t("Scrf calender")} subTitle={t("All Competitions")} />
-        <div className={classes.container}>
-          <div className={classes.dotsHolder}>
-            <img className={`${classes.dots} ${classes.dotsUp}`} src={dots} />
-            <img className={`${classes.dots} ${classes.dotsDown}`} src={dots} />
-          </div>
-          <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
-            <Calendar
-              onChange={onDateChange}
-              value={date}
-              tileContent={renderTileContent}
-              formatShortWeekday={(locale, date) => localeDayNames[date.getDay()]}
-              calendarType="islamic"
-              tileClassName={classes.title}
-              showNeighboringMonth={false}
-            />
-          </div>
+      <div className={classes.container}>
+        <div className={classes.calendarHeader}>
+          <Heading title={t("Scrf calender")} subTitle={t("All Competitions")} />
+        </div>
+        
+        <div className={classes.dotsHolder}>
+          <img className={`${classes.dots} ${classes.dotsUp}`} src={dots} alt="Decorative dots" />
+          <img className={`${classes.dots} ${classes.dotsDown}`} src={dots} alt="Decorative dots" />
+        </div>
+
+        <div className={classes.calendarWrapper} data-aos="fade-up" data-aos-duration={dataAosDuration}>
+          <Calendar
+            onChange={onDateChange}
+            value={date}
+            tileContent={renderTileContent}
+            formatShortWeekday={(locale, date) => localeDayNames[date.getDay()]}
+            calendarType="islamic"
+            tileClassName={classes.title}
+            showNeighboringMonth={false}
+            prev2Label={null}
+            next2Label={null}
+            navigationLabel={({ date }) => (
+              <span style={{ 
+                background: 'linear-gradient(135deg, var(--main-color), var(--third-color))',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text'
+              }}>
+                {date.toLocaleDateString(i18n.language, { 
+                  month: 'long', 
+                  year: 'numeric' 
+                })}
+              </span>
+            )}
+          />
         </div>
       </div>
     </div>
