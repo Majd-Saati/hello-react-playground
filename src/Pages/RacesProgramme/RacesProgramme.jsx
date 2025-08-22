@@ -26,9 +26,9 @@ import { setRuns } from "../../redux/RtkSlices/dataSlice";
 import Layout from "../../Layout/MainLayout";
 import { toast } from "react-hot-toast";
 import SearchIcon from "@mui/icons-material/Search";
+import PortalRoundsTable from "../Races/PortalRoundsTable";
 import ProgrammePortalRoundsTable from "./ProgrammePortalRoundsTable";
 import Heading from "../../components/Heading/Heading";
-import { Trophy, Calendar, Users, Target, Search, Filter } from "lucide-react";
 
 // import AOS from "aos";
 const RacesProgramme = () => {
@@ -138,210 +138,86 @@ const RacesProgramme = () => {
     <Layout>
       <div className={classes.background}>
         <div className={classes.overlay}>
-          {/* Floating Icons */}
-          <div className={classes.floatingIcons}>
-            <div className={classes.floatingIcon} style={{ animationDelay: '0s' }}>
-              <Trophy size={24} />
-            </div>
-            <div className={classes.floatingIcon} style={{ animationDelay: '2s' }}>
-              <Calendar size={20} />
-            </div>
-            <div className={classes.floatingIcon} style={{ animationDelay: '4s' }}>
-              <Users size={22} />
-            </div>
-            <div className={classes.floatingIcon} style={{ animationDelay: '1s' }}>
-              <Target size={18} />
-            </div>
-            <div className={classes.floatingIcon} style={{ animationDelay: '3s' }}>
-              <Search size={20} />
-            </div>
-          </div>
-          
           <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
             <div className={classes.searchHolder}>
               <div className={classes.headerHolder}>
-                <div className={classes.iconHeader}>
-                  <Trophy className={classes.headerIcon} size={32} />
-                  <h1>{t("Races Programme & Schedule")}</h1>
-                </div>
-                <h4>{t("Discover Upcoming Races and Events")}</h4>
-                <div className={classes.statsRow}>
-                  <div className={classes.statItem}>
-                    <Calendar size={16} />
-                    <span>{t("Scheduled Events")}</span>
-                  </div>
-                  <div className={classes.statItem}>
-                    <Users size={16} />
-                    <span>{t("Participants")}</span>
-                  </div>
-                  <div className={classes.statItem}>
-                    <Target size={16} />
-                    <span>{t("Premium Races")}</span>
-                  </div>
-                </div>
+                <h1>{t("Meet the Race Champions")}</h1>
+                <h4>{t("Discover the Winners")}</h4>
               </div>
 
-              {/* Desktop Search Widget - Overlaid on banner */}
-              <div className={classes.desktopSearchContainer}>
-                <div className={classes.search}>
-                  <div className={classes.searchHeader}>
-                    <Filter size={20} />
-                    <span>{t("Find Your Race Event")}</span>
-                  </div>
-                  <Grid
-                    container
-                    spacing={0.5}
-                    style={{
-                      justifyContent: "center",
-                      alignItems: "flex-end",
-                      width: "100%",
-                    }}
-                  >
-                    <Grid item xs={6} sm={6} md={6} lg={8} xl={8}>
-                      <Typography variant="body2" className={classes.selectLabel}>
-                        {t("Event")}
-                      </Typography>
-                      <Select
-                        value={selectedEvent}
-                        styles={customStyles}
-                        options={racesOptions}
-                        placeholder={t("Select Event")}
-                        onChange={(selected) => {
-                          setSelectedEvent(selected);
-                        }}
-                      />
-                    </Grid>
+              <div className={classes.search}>
+                <Grid
+                  container
+                  spacing={isLargeScreen ? 3 : 2}
+                  style={{
+                    justifyContent: "center",
+                    alignItems: "center",
+                    width: "100%",
+                  }}
+                >
+                  <Grid item xs={6} lg={2}>
+                    <Typography variant="body2" className={classes.selectLabel}>
+                      {t("Event")}
+                    </Typography>
+                    <Select
+                      value={selectedEvent}
+                      styles={customStyles}
+                      options={racesOptions}
+                      placeholder={t("Event")}
+                      onChange={(selected) => {
+                        console.log("s", selected);
 
-                    <Grid
-                      item
-                      xs={6}
-                      sm={6}
-                      md={6}
-                      lg={4}
-                      xl={4}
-                      display="flex"
-                      justifyContent="center"
-                      alignItems="center"
-                      className={classes.searchIcon}
-                      sx={{ mt: { xs: 1, lg: 0 } }}
-                    >
-                      {raceDataLoading ? (
-                        <Box
-                          display="flex"
-                          justifyContent="center"
-                          alignItems="center"
-                          height="100%"
-                          py={1}
-                        >
-                          <CircularProgress size={18} sx={{ color: "#00c551" }} />
-                        </Box>
-                      ) : (
-                        <Box
-                          display="flex"
-                          justifyContent="center"
-                          alignItems="center"
-                          height="100%"
-                        >
-                          <SearchIcon
-                            className={classes.icon}
-                            onClick={() => {
-                              if (selectedEvent?.value) {
-                                getRace({ id: selectedEvent.value });
-                              }
-                            }}
-                          />
-                        </Box>
-                      )}
-                    </Grid>
+                        setSelectedEvent(selected);
+                      }}
+                    />
                   </Grid>
-                </div>
+                  <Grid
+                    item
+                    xs={6}
+                    lg={1}
+                    display="flex"
+                    flexDirection={"column"}
+                    className={classes.searchIcon}
+                  >
+                    {raceDataLoading ? (
+                      <Box
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        height="100%"
+                        mt={{ xs: 2, lg: "2rem" }}
+                      >
+                        <CircularProgress size={20} sx={{ color: "#fff" }} />
+                      </Box>
+                    ) : (
+                      <Box
+                        display="flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        height="100%"
+                        mt={{ xs: 2, lg: "2rem" }}
+                      >
+                        <SearchIcon
+                          className={classes.icon}
+                          onClick={() => {
+                            getRace({ id: selectedEvent.value });
+                          }}
+                        />
+                      </Box>
+                    )}
+                  </Grid>
+                </Grid>
               </div>
-            </div>
+            </div>{" "}
           </div>
         </div>
       </div>
-
-      {/* Mobile Search Widget - Below banner */}
-      <div className={classes.mobileSearchContainer}>
-        <div className={classes.search}>
-          <div className={classes.searchHeader}>
-            <Filter size={20} />
-            <span>{t("Find Your Race Event")}</span>
-          </div>
-          <Grid
-            container
-            spacing={0.5}
-            style={{
-              justifyContent: "center",
-              alignItems: "flex-end",
-              width: "100%",
-            }}
-          >
-            <Grid item xs={8} sm={8} md={8}>
-              <Typography variant="body2" className={classes.selectLabel}>
-                {t("Event")}
-              </Typography>
-              <Select
-                value={selectedEvent}
-                styles={customStyles}
-                options={racesOptions}
-                placeholder={t("Select Event")}
-                onChange={(selected) => {
-                  setSelectedEvent(selected);
-                }}
-              />
-            </Grid>
-            <Grid
-              item
-              xs={4}
-              sm={4}
-              md={4}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
-              className={classes.searchIcon}
-              sx={{ mt: { xs: 1, lg: 0 } }}
-            >
-              {raceDataLoading ? (
-                <Box
-                  display="flex"
-                  justifyContent="center"
-                  alignItems="center"
-                  height="100%"
-                  py={1}
-                >
-                  <CircularProgress size={18} sx={{ color: "#00c551" }} />
-                </Box>
-              ) : (
-                <Box
-                  display="flex"
-                  justifyContent="center"
-                  alignItems="center"
-                  height="100%"
-                >
-                  <SearchIcon
-                    className={classes.icon}
-                    onClick={() => {
-                      if (selectedEvent?.value) {
-                        getRace({ id: selectedEvent.value });
-                      }
-                    }}
-                  />
-                </Box>
-              )}
-            </Grid>
-          </Grid>
-        </div>
-      </div>
-
-      {/* Programme rounds table */}
       <Box my={3}>
         <Heading
-          title={t("Programme Schedule Overview")}
-          subTitle={t("Detailed information on all upcoming programme rounds")}
+          title={t("Race Schedule")}
+          subTitle={t("Details of the upcoming races and participants")}
         />
       </Box>
-
       <ProgrammePortalRoundsTable data={Runs || []} columns={columns} />
     </Layout>
   );
