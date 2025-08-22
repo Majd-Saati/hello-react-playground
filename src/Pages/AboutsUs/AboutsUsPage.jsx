@@ -9,6 +9,7 @@ import styles from "./AboutsUsPage.module.css";
 import Heading from "../../components/Heading/Heading";
 import Section from "./Section";
 import Member from "./Member";
+import Partners from "../../components/Partners/Partners";
 
 // Import member images
 import m1 from "../../assets/images/أعضاء مجلس الادارة/m1.jpg";
@@ -403,6 +404,9 @@ const AboutsUsPage = () => {
               </AnimatePresence>
             </Grid>
           </Box>
+          
+          {/* Partners Section */}
+          <Partners />
         </div>
       </div>
 

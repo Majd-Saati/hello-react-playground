@@ -1,0 +1,569 @@
+/* Partners Section */
+.partnersSection {
+  padding: 80px 0;
+  background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.partnersSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, hsl(var(--primary) / 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.05) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.partnersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Partner Card */
+.partnerCard {
+  position: relative;
+  background: hsl(var(--card));
+  border-radius: 24px;
+  padding: 32px;
+  cursor: pointer;
+  border: 1px solid hsl(var(--border));
+  backdrop-filter: blur(20px);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cardGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    hsl(var(--primary) / 0.05) 0%, 
+    hsl(var(--accent) / 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.partnerCard:hover .cardGradient {
+  opacity: 1;
+}
+
+.cardPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(45deg, transparent 49%, hsl(var(--muted-foreground) / 0.03) 50%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, hsl(var(--muted-foreground) / 0.03) 50%, transparent 51%);
+  background-size: 20px 20px;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Logo Container */
+.logoContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 24px;
+  align-self: flex-start;
+}
+
+.partnerLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+  background: hsl(var(--card));
+  padding: 8px;
+  border: 1px solid hsl(var(--border));
+  transition: all 0.3s ease;
+}
+
+.logoBackground {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--primary-foreground));
+  position: relative;
+  z-index: 2;
+}
+
+.logoGlow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  border-radius: 22px;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.partnerCard:hover .logoGlow {
+  opacity: 0.7;
+}
+
+.defaultLogo {
+  transition: transform 0.3s ease;
+}
+
+.partnerCard:hover .defaultLogo {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Partner Info */
+.partnerInfo {
+  flex: 1;
+  margin-bottom: 24px;
+}
+
+.partnerName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.partnerCategory {
+  display: inline-block;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--accent) / 0.1) 100%);
+  color: hsl(var(--primary));
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  margin-bottom: 16px;
+}
+
+.partnerDescription {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* View Info Button */
+.viewInfoButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  color: hsl(var(--primary-foreground));
+  border: none;
+  border-radius: 16px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.viewInfoButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.viewInfoButton:hover::before {
+  left: 100%;
+}
+
+/* Card Decoration */
+.cardDecoration {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.decorationLine {
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  border-radius: 1px;
+}
+
+.decorationIcon {
+  color: hsl(var(--primary));
+  opacity: 0.7;
+}
+
+/* Modal Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalContainer {
+  position: relative;
+  background: hsl(var(--card));
+  border-radius: 32px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.3);
+}
+
+.modalBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.modalGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    hsl(var(--primary) / 0.05) 0%, 
+    hsl(var(--accent) / 0.05) 100%);
+}
+
+.modalPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(45deg, transparent 49%, hsl(var(--muted-foreground) / 0.02) 50%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, hsl(var(--muted-foreground) / 0.02) 50%, transparent 51%);
+  background-size: 40px 40px;
+}
+
+/* Modal Header */
+.modalHeader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 32px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.modalLogoImg {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: hsl(var(--card));
+  padding: 8px;
+  border: 1px solid hsl(var(--border));
+  flex-shrink: 0;
+}
+
+.modalLogo {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--primary-foreground));
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  flex: 1;
+}
+
+.modalTitle h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.modalCategory {
+  display: inline-block;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--accent) / 0.1) 100%);
+  color: hsl(var(--primary));
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid hsl(var(--primary) / 0.2);
+}
+
+.closeButton {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: hsl(var(--muted));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: hsl(var(--muted-foreground));
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  background: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+
+/* Modal Content */
+.modalContent {
+  position: relative;
+  z-index: 2;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.partnerImageContainer {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, hsl(var(--muted)) 0%, hsl(var(--muted) / 0.5) 100%);
+}
+
+.partnerInfoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.imagePlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+  padding: 40px 20px;
+}
+
+.imagePlaceholder p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 16px 0 8px 0;
+}
+
+.imagePlaceholder span {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.partnerDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detailDescription {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+
+.partnerStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat {
+  text-align: center;
+  padding: 20px;
+  background: hsl(var(--muted) / 0.5);
+  border-radius: 16px;
+  border: 1px solid hsl(var(--border));
+}
+
+.statNumber {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: hsl(var(--primary));
+  margin-bottom: 4px;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+}
+
+/* Modal Footer */
+.modalFooter {
+  position: relative;
+  z-index: 2;
+  padding: 24px 32px;
+  border-top: 1px solid hsl(var(--border));
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modalActionButton {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  color: hsl(var(--primary-foreground));
+  border: none;
+  border-radius: 16px;
+  padding: 12px 32px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modalActionButton:hover {
+  box-shadow: 0 8px 25px hsl(var(--primary) / 0.3);
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .partnersGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  
+  .partnerCard {
+    padding: 24px;
+    min-height: 250px;
+  }
+  
+  .modalContainer {
+    margin: 10px;
+    max-height: 95vh;
+  }
+  
+  .modalContent {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  
+  .modalHeader {
+    padding: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .modalTitle h2 {
+    font-size: 1.5rem;
+  }
+  
+  .partnerStats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .partnersSection {
+    padding: 60px 0;
+  }
+  
+  .partnerCard {
+    padding: 20px;
+    min-height: 220px;
+  }
+  
+  .logoContainer {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+  }
+  
+  .partnerName {
+    font-size: 1.25rem;
+  }
+  
+  .modalHeader {
+    padding: 20px;
+  }
+  
+  .modalContent {
+    padding: 20px;
+  }
+  
+  .modalFooter {
+    padding: 20px;
+  }
+}
