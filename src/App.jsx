@@ -16,7 +16,7 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <Toaster position="top-left" reverseOrder={true} />
-      <AppRoutes />
+      {/* <AppRoutes /> */}
     </ThemeProvider>
   );
 }

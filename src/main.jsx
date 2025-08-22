@@ -25,6 +25,7 @@ import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
 import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
 import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
+import EnhancedContactUs from "./Pages/ContactUs/EnhancedContactUs.jsx";
 
 // Layout with <Outlet />
 const MainLayout = () => {
@@ -44,7 +45,7 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <Home /> },
-      { path: "contact", element: <ContactUs /> },
+      { path: "contact", element: <EnhancedContactUs /> },
       { path: "races/results", element: <Races /> },
       { path: "races/programme", element: <RacesProgramme /> },
       { path: "news", element: <News /> },

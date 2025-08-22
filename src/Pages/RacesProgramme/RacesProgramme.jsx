@@ -29,6 +29,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import PortalRoundsTable from "../Races/PortalRoundsTable";
 import ProgrammePortalRoundsTable from "./ProgrammePortalRoundsTable";
 import Heading from "../../components/Heading/Heading";
+import { Trophy, Calendar, Users, Target, Search, Filter } from "lucide-react";
 
 // import AOS from "aos";
 const RacesProgramme = () => {
@@ -138,13 +139,46 @@ const RacesProgramme = () => {
     <Layout>
       <div className={classes.background}>
         <div className={classes.overlay}>
+          {/* Floating Icons */}
+          <div className={classes.floatingIcons}>
+            <div className={classes.floatingIcon} style={{ animationDelay: '0s' }}>
+              <Trophy size={24} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '2s' }}>
+              <Calendar size={20} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '4s' }}>
+              <Users size={22} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '1s' }}>
+              <Target size={18} />
+            </div>
+            <div className={classes.floatingIcon} style={{ animationDelay: '3s' }}>
+              <Search size={20} />
+            </div>
+          </div>
+
           <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
             <div className={classes.searchHolder}>
+   
               <div className={classes.headerHolder}>
                 <h1>{t("Meet the Race Champions")}</h1>
                 <h4>{t("Discover the Winners")}</h4>
               </div>
-
+           <div className={classes.statsRow}>
+                <div className={classes.statItem}>
+                  <Calendar size={16} />
+                  <span>{t("Live Results")}</span>
+                </div>
+                <div className={classes.statItem}>
+                  <Users size={16} />
+                  <span>{t("Real-time Data")}</span>
+                </div>
+                <div className={classes.statItem}>
+                  <Target size={16} />
+                  <span>{t("Detailed Analytics")}</span>
+                </div>
+              </div>
               <div className={classes.search}>
                 <Grid
                   container
