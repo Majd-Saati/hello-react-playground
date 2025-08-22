@@ -1,7 +1,7 @@
 /* Partners Section */
 .partnersSection {
   padding: 80px 0;
-  background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+  background: linear-gradient(135deg, #f8f9fa 0%, var(--section-background) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -14,9 +14,19 @@
   right: 0;
   bottom: 0;
   background-image: 
-    radial-gradient(circle at 20% 80%, hsl(var(--primary) / 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.05) 0%, transparent 50%);
+    radial-gradient(circle at 20% 80%, rgba(3, 135, 57, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(102, 223, 152, 0.15) 0%, transparent 50%),
+    linear-gradient(45deg, transparent 49%, rgba(3, 135, 57, 0.03) 50%, transparent 51%);
+  background-size: 800px 800px, 600px 600px, 40px 40px;
+  animation: floatingPattern 20s ease-in-out infinite;
   z-index: 1;
+}
+
+@keyframes floatingPattern {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(20px) translateY(-10px); }
+  50% { transform: translateX(-10px) translateY(20px); }
+  75% { transform: translateX(30px) translateY(10px); }
 }
 
 .partnersGrid {
@@ -31,18 +41,32 @@
 /* Partner Card */
 .partnerCard {
   position: relative;
-  background: hsl(var(--card));
-  border-radius: 24px;
-  padding: 32px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  padding: 36px;
   cursor: pointer;
-  border: 1px solid hsl(var(--border));
-  backdrop-filter: blur(20px);
+  border: 2px solid rgba(3, 135, 57, 0.1);
+  backdrop-filter: blur(25px);
   transform-style: preserve-3d;
   perspective: 1000px;
-  min-height: 280px;
+  min-height: 320px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: 
+    0 8px 32px rgba(3, 135, 57, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all var(--main-transition) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.partnerCard:hover {
+  transform: translateY(-8px) rotateX(2deg);
+  border-color: rgba(3, 135, 57, 0.3);
+  box-shadow: 
+    0 20px 60px rgba(3, 135, 57, 0.25),
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .cardBackground {
@@ -51,7 +75,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
   z-index: 1;
 }
@@ -63,10 +87,10 @@
   right: 0;
   bottom: 0;
   background: linear-gradient(135deg, 
-    hsl(var(--primary) / 0.05) 0%, 
-    hsl(var(--accent) / 0.05) 100%);
+    rgba(3, 135, 57, 0.08) 0%, 
+    rgba(102, 223, 152, 0.12) 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--main-transition) ease;
 }
 
 .partnerCard:hover .cardGradient {
@@ -80,9 +104,15 @@
   right: 0;
   bottom: 0;
   background-image: 
-    linear-gradient(45deg, transparent 49%, hsl(var(--muted-foreground) / 0.03) 50%, transparent 51%),
-    linear-gradient(-45deg, transparent 49%, hsl(var(--muted-foreground) / 0.03) 50%, transparent 51%);
-  background-size: 20px 20px;
+    radial-gradient(circle at 30% 30%, rgba(3, 135, 57, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 70% 70%, rgba(102, 223, 152, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px, 40px 40px;
+  animation: patternFloat 15s ease-in-out infinite;
+}
+
+@keyframes patternFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, -3px); }
 }
 
 .cardContent {
@@ -106,42 +136,49 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 16px;
-  background: hsl(var(--card));
-  padding: 8px;
-  border: 1px solid hsl(var(--border));
-  transition: all 0.3s ease;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px;
+  border: 2px solid rgba(3, 135, 57, 0.15);
+  transition: all var(--main-transition) ease;
+  box-shadow: 0 4px 16px rgba(3, 135, 57, 0.1);
+}
+
+.partnerCard:hover .partnerLogo {
+  border-color: rgba(3, 135, 57, 0.3);
+  box-shadow: 0 8px 24px rgba(3, 135, 57, 0.2);
+  transform: scale(1.05);
 }
 
 .logoBackground {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-  border-radius: 20px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--primary-foreground));
+  color: white;
   position: relative;
   z-index: 2;
 }
 
 .logoGlow {
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-  border-radius: 22px;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  border-radius: 21px;
   opacity: 0;
-  filter: blur(10px);
-  transition: opacity 0.3s ease;
+  filter: blur(12px);
+  transition: opacity var(--main-transition) ease;
   z-index: 1;
 }
 
 .partnerCard:hover .logoGlow {
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .defaultLogo {
@@ -159,49 +196,81 @@
 }
 
 .partnerName {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: hsl(var(--foreground));
-  margin-bottom: 8px;
+  color: var(--sec-color);
+  margin-bottom: 12px;
   line-height: 1.3;
+  transition: color var(--main-transition) ease;
+}
+
+.partnerCard:hover .partnerName {
+  color: var(--main-color);
 }
 
 .partnerCategory {
   display: inline-block;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--accent) / 0.1) 100%);
-  color: hsl(var(--primary));
-  padding: 4px 12px;
-  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.1) 0%, rgba(102, 223, 152, 0.15) 100%);
+  color: var(--main-color);
+  padding: 6px 16px;
+  border-radius: 25px;
   font-size: 0.85rem;
-  font-weight: 500;
-  border: 1px solid hsl(var(--primary) / 0.2);
-  margin-bottom: 16px;
+  font-weight: 600;
+  border: 2px solid rgba(3, 135, 57, 0.2);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all var(--main-transition) ease;
+}
+
+.partnerCard:hover .partnerCategory {
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.15) 0%, rgba(102, 223, 152, 0.2) 100%);
+  border-color: rgba(3, 135, 57, 0.4);
+  transform: scale(1.05);
 }
 
 .partnerDescription {
-  color: hsl(var(--muted-foreground));
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--sec-color);
+  font-size: 1rem;
+  line-height: 1.7;
   margin: 0;
+  opacity: 0.8;
+  transition: opacity var(--main-transition) ease;
+}
+
+.partnerCard:hover .partnerDescription {
+  opacity: 1;
 }
 
 /* View Info Button */
 .viewInfoButton {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-  color: hsl(var(--primary-foreground));
+  gap: 10px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  color: white;
   border: none;
-  border-radius: 16px;
-  padding: 12px 20px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  border-radius: 20px;
+  padding: 14px 24px;
+  font-weight: 700;
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--main-transition) cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
   align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 
+    0 4px 16px rgba(3, 135, 57, 0.3),
+    0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.viewInfoButton:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 8px 32px rgba(3, 135, 57, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 .viewInfoButton::before {
@@ -211,12 +280,29 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transition: left 0.6s ease;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.8s ease;
 }
 
 .viewInfoButton:hover::before {
   left: 100%;
+}
+
+.viewInfoButton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity var(--main-transition) ease;
+}
+
+.viewInfoButton:hover::after {
+  opacity: 1;
 }
 
 /* Card Decoration */
@@ -231,15 +317,22 @@
 }
 
 .decorationLine {
-  width: 30px;
-  height: 2px;
-  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-  border-radius: 1px;
+  width: 35px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--main-color) 0%, var(--third-color) 100%);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(3, 135, 57, 0.3);
 }
 
 .decorationIcon {
-  color: hsl(var(--primary));
-  opacity: 0.7;
+  color: var(--main-color);
+  opacity: 0.8;
+  transition: all var(--main-transition) ease;
+}
+
+.partnerCard:hover .decorationIcon {
+  opacity: 1;
+  transform: scale(1.1) rotate(5deg);
 }
 
 /* Modal Styles */
@@ -249,8 +342,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(15px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -260,14 +353,18 @@
 
 .modalContainer {
   position: relative;
-  background: hsl(var(--card));
+  background: rgba(255, 255, 255, 0.98);
   border-radius: 32px;
-  max-width: 900px;
+  max-width: 950px;
   width: 100%;
   max-height: 90vh;
   overflow: hidden;
-  border: 1px solid hsl(var(--border));
-  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.3);
+  border: 3px solid rgba(3, 135, 57, 0.2);
+  box-shadow: 
+    0 25px 80px rgba(3, 135, 57, 0.25),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
 }
 
 .modalBackground {
@@ -286,8 +383,8 @@
   right: 0;
   bottom: 0;
   background: linear-gradient(135deg, 
-    hsl(var(--primary) / 0.05) 0%, 
-    hsl(var(--accent) / 0.05) 100%);
+    rgba(3, 135, 57, 0.06) 0%, 
+    rgba(102, 223, 152, 0.08) 100%);
 }
 
 .modalPattern {
@@ -297,9 +394,17 @@
   right: 0;
   bottom: 0;
   background-image: 
-    linear-gradient(45deg, transparent 49%, hsl(var(--muted-foreground) / 0.02) 50%, transparent 51%),
-    linear-gradient(-45deg, transparent 49%, hsl(var(--muted-foreground) / 0.02) 50%, transparent 51%);
-  background-size: 40px 40px;
+    radial-gradient(circle at 25% 25%, rgba(3, 135, 57, 0.02) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(102, 223, 152, 0.03) 2px, transparent 2px);
+  background-size: 50px 50px, 60px 60px;
+  animation: modalPatternFloat 25s ease-in-out infinite;
+}
+
+@keyframes modalPatternFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(5px, -3px) rotate(0.5deg); }
+  50% { transform: translate(-3px, 5px) rotate(-0.5deg); }
+  75% { transform: translate(3px, 2px) rotate(0.3deg); }
 }
 
 /* Modal Header */
@@ -309,31 +414,34 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 32px;
-  border-bottom: 1px solid hsl(var(--border));
+  padding: 36px;
+  border-bottom: 2px solid rgba(3, 135, 57, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 252, 252, 0.98) 100%);
 }
 
 .modalLogoImg {
-  width: 60px;
-  height: 60px;
+  width: 70px;
+  height: 70px;
   object-fit: contain;
-  border-radius: 16px;
-  background: hsl(var(--card));
-  padding: 8px;
-  border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border: 2px solid rgba(3, 135, 57, 0.2);
   flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(3, 135, 57, 0.15);
 }
 
 .modalLogo {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-  border-radius: 16px;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--primary-foreground));
+  color: white;
   flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(3, 135, 57, 0.3);
 }
 
 .modalTitle {
@@ -341,42 +449,48 @@
 }
 
 .modalTitle h2 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: hsl(var(--foreground));
-  margin: 0 0 8px 0;
-  line-height: 1.3;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--sec-color);
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .modalCategory {
   display: inline-block;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--accent) / 0.1) 100%);
-  color: hsl(var(--primary));
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  border: 1px solid hsl(var(--primary) / 0.2);
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.12) 0%, rgba(102, 223, 152, 0.18) 100%);
+  color: var(--main-color);
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid rgba(3, 135, 57, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .closeButton {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border: none;
-  background: hsl(var(--muted));
-  border-radius: 12px;
+  background: rgba(75, 76, 77, 0.1);
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: hsl(var(--muted-foreground));
-  transition: all 0.3s ease;
+  color: var(--sec-color);
+  transition: all var(--main-transition) ease;
   flex-shrink: 0;
+  border: 2px solid transparent;
 }
 
 .closeButton:hover {
-  background: hsl(var(--destructive));
-  color: hsl(var(--destructive-foreground));
+  background: rgba(220, 53, 69, 0.1);
+  border-color: rgba(220, 53, 69, 0.3);
+  color: #dc3545;
+  transform: scale(1.05);
 }
 
 /* Modal Content */
@@ -393,16 +507,23 @@
 .partnerImageContainer {
   position: relative;
   aspect-ratio: 4/3;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(135deg, hsl(var(--muted)) 0%, hsl(var(--muted) / 0.5) 100%);
+  background: linear-gradient(135deg, var(--section-background) 0%, rgba(236, 236, 236, 0.7) 100%);
+  border: 2px solid rgba(3, 135, 57, 0.1);
+  box-shadow: 0 8px 32px rgba(3, 135, 57, 0.1);
 }
 
 .partnerInfoImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 22px;
+  transition: transform var(--main-transition) ease;
+}
+
+.partnerInfoImg:hover {
+  transform: scale(1.02);
 }
 
 .imagePlaceholder {
@@ -412,88 +533,127 @@
   justify-content: center;
   height: 100%;
   text-align: center;
-  color: hsl(var(--muted-foreground));
+  color: var(--sec-color);
   padding: 40px 20px;
 }
 
 .imagePlaceholder p {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin: 16px 0 8px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 20px 0 12px 0;
+  color: var(--main-color);
 }
 
 .imagePlaceholder span {
-  font-size: 0.9rem;
+  font-size: 1rem;
   opacity: 0.8;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: var(--sec-color);
 }
 
 .partnerDetails {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
 .detailDescription {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: hsl(var(--foreground));
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--sec-color);
   margin: 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  border-left: 4px solid var(--main-color);
+  box-shadow: 0 4px 16px rgba(3, 135, 57, 0.08);
 }
 
 .partnerStats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 16px;
 }
 
 .stat {
   text-align: center;
-  padding: 20px;
-  background: hsl(var(--muted) / 0.5);
-  border-radius: 16px;
-  border: 1px solid hsl(var(--border));
+  padding: 24px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  border: 2px solid rgba(3, 135, 57, 0.1);
+  transition: all var(--main-transition) ease;
+  box-shadow: 0 4px 16px rgba(3, 135, 57, 0.08);
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: rgba(3, 135, 57, 0.3);
+  box-shadow: 0 8px 32px rgba(3, 135, 57, 0.15);
 }
 
 .statNumber {
   display: block;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: hsl(var(--primary));
-  margin-bottom: 4px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--main-color);
+  margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(3, 135, 57, 0.2);
 }
 
 .statLabel {
-  font-size: 0.85rem;
-  color: hsl(var(--muted-foreground));
-  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--sec-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 /* Modal Footer */
 .modalFooter {
   position: relative;
   z-index: 2;
-  padding: 24px 32px;
-  border-top: 1px solid hsl(var(--border));
+  padding: 28px 36px;
+  border-top: 2px solid rgba(3, 135, 57, 0.1);
   display: flex;
   justify-content: flex-end;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 252, 252, 0.98) 100%);
 }
 
 .modalActionButton {
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-  color: hsl(var(--primary-foreground));
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  color: white;
   border: none;
-  border-radius: 16px;
-  padding: 12px 32px;
-  font-weight: 600;
+  border-radius: 20px;
+  padding: 14px 36px;
+  font-weight: 700;
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--main-transition) cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(3, 135, 57, 0.3);
+  position: relative;
+  overflow: hidden;
 }
 
 .modalActionButton:hover {
-  box-shadow: 0 8px 25px hsl(var(--primary) / 0.3);
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 40px rgba(3, 135, 57, 0.4);
+}
+
+.modalActionButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.8s ease;
+}
+
+.modalActionButton:hover::before {
+  left: 100%;
 }
 
 /* Responsive Design */
