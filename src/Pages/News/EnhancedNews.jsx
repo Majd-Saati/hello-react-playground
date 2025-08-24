@@ -222,8 +222,8 @@ const EnhancedNews = () => {
                 {t("Discover the latest stories and updates from our newsroom")}
               </p>
               
-              {/* View Mode Switcher */}
-              <div className="view-mode-switcher">
+              {/* View Mode Switcher - Hidden as requested */}
+              {/* <div className="view-mode-switcher">
                 <button
                   className={`mode-button ${viewMode === 'grid' ? 'active' : ''}`}
                   onClick={() => setViewMode('grid')}
@@ -240,7 +240,7 @@ const EnhancedNews = () => {
                   <List size={20} />
                   <span>{t("List")}</span>
                 </button>
-              </div>
+              </div> */}
             </div>
             <div className={`news-grid ${viewMode === 'horizontal' ? 'horizontal-view' : ''}`}>
               {transformedNews?.map((article, index) => (

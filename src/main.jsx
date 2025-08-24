@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import store, { persistor } from "./redux/store.jsx";
@@ -28,8 +28,14 @@ import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 
-// Layout with <Outlet />
+// Layout with <Outlet /> and scroll to top
 const MainLayout = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
     <div>
       <Header />

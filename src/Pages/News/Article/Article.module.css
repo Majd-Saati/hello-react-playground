@@ -7,11 +7,19 @@
 
 .backButtonContainer {
   position: absolute;
-  padding: 20px;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
   max-width: 1200px;
-  margin: 0 auto;
+  padding: 0 20px;
   cursor: pointer !important;
   z-index: 2;
+}
+
+[dir="rtl"] .backButtonContainer {
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .backButton {
