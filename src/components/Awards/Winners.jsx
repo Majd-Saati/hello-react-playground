@@ -31,7 +31,7 @@ const Winners = ({ prizeNames, winners }) => {
       
       <div className="winners-grid">
         {winners.map((winner, index) => (
-          <div key={index} className={`winner-card position-${index + 1} ${!winner.hasWinner ? 'pending' : ''}`}>
+          <div key={index} className={`winner-card position-${index + 1} `}>
             <div className="winner-rank">
               <div className={`rank-icon rank-${index + 1}`}>
                 {getIcon(index)}
@@ -54,7 +54,7 @@ const Winners = ({ prizeNames, winners }) => {
               )}
               
               <div className="winner-info">
-                <h3 className={`winner-name ${!winner.hasWinner ? 'pending-text' : ''}`}>
+                <h3 className={`winner-name`}>
                   {winner.name}
                 </h3>
                 <p className="winner-achievement">{prizeNames[index]}</p>

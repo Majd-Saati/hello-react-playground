@@ -6,6 +6,7 @@ const initialState = {
   portalRounds: [],
   Runs: [],
   winners: [],
+  winners2: [],
   points: [],
   info: [
     // {
@@ -33,6 +34,9 @@ export const dataSlice = createSlice({
     setWinners: (state, action) => {
       state.winners = action.payload;
     },
+    setWinners2: (state, action) => {
+      state.winners2 = action.payload;
+    },
     setInfo: (state, action) => {
       const { who, vision, goal, hours, address, numbers } = action.payload;
       state.info = { who, vision, goal, hours, address, numbers };
@@ -47,7 +51,7 @@ export const {
   setServices,
   setPortalRounds,
   setRuns,
-  setWinners,
+  setWinners,setWinners2,
   setInfo,
   setPoints,
 } = dataSlice.actions;
