@@ -199,7 +199,18 @@ export const en = {
     "Community Members": "Community Members",
     "Successful Events": "Successful Events",
     "Years of Excellence": "Years of Excellence",
-    "Awards Won": "Awards Won"
+    "Awards Won": "Awards Won",
+    
+    // Regulations section
+    "Venues": "Venues",
+    "Events": "Events", 
+    "Appeals": "Appeals",
+    "Ethics": "Ethics",
+    "Complete directory of registered participants and their information": "Complete directory of registered participants and their information",
+    "Detailed information about competition venues and specifications": "Detailed information about competition venues and specifications",
+    "Official schedule and details of all racing events": "Official schedule and details of all racing events",
+    "Guidelines for ethical conduct and disciplinary procedures": "Guidelines for ethical conduct and disciplinary procedures", 
+    "Procedures and forms for filing appeals and complaints": "Procedures and forms for filing appeals and complaints"
 
   },
 };
@@ -510,6 +521,17 @@ export const ar = {
     "Venues Events": "أحداث الأماكن",
     "Community Members": "أعضاء المجتمع",
     "Successful Events": "الأحداث الناجحة",
-    "Awards Won": "الجوائز المحققة"
+    "Awards Won": "الجوائز المحققة",
+    
+    // Regulations section
+    "Venues": "الأماكن",
+    "Events": "الأحداث",
+    "Appeals": "الطعون", 
+    "Ethics": "الأخلاقيات",
+    "Complete directory of registered participants and their information": "دليل شامل للمشاركين المسجلين ومعلوماتهم",
+    "Detailed information about competition venues and specifications": "معلومات مفصلة حول أماكن المسابقات ومواصفاتها",
+    "Official schedule and details of all racing events": "الجدول الرسمي وتفاصيل جميع أحداث السباق",
+    "Guidelines for ethical conduct and disciplinary procedures": "إرشادات السلوك الأخلاقي والإجراءات التأديبية",
+    "Procedures and forms for filing appeals and complaints": "الإجراءات والنماذج لتقديم الطعون والشكاوى"
   },
 };
