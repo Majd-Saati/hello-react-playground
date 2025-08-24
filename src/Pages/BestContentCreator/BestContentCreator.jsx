@@ -31,11 +31,13 @@ const BestContentCreator = () => {
     currentLang === 'ar' ? winner.title_bl : winner.title
   );
 
-  const winners = creatorWinners.map(winner => ({
-    name: currentLang === 'ar' ? winner.value_bl : winner.value,
-    description: currentLang === 'ar' ? winner.title_bl : winner.title,
-    picture_url: winner.picture_url
-  })).filter(winner => winner.name); // Filter out null values
+  const winners = creatorWinners
+    .filter(winner => winner.value || winner.value_bl) // Only show winners with names
+    .map(winner => ({
+      name: currentLang === 'ar' ? winner.value_bl : winner.value,
+      description: currentLang === 'ar' ? winner.title_bl : winner.title,
+      picture_url: winner.picture_url
+    }));
 
   return (
     <Layout>

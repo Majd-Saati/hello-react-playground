@@ -12,7 +12,7 @@ import ImgCarousel from "../../components/ImageCarousel/ImgCarousel";
 import { useDispatch, useSelector } from "react-redux";
 import Calender from "../../components/Calender/Calender";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
-import { setInfo, setServices } from "../../redux/RtkSlices/dataSlice";
+import { setInfo, setServices, setWinners } from "../../redux/RtkSlices/dataSlice";
 import Layout from "../../Layout/MainLayout";
 import { useGetInfoMutation } from "../../redux/RtkSlices/racesSlice";
 
@@ -64,6 +64,9 @@ const Home = () => {
       const numbers = info?.items?.find((item) => item.title === "contact number");
 
       dispatch(setInfo({who,vision,goal, hours, address, numbers }));
+      
+      // Store all winners/awards data
+      dispatch(setWinners(info?.items || []));
     }
   }, [infoStatus, info, dispatch]);
   let isPageLoading =
