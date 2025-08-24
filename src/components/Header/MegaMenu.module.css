@@ -35,6 +35,14 @@
   transition: all 0.3s ease;
   white-space: nowrap;
   border-radius: 6px;
+  justify-content: flex-start;
+}
+
+/* RTL Support for menuButton and menuLink */
+.menuButton:dir(rtl),
+.menuLink:dir(rtl) {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
 }
 
 .menuButton:hover,
@@ -72,6 +80,13 @@
   font-size: 0.75rem;
   transition: transform 0.3s ease;
   color: #fff;
+  margin-left: 0.3rem;
+}
+
+/* RTL Support for chevron */
+.chevron:dir(rtl) {
+  margin-left: 0;
+  margin-right: 0.3rem;
 }
 
 .subChevron {
@@ -193,6 +208,13 @@
   width: 16px;
   text-align: center;
   transition: color 0.3s ease;
+  margin-right: 0.5rem;
+}
+
+/* RTL Support for menuIcon */
+.menuIcon:dir(rtl) {
+  margin-right: 0;
+  margin-left: 0.5rem;
 }
 
 .subMenuButton:hover .menuIcon,
