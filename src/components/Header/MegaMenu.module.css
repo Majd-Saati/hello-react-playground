@@ -101,12 +101,6 @@
   animation: slideDown 0.3s ease-out;
 }
 
-/* RTL Support for megaMenuDropdown */
-[dir="rtl"] .megaMenuDropdown {
-  left: auto;
-  right: 0;
-}
-
 @keyframes slideDown {
   from {
     opacity: 0;

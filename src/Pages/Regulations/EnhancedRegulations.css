@@ -191,7 +191,7 @@
 .regulations-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4.5rem;
+  gap: 3.5rem;
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
@@ -285,7 +285,7 @@
   }
   
   .regulations-grid {
-    gap: 3.5rem;
+    gap: 2.5rem;
     padding: 0 15px;
   }
   
@@ -314,7 +314,7 @@
   }
   
   .regulations-grid {
-    gap: 3rem;
+    gap: 2rem;
     padding: 0 10px;
   }
   
