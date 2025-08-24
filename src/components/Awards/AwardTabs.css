@@ -1,0 +1,222 @@
+.award-tabs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+.award-tabs-wrapper {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-lg);
+  min-height: 600px;
+}
+
+.award-tabs-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  border-radius: 16px;
+  border: 1px solid rgba(3, 135, 57, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: var(--spacing-lg);
+}
+
+.award-tab-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: white;
+  border: 2px solid rgba(3, 135, 57, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--main-transition);
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.award-tab-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(3, 135, 57, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.award-tab-button:hover::before {
+  left: 100%;
+}
+
+.award-tab-button:hover {
+  border-color: var(--main-color);
+  transform: translateX(8px);
+  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.15);
+}
+
+.award-tab-button.active {
+  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  border-color: var(--main-color);
+  color: white;
+  transform: translateX(12px);
+  box-shadow: 0 12px 30px rgba(3, 135, 57, 0.3);
+}
+
+.tab-label {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.prize-indicators {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+  position: relative;
+  z-index: 1;
+}
+
+.prize-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.875rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.award-tab-button:hover .prize-dot::before,
+.award-tab-button.active .prize-dot::before {
+  transform: translateX(100%);
+}
+
+.prize-1 {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.prize-2 {
+  background: linear-gradient(135deg, #C0C0C0, #808080);
+  box-shadow: 0 4px 15px rgba(192, 192, 192, 0.4);
+}
+
+.prize-3 {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  box-shadow: 0 4px 15px rgba(205, 127, 50, 0.4);
+}
+
+.award-tab-content {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(3, 135, 57, 0.1);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(3, 135, 57, 0.08);
+}
+
+.content-wrapper {
+  padding: var(--spacing-xl);
+  min-height: 500px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .award-tabs-wrapper {
+    grid-template-columns: 250px 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .award-tabs-nav {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .award-tabs-container {
+    padding: var(--spacing-sm);
+  }
+
+  .award-tabs-wrapper {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .award-tabs-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--main-color) transparent;
+  }
+  
+  .award-tabs-nav::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  .award-tabs-nav::-webkit-scrollbar-track {
+    background: rgba(3, 135, 57, 0.1);
+    border-radius: 3px;
+  }
+  
+  .award-tabs-nav::-webkit-scrollbar-thumb {
+    background: var(--main-color);
+    border-radius: 3px;
+  }
+  
+  .award-tab-button {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+  
+  .award-tab-button:hover,
+  .award-tab-button.active {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 480px) {
+  .award-tabs-nav {
+    padding: var(--spacing-sm);
+  }
+  
+  .award-tab-button {
+    min-width: 160px;
+    padding: var(--spacing-sm);
+  }
+  
+  .content-wrapper {
+    padding: var(--spacing-md);
+  }
+  
+  .tab-label {
+    font-size: var(--text-base);
+  }
+  
+  .prize-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+}

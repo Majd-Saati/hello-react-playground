@@ -1,0 +1,273 @@
+.winners-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.winners-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.winners-title {
+  font-size: var(--text-3xl);
+  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  margin: 0 0 var(--spacing-sm) 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.winners-subtitle {
+  font-size: var(--text-lg);
+  color: var(--sec-color);
+  margin: 0;
+  opacity: 0.8;
+}
+
+.winners-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.winner-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: white;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--main-transition);
+  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.1);
+}
+
+.winner-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  opacity: 0;
+  transition: opacity var(--main-transition);
+}
+
+.winner-card:hover::before {
+  opacity: 1;
+}
+
+.winner-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(3, 135, 57, 0.2);
+}
+
+.position-1 {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 165, 0, 0.05));
+}
+
+.position-2 {
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.05), rgba(128, 128, 128, 0.05));
+}
+
+.position-3 {
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.05), rgba(139, 69, 19, 0.05));
+}
+
+.winner-rank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.rank-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.rank-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+}
+
+.winner-card:hover .rank-icon::before {
+  transform: translateX(100%);
+}
+
+.rank-1 {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+.rank-2 {
+  background: linear-gradient(135deg, #C0C0C0, #808080);
+  box-shadow: 0 8px 25px rgba(192, 192, 192, 0.4);
+}
+
+.rank-3 {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  box-shadow: 0 8px 25px rgba(205, 127, 50, 0.4);
+}
+
+.rank-text {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--main-color);
+  white-space: nowrap;
+}
+
+.winner-info {
+  flex: 1;
+}
+
+.winner-name {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--main-color);
+  margin: 0 0 var(--spacing-xs) 0;
+  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.winner-achievement {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--sec-color);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.winner-description {
+  font-size: var(--text-base);
+  color: var(--sec-color);
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.winner-decoration {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.decoration-shape {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+.shape-1 {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  background: linear-gradient(135deg, #C0C0C0, #808080);
+  animation-delay: 1s;
+}
+
+.shape-3 {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(120deg); }
+  66% { transform: translateY(5px) rotate(240deg); }
+}
+
+.winners-footer {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  border-radius: 16px;
+  border: 1px solid rgba(3, 135, 57, 0.1);
+}
+
+.congratulations-text {
+  font-size: var(--text-lg);
+  color: var(--sec-color);
+  margin: 0;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .winner-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+  
+  .winner-rank {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .rank-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .winners-title {
+    font-size: var(--text-2xl);
+  }
+  
+  .winner-name {
+    font-size: var(--text-xl);
+  }
+  
+  .winner-achievement {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .winners-grid {
+    gap: var(--spacing-md);
+  }
+  
+  .winner-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .rank-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .winner-decoration {
+    width: 30px;
+    height: 30px;
+  }
+}
