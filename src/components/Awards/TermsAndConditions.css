@@ -205,6 +205,30 @@
   opacity: 0.9;
 }
 
+.api-terms-content {
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  padding: var(--spacing-xl);
+  border-radius: 20px;
+  border: 1px solid rgba(3, 135, 57, 0.1);
+}
+
+.terms-text {
+  max-width: 100%;
+  line-height: 1.8;
+}
+
+.terms-paragraph {
+  margin-bottom: var(--spacing-md);
+  color: var(--sec-color);
+  font-size: var(--text-base);
+  text-align: justify;
+  opacity: 0.9;
+}
+
+.terms-paragraph:empty {
+  margin-bottom: var(--spacing-xs);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .terms-grid {

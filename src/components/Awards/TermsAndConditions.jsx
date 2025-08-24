@@ -3,7 +3,12 @@ import { FileText, CheckCircle, AlertCircle, Calendar } from 'lucide-react';
 import { t } from 'i18next';
 import './TermsAndConditions.css';
 
-const TermsAndConditions = () => {
+const TermsAndConditions = ({ termsData, currentLang }) => {
+  // Use API data if available, otherwise fallback to static content
+  const termsContent = termsData ? 
+    (currentLang === 'ar' ? termsData.value_bl : termsData.value) : 
+    null;
+
   const terms = [
     {
       icon: <CheckCircle size={24} />,
@@ -40,31 +45,45 @@ const TermsAndConditions = () => {
       </div>
 
       <div className="terms-content">
-        <div className="terms-grid">
-          {terms.map((term, index) => (
-            <div key={index} className="term-card">
-              <div className="term-header">
-                <div className="term-icon">
-                  {term.icon}
-                </div>
-                <h3 className="term-title">{term.title}</h3>
-              </div>
-              <p className="term-content">{term.content}</p>
+        {termsContent ? (
+          <div className="api-terms-content">
+            <div className="terms-text">
+              {termsContent.split('\n').map((line, index) => (
+                <p key={index} className="terms-paragraph">
+                  {line.trim()}
+                </p>
+              ))}
             </div>
-          ))}
-        </div>
-
-        <div className="additional-terms">
-          <h3 className="additional-title">{t('Additional Information')}</h3>
-          <div className="additional-content">
-            <p>
-              {t('By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.')}
-            </p>
-            <p>
-              {t('For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.')}
-            </p>
           </div>
-        </div>
+        ) : (
+          <>
+            <div className="terms-grid">
+              {terms.map((term, index) => (
+                <div key={index} className="term-card">
+                  <div className="term-header">
+                    <div className="term-icon">
+                      {term.icon}
+                    </div>
+                    <h3 className="term-title">{term.title}</h3>
+                  </div>
+                  <p className="term-content">{term.content}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="additional-terms">
+              <h3 className="additional-title">{t('Additional Information')}</h3>
+              <div className="additional-content">
+                <p>
+                  {t('By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.')}
+                </p>
+                <p>
+                  {t('For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.')}
+                </p>
+              </div>
+            </div>
+          </>
+        )}
 
         <div className="contact-section">
           <div className="contact-info">

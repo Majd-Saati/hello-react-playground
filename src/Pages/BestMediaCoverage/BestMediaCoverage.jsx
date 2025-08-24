@@ -4,29 +4,36 @@ import Heading from "../../components/Heading/Heading";
 import AwardTabs from "../../components/Awards/AwardTabs";
 import Winners from "../../components/Awards/Winners";
 import TermsAndConditions from "../../components/Awards/TermsAndConditions";
-import { t } from "i18next";
+import { t, i18n } from "i18next";
+import { useSelector } from 'react-redux';
 
 const BestMediaCoverage = () => {
-  const prizeNames = [
-    t("Excellence in Sports Journalism"),
-    t("Outstanding Broadcasting"),
-    t("Best Digital Coverage")
-  ];
+  const winnersData = useSelector(state => state.dataSlice.winners);
+  const currentLang = i18n.language;
+  
+  // Filter Best Social Media Cover winners (1, 2, 3)
+  const mediaWinners = winnersData.filter(item => 
+    item.title.includes('Best Social Media Cover') && !item.title.includes('Description')
+  ).sort((a, b) => {
+    const aNum = parseInt(a.title.match(/\d+/)?.[0] || '0');
+    const bNum = parseInt(b.title.match(/\d+/)?.[0] || '0');
+    return aNum - bNum;
+  });
 
-  const winners = [
-    {
-      name: t("Al-Riyadh Sports Network"),
-      description: t("Comprehensive and professional coverage of the racing season")
-    },
-    {
-      name: t("Desert Sports Media"),
-      description: t("Exceptional live broadcasting and race commentary")
-    },
-    {
-      name: t("Camel Racing Today"),
-      description: t("Outstanding digital platform coverage and social media engagement")
-    }
-  ];
+  // Get terms and conditions
+  const termsData = winnersData.find(item => 
+    item.title === 'Best Social Media Cover Description'
+  );
+
+  const prizeNames = mediaWinners.map(winner => 
+    currentLang === 'ar' ? winner.title_bl : winner.title
+  );
+
+  const winners = mediaWinners.map(winner => ({
+    name: currentLang === 'ar' ? winner.value_bl : winner.value,
+    description: currentLang === 'ar' ? winner.title_bl : winner.title,
+    picture_url: winner.picture_url
+  })).filter(winner => winner.name); // Filter out null values
 
   return (
     <Layout>
@@ -39,7 +46,7 @@ const BestMediaCoverage = () => {
       
       <AwardTabs prizeNames={prizeNames}>
         <Winners prizeNames={prizeNames} winners={winners} />
-        <TermsAndConditions />
+        <TermsAndConditions termsData={termsData} currentLang={currentLang} />
       </AwardTabs>
     </Layout>
   )
