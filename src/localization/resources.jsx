@@ -82,7 +82,76 @@ export const en = {
     "Best media coverage": "Best media coverage",
     "Failed to load seasons": "Failed to load seasons",
     "Failed to load riders data": "Failed to load riders data",
-    "No description available": "No description available"
+    "No description available": "No description available",
+    
+    // Award Pages Content
+    "Outstanding photography recognition celebrating the art of camel racing documentation": "Outstanding photography recognition celebrating the art of camel racing documentation",
+    "Recognizing excellence in digital content creation and camel racing storytelling": "Recognizing excellence in digital content creation and camel racing storytelling",
+    "Honoring exceptional journalism and media excellence in camel racing coverage": "Honoring exceptional journalism and media excellence in camel racing coverage",
+    
+    // Prize Names - Best Photo
+    "Best Artistic Composition": "Best Artistic Composition",
+    "Outstanding Technical Excellence": "Outstanding Technical Excellence",
+    "Creative Photography Award": "Creative Photography Award",
+    
+    // Prize Names - Best Content Creator
+    "Most Engaging Content": "Most Engaging Content",
+    "Innovative Storytelling": "Innovative Storytelling",
+    "Rising Creator Award": "Rising Creator Award",
+    
+    // Prize Names - Best Media Coverage
+    "Excellence in Sports Journalism": "Excellence in Sports Journalism",
+    "Outstanding Broadcasting": "Outstanding Broadcasting",
+    "Best Digital Coverage": "Best Digital Coverage",
+    
+    // Winners Component
+    "Winners": "Winners",
+    "Congratulations to our outstanding winners!": "Congratulations to our outstanding winners!",
+    "1st Place": "1st Place",
+    "2nd Place": "2nd Place",
+    "3rd Place": "3rd Place",
+    "Thank you to all participants for making this competition exceptional!": "Thank you to all participants for making this competition exceptional!",
+    
+    // Winner Descriptions - Best Photo
+    "Ahmed Al-Rashid": "Ahmed Al-Rashid",
+    "Captured stunning camel portraits with exceptional lighting and composition": "Captured stunning camel portraits with exceptional lighting and composition",
+    "Sara Al-Mansouri": "Sara Al-Mansouri",
+    "Demonstrated remarkable technical skill in action photography": "Demonstrated remarkable technical skill in action photography",
+    "Omar Al-Zahrani": "Omar Al-Zahrani",
+    "Showed creative vision in documenting racing moments": "Showed creative vision in documenting racing moments",
+    
+    // Winner Descriptions - Best Content Creator
+    "Khalid Al-Dosari": "Khalid Al-Dosari",
+    "Created compelling video content that brought camel racing to new audiences": "Created compelling video content that brought camel racing to new audiences",
+    "Fatima Al-Otaibi": "Fatima Al-Otaibi",
+    "Developed innovative digital campaigns showcasing racing heritage": "Developed innovative digital campaigns showcasing racing heritage",
+    "Mohammed Al-Harbi": "Mohammed Al-Harbi",
+    "Emerging talent with fresh perspective on camel racing storytelling": "Emerging talent with fresh perspective on camel racing storytelling",
+    
+    // Winner Descriptions - Best Media Coverage
+    "Al-Riyadh Sports Network": "Al-Riyadh Sports Network",
+    "Comprehensive and professional coverage of the racing season": "Comprehensive and professional coverage of the racing season",
+    "Desert Sports Media": "Desert Sports Media",
+    "Exceptional live broadcasting and race commentary": "Exceptional live broadcasting and race commentary",
+    "Camel Racing Today": "Camel Racing Today",
+    "Outstanding digital platform coverage and social media engagement": "Outstanding digital platform coverage and social media engagement",
+    
+    // Terms and Conditions
+    "Terms & Conditions": "Terms & Conditions",
+    "Please read the following terms and conditions carefully before participating in our awards program.": "Please read the following terms and conditions carefully before participating in our awards program.",
+    "Eligibility Requirements": "Eligibility Requirements",
+    "All participants must be registered members of the Saudi Camel Racing Federation. Participants must provide valid identification and proof of camel ownership or authorization.": "All participants must be registered members of the Saudi Camel Racing Federation. Participants must provide valid identification and proof of camel ownership or authorization.",
+    "Competition Period": "Competition Period",
+    "The competition runs throughout the official racing season. All submissions and nominations must be made within the specified deadline. Late entries will not be considered.": "The competition runs throughout the official racing season. All submissions and nominations must be made within the specified deadline. Late entries will not be considered.",
+    "Judging Criteria": "Judging Criteria",
+    "Winners are selected based on performance metrics, contribution to the sport, and adherence to competition standards. The judging panel's decision is final and binding.": "Winners are selected based on performance metrics, contribution to the sport, and adherence to competition standards. The judging panel's decision is final and binding.",
+    "Prize Distribution": "Prize Distribution",
+    "Prizes will be awarded during the official ceremony. Winners must be present to receive their awards or arrange for authorized representation. Unclaimed prizes will be forfeited after 30 days.": "Prizes will be awarded during the official ceremony. Winners must be present to receive their awards or arrange for authorized representation. Unclaimed prizes will be forfeited after 30 days.",
+    "Additional Information": "Additional Information",
+    "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.": "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.",
+    "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.",
+    "Contact Information": "Contact Information",
+    "Saudi Camel Racing Federation": "Saudi Camel Racing Federation"
 
   },
 };
@@ -262,7 +331,76 @@ export const ar = {
     "Best Content Creator": "أفضل منشئ محتوى",
     "Best media coverage": "أفضل تغطية إعلامية",
     "Failed to load seasons": "فشل في تحميل المواسم",
-    "Failed to load riders data": "فشل في تحميل بيانات المتسابقين",
-    "No description available": "لا يوجد وصف متاح"
+    "Failed to load riders data": "فshل في تحميل بيانات المتسابقين",
+    "No description available": "لا يوجد وصف متاح",
+    
+    // Award Pages Content
+    "Outstanding photography recognition celebrating the art of camel racing documentation": "تقدير متميز للتصوير الفوتوغرافي يحتفي بفن توثيق سباقات الهجن",
+    "Recognizing excellence in digital content creation and camel racing storytelling": "تقدير التميز في إنشاء المحتوى الرقمي وسرد قصص سباقات الهجن",
+    "Honoring exceptional journalism and media excellence in camel racing coverage": "تكريم الصحافة الاستثنائية والتميز الإعلامي في تغطية سباقات الهجن",
+    
+    // Prize Names - Best Photo
+    "Best Artistic Composition": "أفضل تكوين فني",
+    "Outstanding Technical Excellence": "التميز التقني المتفوق",
+    "Creative Photography Award": "جائزة التصوير الإبداعي",
+    
+    // Prize Names - Best Content Creator
+    "Most Engaging Content": "المحتوى الأكثر جاذبية",
+    "Innovative Storytelling": "السرد المبتكر",
+    "Rising Creator Award": "جائزة المبدع الصاعد",
+    
+    // Prize Names - Best Media Coverage
+    "Excellence in Sports Journalism": "التميز في الصحافة الرياضية",
+    "Outstanding Broadcasting": "البث المتميز",
+    "Best Digital Coverage": "أفضل تغطية رقمية",
+    
+    // Winners Component
+    "Winners": "الفائزون",
+    "Congratulations to our outstanding winners!": "تهانينا للفائزين المتميزين!",
+    "1st Place": "المركز الأول",
+    "2nd Place": "المركز الثاني", 
+    "3rd Place": "المركز الثالث",
+    "Thank you to all participants for making this competition exceptional!": "شكراً لجميع المشاركين لجعل هذه المسابقة استثنائية!",
+    
+    // Winner Descriptions - Best Photo
+    "Ahmed Al-Rashid": "أحمد الراشد",
+    "Captured stunning camel portraits with exceptional lighting and composition": "التقط صوراً رائعة للهجن بإضاءة وتكوين استثنائيين",
+    "Sara Al-Mansouri": "سارة المنصوري",
+    "Demonstrated remarkable technical skill in action photography": "أظهرت مهارة تقنية رائعة في تصوير الحركة",
+    "Omar Al-Zahrani": "عمر الزهراني",
+    "Showed creative vision in documenting racing moments": "أظهر رؤية إبداعية في توثيق لحظات السباق",
+    
+    // Winner Descriptions - Best Content Creator
+    "Khalid Al-Dosari": "خالد الدوسري",
+    "Created compelling video content that brought camel racing to new audiences": "أنشأ محتوى فيديو مقنع جلب سباقات الهجن لجماهير جديدة",
+    "Fatima Al-Otaibi": "فاطمة العتيبي",
+    "Developed innovative digital campaigns showcasing racing heritage": "طورت حملات رقمية مبتكرة تعرض تراث السباقات",
+    "Mohammed Al-Harbi": "محمد الحربي",
+    "Emerging talent with fresh perspective on camel racing storytelling": "موهبة صاعدة بمنظور جديد لسرد قصص سباقات الهجن",
+    
+    // Winner Descriptions - Best Media Coverage
+    "Al-Riyadh Sports Network": "شبكة الرياض الرياضية",
+    "Comprehensive and professional coverage of the racing season": "تغطية شاملة ومهنية لموسم السباقات",
+    "Desert Sports Media": "وسائل الإعلام الرياضية الصحراوية",
+    "Exceptional live broadcasting and race commentary": "بث مباشر استثنائي وتعليق رائع على السباقات",
+    "Camel Racing Today": "سباقات الهجن اليوم",
+    "Outstanding digital platform coverage and social media engagement": "تغطية متميزة للمنصة الرقمية وتفاعل وسائل التواصل الاجتماعي",
+    
+    // Terms and Conditions
+    "Terms & Conditions": "الشروط والأحكام",
+    "Please read the following terms and conditions carefully before participating in our awards program.": "يرجى قراءة الشروط والأحكام التالية بعناية قبل المشاركة في برنامج الجوائز.",
+    "Eligibility Requirements": "شروط الأهلية",
+    "All participants must be registered members of the Saudi Camel Racing Federation. Participants must provide valid identification and proof of camel ownership or authorization.": "يجب أن يكون جميع المشاركين أعضاء مسجلين في الاتحاد السعودي لسباقات الهجن. يجب على المشاركين تقديم هوية صالحة وإثبات ملكية الهجن أو التفويض.",
+    "Competition Period": "فترة المسابقة",
+    "The competition runs throughout the official racing season. All submissions and nominations must be made within the specified deadline. Late entries will not be considered.": "تستمر المسابقة طوال موسم السباقات الرسمي. يجب تقديم جميع المشاركات والترشيحات ضمن المهلة المحددة. لن يتم النظر في المشاركات المتأخرة.",
+    "Judging Criteria": "معايير التحكيم",
+    "Winners are selected based on performance metrics, contribution to the sport, and adherence to competition standards. The judging panel's decision is final and binding.": "يتم اختيار الفائزين بناءً على مقاييس الأداء والمساهمة في الرياضة والالتزام بمعايير المسابقة. قرار لجنة التحكيم نهائي وملزم.",
+    "Prize Distribution": "توزيع الجوائز",
+    "Prizes will be awarded during the official ceremony. Winners must be present to receive their awards or arrange for authorized representation. Unclaimed prizes will be forfeited after 30 days.": "ستُمنح الجوائز خلال الحفل الرسمي. يجب أن يكون الفائزون حاضرين لاستلام جوائزهم أو ترتيب تمثيل مفوض. ستُصادر الجوائز غير المطالب بها بعد 30 يوماً.",
+    "Additional Information": "معلومات إضافية",
+    "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.": "بمشاركتك في برنامج الجوائز هذا، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام. يحتفظ الاتحاد السعودي لسباقات الهجن بالحق في تعديل هذه الشروط في أي وقت دون إشعار مسبق.",
+    "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "لأي أسئلة أو توضيحات بخصوص هذه الشروط، يرجى الاتصال بمكتبنا الإداري خلال ساعات العمل. نحن ملتزمون بضمان عملية جوائز عادلة وشفافة لجميع المشاركين.",
+    "Contact Information": "معلومات الاتصال",
+    "Saudi Camel Racing Federation": "الاتحاد السعودي لسباقات الهجن"
   },
 };

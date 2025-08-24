@@ -8,23 +8,23 @@ import { t } from "i18next";
 
 const BestContentCreator = () => {
   const prizeNames = [
-    "Most Engaging Content",
-    "Innovative Storytelling",
-    "Rising Creator Award"
+    t("Most Engaging Content"),
+    t("Innovative Storytelling"),
+    t("Rising Creator Award")
   ];
 
   const winners = [
     {
-      name: "Khalid Al-Dosari",
-      description: "Created compelling video content that brought camel racing to new audiences"
+      name: t("Khalid Al-Dosari"),
+      description: t("Created compelling video content that brought camel racing to new audiences")
     },
     {
-      name: "Fatima Al-Otaibi",
-      description: "Developed innovative digital campaigns showcasing racing heritage"
+      name: t("Fatima Al-Otaibi"),
+      description: t("Developed innovative digital campaigns showcasing racing heritage")
     },
     {
-      name: "Mohammed Al-Harbi",
-      description: "Emerging talent with fresh perspective on camel racing storytelling"
+      name: t("Mohammed Al-Harbi"),
+      description: t("Emerging talent with fresh perspective on camel racing storytelling")
     }
   ];
 

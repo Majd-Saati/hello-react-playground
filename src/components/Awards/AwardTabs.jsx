@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
+import { t } from 'i18next';
 import './AwardTabs.css';
 
 const AwardTabs = ({ prizeNames, children }) => {
   const [activeTab, setActiveTab] = useState(0);
 
   const tabs = [
-    { label: 'Winners', content: children[0] },
-    { label: 'Terms & Conditions', content: children[1] }
+    { label: t('Winners'), content: children[0] },
+    { label: t('Terms & Conditions'), content: children[1] }
   ];
 
   return (

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trophy, Medal, Award } from 'lucide-react';
+import { t } from 'i18next';
 import './Winners.css';
 
 const Winners = ({ prizeNames, winners }) => {
@@ -14,9 +15,9 @@ const Winners = ({ prizeNames, winners }) => {
 
   const getPositionText = (position) => {
     switch (position) {
-      case 0: return '1st Place';
-      case 1: return '2nd Place';
-      case 2: return '3rd Place';
+      case 0: return t('1st Place');
+      case 1: return t('2nd Place');
+      case 2: return t('3rd Place');
       default: return `${position + 1}th Place`;
     }
   };
@@ -24,8 +25,8 @@ const Winners = ({ prizeNames, winners }) => {
   return (
     <div className="winners-container">
       <div className="winners-header">
-        <h2 className="winners-title">🏆 Winners</h2>
-        <p className="winners-subtitle">Congratulations to our outstanding winners!</p>
+        <h2 className="winners-title">🏆 {t('Winners')}</h2>
+        <p className="winners-subtitle">{t('Congratulations to our outstanding winners!')}</p>
       </div>
       
       <div className="winners-grid">
@@ -55,7 +56,7 @@ const Winners = ({ prizeNames, winners }) => {
       
       <div className="winners-footer">
         <p className="congratulations-text">
-          Thank you to all participants for making this competition exceptional!
+          {t('Thank you to all participants for making this competition exceptional!')}
         </p>
       </div>
     </div>

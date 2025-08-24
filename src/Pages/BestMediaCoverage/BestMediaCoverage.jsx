@@ -8,23 +8,23 @@ import { t } from "i18next";
 
 const BestMediaCoverage = () => {
   const prizeNames = [
-    "Excellence in Sports Journalism",
-    "Outstanding Broadcasting",
-    "Best Digital Coverage"
+    t("Excellence in Sports Journalism"),
+    t("Outstanding Broadcasting"),
+    t("Best Digital Coverage")
   ];
 
   const winners = [
     {
-      name: "Al-Riyadh Sports Network",
-      description: "Comprehensive and professional coverage of the racing season"
+      name: t("Al-Riyadh Sports Network"),
+      description: t("Comprehensive and professional coverage of the racing season")
     },
     {
-      name: "Desert Sports Media",
-      description: "Exceptional live broadcasting and race commentary"
+      name: t("Desert Sports Media"),
+      description: t("Exceptional live broadcasting and race commentary")
     },
     {
-      name: "Camel Racing Today",
-      description: "Outstanding digital platform coverage and social media engagement"
+      name: t("Camel Racing Today"),
+      description: t("Outstanding digital platform coverage and social media engagement")
     }
   ];
 

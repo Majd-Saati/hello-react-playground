@@ -8,23 +8,23 @@ import { t } from "i18next";
 
 const BestPhoto = () => {
   const prizeNames = [
-    "Best Artistic Composition",
-    "Outstanding Technical Excellence", 
-    "Creative Photography Award"
+    t("Best Artistic Composition"),
+    t("Outstanding Technical Excellence"), 
+    t("Creative Photography Award")
   ];
 
   const winners = [
     {
-      name: "Ahmed Al-Rashid",
-      description: "Captured stunning camel portraits with exceptional lighting and composition"
+      name: t("Ahmed Al-Rashid"),
+      description: t("Captured stunning camel portraits with exceptional lighting and composition")
     },
     {
-      name: "Sara Al-Mansouri", 
-      description: "Demonstrated remarkable technical skill in action photography"
+      name: t("Sara Al-Mansouri"), 
+      description: t("Demonstrated remarkable technical skill in action photography")
     },
     {
-      name: "Omar Al-Zahrani",
-      description: "Showed creative vision in documenting racing moments"
+      name: t("Omar Al-Zahrani"),
+      description: t("Showed creative vision in documenting racing moments")
     }
   ];
 
