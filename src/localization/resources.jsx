@@ -151,7 +151,13 @@ export const en = {
     "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.": "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.",
     "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.",
     "Contact Information": "Contact Information",
-    "Saudi Camel Racing Federation": "Saudi Camel Racing Federation"
+    "Saudi Camel Racing Federation": "Saudi Camel Racing Federation",
+    
+    // New API-based content
+    "To be announced": "To be announced",
+    "Outstanding photography capturing the essence of camel racing with exceptional artistic vision": "Outstanding photography capturing the essence of camel racing with exceptional artistic vision",
+    "Remarkable technical excellence in documenting the speed and grace of racing camels": "Remarkable technical excellence in documenting the speed and grace of racing camels",
+    "Creative composition showcasing the traditional sport with modern photographic techniques": "Creative composition showcasing the traditional sport with modern photographic techniques"
 
   },
 };
@@ -401,6 +407,12 @@ export const ar = {
     "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.": "بمشاركتك في برنامج الجوائز هذا، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام. يحتفظ الاتحاد السعودي لسباقات الهجن بالحق في تعديل هذه الشروط في أي وقت دون إشعار مسبق.",
     "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "لأي أسئلة أو توضيحات بخصوص هذه الشروط، يرجى الاتصال بمكتبنا الإداري خلال ساعات العمل. نحن ملتزمون بضمان عملية جوائز عادلة وشفافة لجميع المشاركين.",
     "Contact Information": "معلومات الاتصال",
-    "Saudi Camel Racing Federation": "الاتحاد السعودي لسباقات الهجن"
+    "Saudi Camel Racing Federation": "الاتحاد السعودي لسباقات الهجن",
+    
+    // New API-based content
+    "لم يتم الإعلان بعد": "لم يتم الإعلان بعد",
+    "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة": "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة",
+    "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة": "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة",
+    "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة": "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة"
   },
 };

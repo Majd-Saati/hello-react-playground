@@ -31,7 +31,7 @@ const Winners = ({ prizeNames, winners }) => {
       
       <div className="winners-grid">
         {winners.map((winner, index) => (
-          <div key={index} className={`winner-card position-${index + 1}`}>
+          <div key={index} className={`winner-card position-${index + 1} ${!winner.hasWinner ? 'pending' : ''}`}>
             <div className="winner-rank">
               <div className={`rank-icon rank-${index + 1}`}>
                 {getIcon(index)}
@@ -39,12 +39,29 @@ const Winners = ({ prizeNames, winners }) => {
               <span className="rank-text">{getPositionText(index)}</span>
             </div>
             
-            <div className="winner-info">
-              <h3 className="winner-name">{winner.name}</h3>
-              <p className="winner-achievement">{prizeNames[index]}</p>
-              {winner.description && (
-                <p className="winner-description">{winner.description}</p>
+            <div className="winner-content">
+              {winner.picture_url && (
+                <div className="winner-image">
+                  <img 
+                    src={winner.picture_url} 
+                    alt={winner.name}
+                    className="winner-photo"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                </div>
               )}
+              
+              <div className="winner-info">
+                <h3 className={`winner-name ${!winner.hasWinner ? 'pending-text' : ''}`}>
+                  {winner.name}
+                </h3>
+                <p className="winner-achievement">{prizeNames[index]}</p>
+                {winner.description && (
+                  <p className="winner-description">{winner.description}</p>
+                )}
+              </div>
             </div>
             
             <div className="winner-decoration">

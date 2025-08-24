@@ -13,14 +13,11 @@ const BestPhoto = () => {
   const winnersData = useSelector(state => state.dataSlice.winners);
   const currentLang = i18n.language;
   
-  // Filter Best Photo winners (1, 2, 3)
-  const photoWinners = winnersData.filter(item => 
-    item.title.includes('Best Photo') && !item.title.includes('Description')
-  ).sort((a, b) => {
-    const aNum = parseInt(a.title.match(/\d+/)?.[0] || '0');
-    const bNum = parseInt(b.title.match(/\d+/)?.[0] || '0');
-    return aNum - bNum;
-  });
+  // Get specific Best Photo winners by ID
+  const photoWinnersIds = [11, 18, 19];
+  const photoWinners = photoWinnersIds.map(id => 
+    winnersData.find(item => item.id === id)
+  ).filter(Boolean); // Remove any undefined items
 
   // Get terms and conditions
   const termsData = winnersData.find(item => 
@@ -31,13 +28,34 @@ const BestPhoto = () => {
     currentLang === 'ar' ? winner.title_bl : winner.title
   );
 
-  const winners = photoWinners
-    .filter(winner => winner.value || winner.value_bl) // Only show winners with names
-    .map(winner => ({
-      name: currentLang === 'ar' ? winner.value_bl : winner.value,
-      description: currentLang === 'ar' ? winner.title_bl : winner.title,
-      picture_url: winner.picture_url
-    }));
+  // Create descriptions for each position
+  const getDescription = (position) => {
+    const descriptions = {
+      0: { 
+        en: "Outstanding photography capturing the essence of camel racing with exceptional artistic vision",
+        ar: "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة"
+      },
+      1: { 
+        en: "Remarkable technical excellence in documenting the speed and grace of racing camels", 
+        ar: "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة"
+      },
+      2: { 
+        en: "Creative composition showcasing the traditional sport with modern photographic techniques",
+        ar: "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة"
+      }
+    };
+    return currentLang === 'ar' ? descriptions[position]?.ar : descriptions[position]?.en;
+  };
+
+  const winners = photoWinners.map((winner, index) => ({
+    name: winner.value && winner.value !== 'by:' ? 
+      (currentLang === 'ar' ? winner.value_bl : winner.value) : 
+      (currentLang === 'ar' ? 'لم يتم الإعلان بعد' : 'To be announced'),
+    description: getDescription(index),
+    picture_url: winner.picture_url,
+    position: index + 1,
+    hasWinner: winner.value && winner.value !== 'by:' && winner.value !== null
+  }));
 
   return (
     <Layout>
