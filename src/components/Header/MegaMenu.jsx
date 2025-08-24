@@ -97,8 +97,8 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                       className={`${classes.subMenuButton} ${openSubMenu === subMenuKey ? classes.active : ''}`}
                                       onClick={(e) => handleSubMenuClick(subMenuKey, e)}
                                       >
-                                        <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
                                         <span>{subItem.text}</span>
+                                        <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
                                         {openSubMenu === subMenuKey ? (
                                           <ChevronUp className={classes.subChevron} size={12} />
                                         ) : (
@@ -114,8 +114,8 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                             className={classes.nestedMenuItem}
                                             onClick={handleMenuClose}
                                           >
-                                            <i className={`${nestedItem.icon} ${classes.menuIcon}`}></i>
                                             <span>{nestedItem.text}</span>
+                                            <i className={`${nestedItem.icon} ${classes.menuIcon}`}></i>
                                           </NavLink>
                                         ))}
                                       </div>
@@ -129,6 +129,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                       handleMenuClose();
                                     }}
                                   >
+                                    <span>{subItem.text}</span>
                                     <ReactCountryFlag
                                       countryCode={subItem.country_code}
                                       svg
@@ -137,39 +138,38 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                         height: "1.2em",
                                       }}
                                     />
-                                    <span>{subItem.text}</span>
                                   </button>
                                 ) : subItem.to ? (
                                   <>
-                                     {subItem.to.startsWith('http') ? (
-                                       <a
-                                         href={subItem.to}
-                                         target="_blank"
-                                         rel="noopener noreferrer"
-                                         className={classes.megaMenuLink}
-                                         onClick={handleMenuClose}
-                                       >
-                                         {subItem.icon === 'lucide-sword' ? (
-                                           <Sword className={classes.menuIcon} size={16} />
-                                         ) : (
-                                           <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
-                                         )}
-                                         <span>{subItem.text}</span>
-                                       </a>
-                                     ) : (
-                                       <NavLink
-                                         to={subItem.to}
-                                         className={classes.megaMenuLink}
-                                         onClick={handleMenuClose}
-                                       >
-                                         {subItem.icon === 'lucide-sword' ? (
-                                           <Sword className={classes.menuIcon} size={16} />
-                                         ) : (
-                                           <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
-                                         )}
-                                         <span>{subItem.text}</span>
-                                       </NavLink>
-                                      )}
+                                       {subItem.to.startsWith('http') ? (
+                                        <a
+                                          href={subItem.to}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className={classes.megaMenuLink}
+                                          onClick={handleMenuClose}
+                                        >
+                                          <span>{subItem.text}</span>
+                                          {subItem.icon === 'lucide-sword' ? (
+                                            <Sword className={classes.menuIcon} size={16} />
+                                          ) : (
+                                            <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
+                                          )}
+                                        </a>
+                                      ) : (
+                                        <NavLink
+                                          to={subItem.to}
+                                          className={classes.megaMenuLink}
+                                          onClick={handleMenuClose}
+                                        >
+                                          <span>{subItem.text}</span>
+                                          {subItem.icon === 'lucide-sword' ? (
+                                            <Sword className={classes.menuIcon} size={16} />
+                                          ) : (
+                                            <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
+                                          )}
+                                        </NavLink>
+                                       )}
                                    </>
                                 ) : null}
                               </div>
