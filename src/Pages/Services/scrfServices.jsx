@@ -92,7 +92,7 @@ const ScrfServices = ({ services }) => {
         />
         <div className={styles.container}>
           {transformedServices
-            ?.slice(0, showAll ? undefined : 4)
+            ?.slice(0, showAll ? undefined : 6)
             .map((service, index) => (
               <div
                 className={`${styles.box} ${styles.enhancedCard}`}
