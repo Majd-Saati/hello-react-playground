@@ -183,7 +183,23 @@ export const en = {
     "To be announced": "To be announced",
     "Outstanding photography capturing the essence of camel racing with exceptional artistic vision": "Outstanding photography capturing the essence of camel racing with exceptional artistic vision",
     "Remarkable technical excellence in documenting the speed and grace of racing camels": "Remarkable technical excellence in documenting the speed and grace of racing camels",
-    "Creative composition showcasing the traditional sport with modern photographic techniques": "Creative composition showcasing the traditional sport with modern photographic techniques"
+    "Creative composition showcasing the traditional sport with modern photographic techniques": "Creative composition showcasing the traditional sport with modern photographic techniques",
+    
+    // Additional UI keys
+    "Advanced Search & Filters": "Advanced Search & Filters",
+    "List": "List",
+    "Grid": "Grid",
+    "Download Official Documents": "Download Official Documents",
+    "Access all necessary documentation for participation and compliance": "Access all necessary documentation for participation and compliance",
+    "Ethics Appeals": "Ethics Appeals",
+    "Participants": "Participants",
+    "Venues Events": "Venues Events",
+    "Our Achievements": "Our Achievements",
+    "Numbers that speak for our dedication and success": "Numbers that speak for our dedication and success",
+    "Community Members": "Community Members",
+    "Successful Events": "Successful Events",
+    "Years of Excellence": "Years of Excellence",
+    "Awards Won": "Awards Won"
 
   },
 };
@@ -481,6 +497,19 @@ export const ar = {
     "لم يتم الإعلان بعد": "لم يتم الإعلان بعد",
     "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة": "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة",
     "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة": "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة",
-    "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة": "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة"
+    "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة": "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة",
+    
+    // Additional UI keys
+    "Advanced Search & Filters": "البحث المتقدم والمرشحات",
+    "List": "قائمة",
+    "Grid": "شبكة",
+    "Download Official Documents": "تحميل الوثائق الرسمية",
+    "Access all necessary documentation for participation and compliance": "الوصول إلى جميع الوثائق اللازمة للمشاركة والامتثال",
+    "Ethics Appeals": "الطعون الأخلاقية",
+    "Participants": "المشاركين",
+    "Venues Events": "أحداث الأماكن",
+    "Community Members": "أعضاء المجتمع",
+    "Successful Events": "الأحداث الناجحة",
+    "Awards Won": "الجوائز المحققة"
   },
 };
