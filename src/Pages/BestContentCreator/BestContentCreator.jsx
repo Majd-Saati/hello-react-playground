@@ -4,10 +4,12 @@ import Heading from "../../components/Heading/Heading";
 import AwardTabs from "../../components/Awards/AwardTabs";
 import Winners from "../../components/Awards/Winners";
 import TermsAndConditions from "../../components/Awards/TermsAndConditions";
-import { t, i18n } from "i18next";
+import { t } from "i18next";
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 const BestContentCreator = () => {
+  const { i18n } = useTranslation();
   const winnersData = useSelector(state => state.dataSlice.winners);
   const currentLang = i18n.language;
   
