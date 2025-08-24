@@ -404,6 +404,22 @@ export const ar = {
     "Prize Distribution": "توزيع الجوائز",
     "Prizes will be awarded during the official ceremony. Winners must be present to receive their awards or arrange for authorized representation. Unclaimed prizes will be forfeited after 30 days.": "ستُمنح الجوائز خلال الحفل الرسمي. يجب أن يكون الفائزون حاضرين لاستلام جوائزهم أو ترتيب تمثيل مفوض. ستُصادر الجوائز غير المطالب بها بعد 30 يوماً.",
     "Additional Information": "معلومات إضافية",
+    
+    // About Page Hero Section
+    "About Our Organization": "عن منظمتنا",
+    "Dedicated to excellence, guided by tradition, and committed to the future of our heritage": "مكرسون للتميز، موجهون بالتقاليد، وملتزمون بمستقبل تراثنا",
+    
+    // About Page Achievements Section
+    "Our Achievements": "إنجازاتنا",
+    "Numbers that speak for our dedication and success": "أرقام تتحدث عن تفانينا ونجاحنا",
+    "Board Members": "أعضاء مجلس الإدارة",
+    "Years of Excellence": "سنوات من التميز",
+    "Established": "تأسست",
+    "Events Organized": "الفعاليات المنظمة",
+    "Board of Directors": "مجلس الإدارة",
+    "Meet the distinguished leaders who guide our organization towards excellence": "تعرف على القادة المتميزين الذين يوجهون منظمتنا نحو التميز",
+    "Our Strategic Partners": "شركاؤنا الاستراتيجيون",
+    "Building excellence through meaningful partnerships and collaboration": "بناء التميز من خلال الشراكات الهادفة والتعاون",
     "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.": "بمشاركتك في برنامج الجوائز هذا، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام. يحتفظ الاتحاد السعودي لسباقات الهجن بالحق في تعديل هذه الشروط في أي وقت دون إشعار مسبق.",
     "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "لأي أسئلة أو توضيحات بخصوص هذه الشروط، يرجى الاتصال بمكتبنا الإداري خلال ساعات العمل. نحن ملتزمون بضمان عملية جوائز عادلة وشفافة لجميع المشاركين.",
     "Contact Information": "معلومات الاتصال",
