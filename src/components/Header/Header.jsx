@@ -130,6 +130,7 @@ const Header = () => {
         {
           text: t("Sanam Peak"),
           dropdown: true,
+          icon: "fa fa-mountain",
           subItems: [
             {
               to: "/trainer-of-the-season",
