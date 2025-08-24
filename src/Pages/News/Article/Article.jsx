@@ -42,18 +42,18 @@ console.log('article',article);
         <div className={classes.backButtonContainer}>
           <button 
             className={classes.backButton}
-            onClick={() => navigate('/news')}
+            onClick={() => navigate(-1)}
             aria-label={t("Back to News")}
           >
             <ArrowLeft size={20} />
-            <span>{t("Back to News")}</span>
+            <span>{t("Back")}</span>
           </button>
         </div>
         
         {
           <img
             className={classes.image}
-            src={article.imgUrl}
+            src={article.imgUrl ||article.img }
             alt={article.title}
             loading="eager"
           />

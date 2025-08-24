@@ -6,69 +6,122 @@ import styles from './Partners.module.css';
 import Heading from '../Heading/Heading';
 
 // Import partner logos and info images
-import saudiaLogo from '../../assets/images/partners/saudia/logo.png';
-import saudiaInfo from '../../assets/images/partners/saudia/info.png';
-import aramcoLogo from '../../assets/images/partners/aramco/logo.png';
-import aramcoInfo from '../../assets/images/partners/aramco/info.png';
-import alrajhiLogo from '../../assets/images/partners/alrajhi/logo.png';
-import alrajhiInfo from '../../assets/images/partners/alrajhi/info.png';
-import stcLogo from '../../assets/images/partners/stc/logo.png';
-import stcInfo from '../../assets/images/partners/stc/info.png';
-import sabicLogo from '../../assets/images/partners/sabic/logo.png';
-import sabicInfo from '../../assets/images/partners/sabic/info.png';
-import neomLogo from '../../assets/images/partners/neom/logo.png';
-import neomInfo from '../../assets/images/partners/neom/info.png';
+import stc_logo from '../../assets/images/Partnerships/1/stc_logo.svg';
+import stc from '../../assets/images/Partnerships/1/stc.jpg';
+import sib from '../../assets/images/Partnerships/2/sib.jpg';
+import sib_logo from '../../assets/images/Partnerships/2/sib_logo.svg';
+import gy from '../../assets/images/Partnerships/3/gy.jpg';
+import gy_logo from '../../assets/images/Partnerships/3/gy_logo.svg';
+import dr from '../../assets/images/Partnerships/4/dr.jpg';
+import dr_logo from '../../assets/images/Partnerships/4/dr_logo.svg';
+import ola from '../../assets/images/Partnerships/5/ola.jpg';
+import ola_logo from '../../assets/images/Partnerships/5/ola_logo.svg';
+import club from '../../assets/images/Partnerships/6/club.jpg';
+import club_logo from '../../assets/images/Partnerships/6/club_logo.png';
+import ihsa from '../../assets/images/Partnerships/7/ihsa.jpg';
+import ihsa_logo from '../../assets/images/Partnerships/7/ihsa_logo.png';
+import draea from '../../assets/images/Partnerships/8/draea.jpg';
+import draea_logo from '../../assets/images/Partnerships/8/draea_logo.svg';
+import riyda from '../../assets/images/Partnerships/9/riyda.jpg';
+import riyda_logo from '../../assets/images/Partnerships/9/riyda_logo.svg';
+import edu from '../../assets/images/Partnerships/10/edu.jpg';
+import edu_logo from '../../assets/images/Partnerships/10/edu_logo.svg';
+import abd from '../../assets/images/Partnerships/11/abd.jpg';
+import abd_logo from '../../assets/images/Partnerships/11/abd_logo.png';
+
 
 // Partner data with actual imported images
 const partnersData = [
   {
     id: 1,
     name: 'Saudi Arabian Airlines',
-    logo: saudiaLogo,
-    info: saudiaInfo,
-    category: 'Aviation',
+    logo: stc_logo,
+    info: stc,
+    category: 'STC',
     description: 'Leading aviation partner supporting our events and initiatives'
   },
   {
     id: 2,
-    name: 'Saudi Aramco',
-    logo: aramcoLogo, 
-    info: aramcoInfo,
-    category: 'Energy',
-    description: 'Strategic energy sector partnership for sustainable development'
+    name: 'Saudi Arabian Airlines',
+    logo: sib_logo,
+    info: sib,
+    category: 'Banking',
+    description: 'Leading aviation partner supporting our events and initiatives'
   },
   {
     id: 3,
-    name: 'Al Rajhi Bank',
-    logo: alrajhiLogo,
-    info: alrajhiInfo, 
-    category: 'Banking',
-    description: 'Financial services partner enabling our growth and expansion'
+    name: 'Saudi Arabian Airlines',
+    logo: gy_logo,
+    info: gy,
+    category: '÷ndustrial city',
+    description: 'Leading aviation partner supporting our events and initiatives'
   },
   {
     id: 4,
-    name: 'STC',
-    logo: stcLogo,
-    info: stcInfo,
-    category: 'Telecommunications', 
-    description: 'Technology and communications partner driving digital transformation'
+    name: 'Saudi Arabian Airlines',
+    logo: dr_logo,
+    info: dr,
+    category: 'Medical group',
+    description: 'Leading aviation partner supporting our events and initiatives'
   },
   {
     id: 5,
-    name: 'SABIC',
-    logo: sabicLogo,
-    info: sabicInfo,
-    category: 'Manufacturing',
-    description: 'Industrial excellence partner in manufacturing and innovation'
+    name: 'Saudi Arabian Airlines',
+    logo: ola_logo,
+    info: ola,
+    category: 'Sport',
+    description: 'Leading aviation partner supporting our events and initiatives'
   },
   {
     id: 6,
-    name: 'NEOM',
-    logo: neomLogo,
-    info: neomInfo,
-    category: 'Smart City',
-    description: 'Future city development partner for vision 2030 initiatives'
-  }
+    name: 'Saudi Arabian Airlines',
+    logo: club_logo,
+    info: club,
+    category: 'Sport',
+    description: 'Leading aviation partner supporting our events and initiatives'
+  },
+  {
+    id: 7,
+    name: 'Saudi Arabian Airlines',
+    logo: ihsa_logo,
+    info: ihsa,
+    category: 'Development',
+    description: 'Leading aviation partner supporting our events and initiatives'
+  },
+  {
+    id: 8,
+    name: 'Saudi Arabian Airlines',
+    logo: draea_logo,
+    info: draea,
+    category: 'Aviation',
+    description: 'Leading aviation partner supporting our events and initiatives'
+  },
+  {
+    id: 9,
+    name: 'Saudi Arabian Airlines',
+    logo: riyda_logo,
+    info: riyda,
+    category: 'Aviation',
+    description: 'Leading aviation partner supporting our events and initiatives'
+  },
+  {
+    id: 10,
+    name: 'Saudi Arabian Airlines',
+    logo: edu_logo,
+    info: edu,
+    category: 'Aviation',
+    description: 'Leading aviation partner supporting our events and initiatives'
+  },
+  {
+    id: 11,
+    name: 'Saudi Arabian Airlines',
+    logo: abd_logo,
+    info: abd,
+    category: 'Aviation',
+    description: 'Leading aviation partner supporting our events and initiatives'
+  },
+
+
 ];
 
 const Partners = () => {
@@ -95,8 +148,8 @@ const Partners = () => {
           title={t("Our Strategic Partners")}
           subTitle={t("Building excellence through meaningful partnerships and collaboration")}
         />
-        
-        <motion.div 
+
+        <motion.div
           className={styles.partnersGrid}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -109,14 +162,14 @@ const Partners = () => {
               className={styles.partnerCard}
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ 
-                duration: 0.6, 
+              transition={{
+                duration: 0.6,
                 delay: index * 0.1,
                 type: "spring",
                 stiffness: 100
               }}
               viewport={{ once: true, margin: "-50px" }}
-              whileHover={{ 
+              whileHover={{
                 y: -10,
                 scale: 1.02,
                 rotateY: 5,
@@ -128,11 +181,11 @@ const Partners = () => {
                 <div className={styles.cardGradient}></div>
                 <div className={styles.cardPattern}></div>
               </div>
-              
+
               <div className={styles.cardContent}>
                 <div className={styles.logoContainer}>
-                  <img 
-                    src={partner.logo} 
+                  <img
+                    src={partner.logo}
                     alt={`${partner.name} logo`}
                     className={styles.partnerLogo}
                     onError={(e) => {
@@ -140,18 +193,18 @@ const Partners = () => {
                       e.target.nextSibling.style.display = 'flex';
                     }}
                   />
-                  <div className={styles.logoBackground} style={{display: 'none'}}>
+                  <div className={styles.logoBackground} style={{ display: 'none' }}>
                     <Building size={32} className={styles.defaultLogo} />
                   </div>
                   <div className={styles.logoGlow}></div>
                 </div>
-                
+
                 <div className={styles.partnerInfo}>
                   <h3 className={styles.partnerName}>{partner.name}</h3>
                   <span className={styles.partnerCategory}>{partner.category}</span>
                   <p className={styles.partnerDescription}>{partner.description}</p>
                 </div>
-                
+
                 <motion.button
                   className={styles.viewInfoButton}
                   onClick={() => openModal(partner)}
@@ -162,7 +215,7 @@ const Partners = () => {
                   <span>{t("View Details")}</span>
                 </motion.button>
               </div>
-              
+
               <div className={styles.cardDecoration}>
                 <div className={styles.decorationLine}></div>
                 <Award size={20} className={styles.decorationIcon} />
@@ -194,10 +247,10 @@ const Partners = () => {
                 <div className={styles.modalGradient}></div>
                 <div className={styles.modalPattern}></div>
               </div>
-              
+
               <div className={styles.modalHeader}>
-                <img 
-                  src={selectedPartner.logo} 
+                <img
+                  src={selectedPartner.logo}
                   alt={`${selectedPartner.name} logo`}
                   className={styles.modalLogoImg}
                   onError={(e) => {
@@ -205,7 +258,7 @@ const Partners = () => {
                     e.target.nextSibling.style.display = 'flex';
                   }}
                 />
-                <div className={styles.modalLogo} style={{display: 'none'}}>
+                <div className={styles.modalLogo} style={{ display: 'none' }}>
                   <Building size={40} />
                 </div>
                 <div className={styles.modalTitle}>
@@ -221,11 +274,11 @@ const Partners = () => {
                   <X size={24} />
                 </motion.button>
               </div>
-              
+
               <div className={styles.modalContent}>
                 <div className={styles.partnerImageContainer}>
-                  <img 
-                    src={selectedPartner.info} 
+                  <img
+                    src={selectedPartner.info}
                     alt={`${selectedPartner.name} information`}
                     className={styles.partnerInfoImg}
                     onError={(e) => {
@@ -233,18 +286,18 @@ const Partners = () => {
                       e.target.nextSibling.style.display = 'flex';
                     }}
                   />
-                  <div className={styles.imagePlaceholder} style={{display: 'none'}}>
+                  <div className={styles.imagePlaceholder} style={{ display: 'none' }}>
                     <Building size={80} />
                     <p>{t("Partner Information")}</p>
                     <span>{t("Detailed partnership information would be displayed here")}</span>
                   </div>
                 </div>
-                
+
                 <div className={styles.partnerDetails}>
                   <p className={styles.detailDescription}>
                     {selectedPartner.description}
                   </p>
-                  <div className={styles.partnerStats}>
+                  {/* <div className={styles.partnerStats}>
                     <div className={styles.stat}>
                       <span className={styles.statNumber}>10+</span>
                       <span className={styles.statLabel}>{t("Years Partnership")}</span>
@@ -257,10 +310,10 @@ const Partners = () => {
                       <span className={styles.statNumber}>100%</span>
                       <span className={styles.statLabel}>{t("Success Rate")}</span>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
-              
+
               <div className={styles.modalFooter}>
                 <motion.button
                   className={styles.modalActionButton}
