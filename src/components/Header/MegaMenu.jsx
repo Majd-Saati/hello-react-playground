@@ -91,7 +91,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                             
                             return (
                               <div key={subIndex} className={classes.megaMenuItem}>
-                                {subItem.items ? (
+                                {subItem.subItems ? (
                                   <>
                                     <button
                                       className={`${classes.subMenuButton} ${openSubMenu === subMenuKey ? classes.active : ''}`}
@@ -107,7 +107,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                     </button>
                                     {openSubMenu === subMenuKey && (
                                       <div className={classes.subMenuDropdown}>
-                                        {subItem.items.map((nestedItem, nestedIndex) => (
+                                        {subItem.subItems.map((nestedItem, nestedIndex) => (
                                           <NavLink
                                             key={nestedIndex}
                                             to={nestedItem.to}
@@ -139,7 +139,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                     />
                                     <span>{subItem.text}</span>
                                   </button>
-                                ) : (
+                                ) : subItem.to ? (
                                   <>
                                      {subItem.to.startsWith('http') ? (
                                        <a
@@ -169,9 +169,9 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                          )}
                                          <span>{subItem.text}</span>
                                        </NavLink>
-                                     )}
-                                  </>
-                                )}
+                                      )}
+                                   </>
+                                ) : null}
                               </div>
                             );
                           })}
