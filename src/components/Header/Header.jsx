@@ -118,7 +118,48 @@ const Header = () => {
     },
     { to: "/news", text: t("News") },
     { to: "/regulations", text: t("Regulations") },
-    { to: "/Sword-of-points", text: t("Sword Of Points") },
+    {
+      text: t("Season Awards"),
+      dropdown: true,
+      subItems: [
+        {
+          to: "/Sword-of-points",
+          text: t("Sword Of Points"),
+          icon: "fa fa-trophy",
+        },
+        {
+          text: t("Sanam Peak"),
+          dropdown: true,
+          subItems: [
+            {
+              to: "/trainer-of-the-season",
+              text: t("Trainer of the Season"),
+              icon: "fa fa-user-tie",
+            },
+            {
+              to: "/camel-of-the-season",
+              text: t("Camel of the Season"),
+              icon: "fa fa-star",
+            },
+            {
+              to: "/best-photo",
+              text: t("Best Photo"),
+              icon: "fa fa-camera",
+            },
+            {
+              to: "/best-content-creator",
+              text: t("Best Content Creator"),
+              icon: "fa fa-video",
+            },
+            {
+              to: "/best-media-coverage",
+              text: t("Best Media Coverage"),
+              icon: "fa fa-newspaper",
+            },
+          ],
+        },
+      ],
+    },
     { to: "/about-us", text: t("About Us") },
     {
       to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
