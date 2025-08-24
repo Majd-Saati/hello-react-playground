@@ -13,31 +13,47 @@ const BestContentCreator = () => {
   const winnersData = useSelector(state => state.dataSlice.winners);
   const currentLang = i18n.language;
   
-  // Filter Best Content Creator winners (1, 2, 3) 
-  const creatorWinners = winnersData.filter(item => 
-    item.title.includes('Best Content Creator') && !item.title.includes('Description')
-  ).sort((a, b) => {
-    const aNum = parseInt(a.title.match(/\d+/)?.[0] || '0');
-    const bNum = parseInt(b.title.match(/\d+/)?.[0] || '0');
-    return aNum - bNum;
-  });
+  // Get specific Best Content Creator winners by ID (12, 16, 17)
+  const creatorWinnersIds = [12, 16, 17];
+  const creatorWinners = creatorWinnersIds.map(id =>
+    winnersData.find(item => item.id === id)
+  ).filter(Boolean); // Remove any undefined items
 
-  // Get terms and conditions
-  const termsData = winnersData.find(item => 
-    item.title === 'Best Content Creator Description'
-  );
+  // Get terms and conditions by ID (22)
+  const termsData = winnersData.find(item => item.id === 22);
 
   const prizeNames = creatorWinners.map(winner => 
     currentLang === 'ar' ? winner.title_bl : winner.title
   );
 
-  const winners = creatorWinners
-    .filter(winner => winner.value || winner.value_bl) // Only show winners with names
-    .map(winner => ({
-      name: currentLang === 'ar' ? winner.value_bl : winner.value,
-      description: currentLang === 'ar' ? winner.title_bl : winner.title,
-      picture_url: winner.picture_url
-    }));
+  // Create descriptions for each position
+  const getDescription = (position) => {
+    const descriptions = {
+      0: {
+        en: "Outstanding content creation showcasing innovative storytelling in camel racing",
+        ar: "إبداع متميز في صناعة المحتوى مع رواية مبتكرة لسباق الهجن"
+      },
+      1: {
+        en: "Exceptional digital content that captures the essence and beauty of camel racing heritage",
+        ar: "محتوى رقمي استثنائي يجسد جوهر وجمال تراث سباق الهجن"
+      },
+      2: {
+        en: "Creative content production highlighting the cultural significance of camel racing traditions",
+        ar: "إنتاج محتوى إبداعي يبرز الأهمية الثقافية لتقاليد سباق الهجن"
+      }
+    };
+    return currentLang === 'ar' ? descriptions[position]?.ar : descriptions[position]?.en;
+  };
+
+  const winners = creatorWinners.map((winner, index) => ({
+    name: winner.value || winner.value_bl ? 
+      (currentLang === 'ar' ? winner.value_bl : winner.value) : 
+      (currentLang === 'ar' ? 'سيتم الإعلان قريباً' : 'To be announced'),
+    description: getDescription(index),
+    picture_url: winner.picture_url,
+    position: index + 1,
+    hasWinner: !!(winner.value || winner.value_bl)
+  }));
 
   return (
     <Layout>
