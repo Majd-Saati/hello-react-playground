@@ -145,7 +145,7 @@
 .subMenuButton {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   width: 100%;
   padding: 0.5rem 0.75rem;
   background: none;
@@ -163,7 +163,7 @@
 
 /* RTL Support for subMenuButton */
 .subMenuButton:dir(rtl) {
-  justify-content: space-between;
+  justify-content: flex-end;
   text-align: end;
   flex-direction: row-reverse;
 }
@@ -180,14 +180,14 @@
   transition: all 0.3s ease;
   border-radius: 6px;
   text-align: start;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 /* RTL Support for megaMenuLink */
 .megaMenuLink:dir(rtl) {
   flex-direction: row-reverse;
   text-align: end;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .subMenuButton:hover,
@@ -258,14 +258,14 @@
   border-radius: 4px;
   margin-bottom: 0.2rem;
   text-align: start;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 /* RTL Support for nestedMenuItem */
 .nestedMenuItem:dir(rtl) {
   flex-direction: row-reverse;
   text-align: end;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .nestedMenuItem:hover {
@@ -304,14 +304,14 @@
   cursor: pointer;
   width: 100%;
   text-align: start;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 /* RTL Support for languageMenuItem */
 .languageMenuItem:dir(rtl) {
   flex-direction: row-reverse;
   text-align: end;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .languageMenuItem:hover {
