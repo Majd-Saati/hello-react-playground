@@ -39,7 +39,7 @@ const EnhancedRegulationCard = ({
         >
           <Download size={18} className="download-icon" />
           <span>{t("Download")}</span>
-          <ExternalLink size={16} className="external-icon" />
+          {/* <ExternalLink size={16} className="external-icon" /> */}
         </button>
       </div>
       
