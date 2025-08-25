@@ -371,7 +371,7 @@
 }
 
 /* Mobile responsiveness */
-@media (max-width: 768px) {
+@media (max-width: 1400px) {
   .menuList {
     flex-direction: column;
     gap: 0;
@@ -447,6 +447,7 @@
     border-bottom: 1px solid #e9ecef;
     background: #fff;
     margin: 0;
+    color: #333 !important;
   }
 
   .subMenuButton {
@@ -475,6 +476,7 @@
     background: #fff;
     border-bottom: 1px solid #e9ecef;
     font-size: 14px;
+    color: #333 !important;
   }
 
   .languageMenuItem {

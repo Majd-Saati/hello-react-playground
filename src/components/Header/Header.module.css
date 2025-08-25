@@ -93,6 +93,7 @@
   width: 100%;
   background: #fff;
   min-height: 100vh;
+  color: #000;
 }
 
 .drawer {
@@ -104,6 +105,18 @@
   background: #fff;
   min-height: 100vh;
   overflow-y: auto;
+  color: #000;
+}
+
+.mobileLinks .menuLink,
+.mobileLinks .menuButton,
+.mobileLinks span {
+  color: #000 !important;
+}
+
+.mobileLinks .menuButton:hover,
+.mobileLinks .menuLink:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
 .links ul {
