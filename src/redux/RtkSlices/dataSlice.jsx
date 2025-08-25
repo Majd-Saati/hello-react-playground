@@ -46,7 +46,7 @@ export const dataSlice = createSlice({
       state.points = action.payload;
     },
     setStatistics : (state, action) => {
-      state.points = action.payload;
+      state.statistics = action.payload;
     },
   },
 });

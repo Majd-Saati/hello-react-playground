@@ -73,6 +73,12 @@ const Home = () => {
       dispatch(setWinners2(info?.items || []));
     }
   }, [infoStatus, info, dispatch]);
+
+  useEffect(() => {
+    if (statisticsStatus === "fulfilled") {
+      dispatch(setStatistics(statistics));
+    }
+  }, [statisticsStatus, statistics, dispatch]);
   let isPageLoading =
     isLoadingServices ||
     !isDataFetched ||
