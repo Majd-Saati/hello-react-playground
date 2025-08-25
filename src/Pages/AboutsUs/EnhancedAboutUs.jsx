@@ -109,10 +109,10 @@ const EnhancedAboutUs = () => {
 
       return {
         icon,
-        name: i18n.language === "ar" ? item.name_bl : item.name,
+        name: i18n.language === "ar" ? item.title_bl : item.title,
         text: getValue(item),
         img: img,
-        color,
+        color: "green", // All sections use green color
         imageFirst: index % 2 === 0,
         subtitle,
       };

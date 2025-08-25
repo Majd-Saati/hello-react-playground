@@ -94,17 +94,9 @@
 }
 
 .icon {
-  color: white;
+  color: var(--main-color);
   font-size: clamp(1.25rem, 2.5vw, 2rem);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
-  border-radius: 50%;
-  padding: 1rem;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  filter: drop-shadow(0 2px 4px rgba(3, 135, 57, 0.2));
 }
 
 .text {

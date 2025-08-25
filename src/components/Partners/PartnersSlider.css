@@ -54,9 +54,10 @@
 
 .partners-grid-slide {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 30px;
   justify-items: center;
+  align-items: stretch;
 }
 
 .partner-card-slider {
@@ -70,7 +71,11 @@
   overflow: hidden;
   width: 100%;
   max-width: 280px;
-  cursor: pointer;
+  cursor: default;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .partner-card-slider::before {
@@ -209,7 +214,7 @@
   }
   
   .partners-grid-slide {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
   
