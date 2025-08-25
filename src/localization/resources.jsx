@@ -213,7 +213,9 @@ export const en = {
     "Procedures and forms for filing appeals and complaints": "Procedures and forms for filing appeals and complaints",
     "Back to News": "Back to News",
     "Back": "Back",
-
+    "triner_text":"An annual award given to the best Saudi trainer during the Saudi Camel Racing Federation's racing season, based on a points-based system at major festivals and races.",
+    "camel_text":"An annual award given to the best Saudi camel rider during the Saudi Camel Federation's racing season, based on a points-based system at major festivals and races.",
+    "sword_text":"An annual award presented by the Saudi Camel Racing Federation to the camel owner with the most points during the racing season, including the most notable major championships of the season."
   },
 };
 export const ar = {
@@ -545,6 +547,10 @@ export const ar = {
     "Al Ahsa Dvelopment Authority":"هيئة تطوير الإحساء",
     "Al Madinah Region Development Authority":"هيئة تطوير منطقة المدينة المنورة",
     "Minisitry of Education":"وزارة التعليم",
-    "Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority":"هيئة تطوير محمية الإمام عبد العزيز بن محمد الملكية"
+    "Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority":"هيئة تطوير محمية الإمام عبد العزيز بن محمد الملكية",
+    "Service Count":"عدد الخدمات",
+    "triner_text":"جائزة سنوية تُمنح لأفضل مضمر سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
+    "camel_text":"جائزة سنوية تُمنح لأفضل هجان سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
+    "sword_text":"جائزة سنوية يقدمها الاتحاد السعودي للهجن تمنح لمالك الهجن الأكثر حصولاً على النقاط خلال موسم السباقات وتشمل أبرز بطولات الموسم الكبرى."
   },
 };

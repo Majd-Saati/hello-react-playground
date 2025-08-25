@@ -187,6 +187,7 @@ const TrainerSeason = () => {
           </div>
         </div>
       </div>
+      <p>{t("triner_text")}</p>
       <Box className="container" my={4}>
         {trainersLoading ? (
           <Box display="flex" justifyContent="center" p={4}>

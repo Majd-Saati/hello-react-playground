@@ -187,6 +187,7 @@ const CamelSeason = () => {
           </div>
         </div>
       </div>
+      <p>{t("camel_text")}</p>
       <Box className="container" my={4}>
         {ridersLoading ? (
           <Box display="flex" justifyContent="center" p={4}>

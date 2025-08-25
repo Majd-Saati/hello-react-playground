@@ -45,7 +45,7 @@ const AboutsUsPage = () => {
   // Statistics data
   const stats = [
     { number: 13, label: t("Board Members"), icon: Users },
-    { number: 50, label: t("Years of Excellence"), icon: Award },
+    { number: 6, label: t("Years of Excellence"), icon: Award },
     { number: 2023, label: t("Established"), icon: Calendar },
     { number: 100, label: t("Events Organized"), icon: MapPin },
   ];
