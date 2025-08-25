@@ -104,6 +104,13 @@ export const racesSlice = createApi({
       }),
       keepUnusedDataFor: 20,
     }),
+    getStatistics: builder.mutation({
+      query: ({ headers }) => ({
+        url: `/portal/statistics`,
+        headers: headers,
+      }),
+      keepUnusedDataFor: 20,
+    }),
   }),
 });
 
@@ -121,4 +128,5 @@ export const {
   useGetTrainerOfSeasonMutation,
   useGetRiderOfSeasonMutation,
   useGetSwordOfSeasonMutation,
+  useGetStatisticsMutation,
 } = racesSlice;

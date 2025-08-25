@@ -14,7 +14,7 @@ import Calender from "../../components/Calender/Calender";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
 import { setInfo, setServices, setWinners, setWinners2 } from "../../redux/RtkSlices/dataSlice";
 import Layout from "../../Layout/MainLayout";
-import { useGetInfoMutation } from "../../redux/RtkSlices/racesSlice";
+import { useGetInfoMutation, useGetStatisticsMutation } from "../../redux/RtkSlices/racesSlice";
 
 const Home = () => {
   const headers = useHeaders();
@@ -31,6 +31,8 @@ const Home = () => {
     useGetInfoMutation();
   const [getImages, { data: sliderimgs, isLoading: isLoadingsliderimgs }] =
     useGetImagesMutation();
+  const [getStatistics, { data: statistics, isLoading: isLoadingStatistics }] =
+    useGetStatisticsMutation();
 
   const { services } = useSelector((state) => state.dataSlice);
   useEffect(() => {
@@ -42,6 +44,7 @@ const Home = () => {
       await getlatestNews({ headers });
       await getInfo({ headers });
       await getImages({ headers });
+      await getStatistics({ headers });
     };
     fetchData();
   }, []); // Empty dependency array to run only once on mount
@@ -74,7 +77,8 @@ const Home = () => {
     !isDataFetched ||
     isLoadingLatestNews ||
     isLoadingInfo ||
-    isLoadingsliderimgs;
+    isLoadingsliderimgs ||
+    isLoadingStatistics;
 
   return (
     <>
