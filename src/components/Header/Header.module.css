@@ -55,6 +55,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .desktopMenu {
@@ -63,6 +66,8 @@
   gap: 1rem;
   flex: 1;
   justify-content: flex-end;
+  overflow: hidden;
+  min-width: 0;
 }
 
 .languageSelector {
@@ -134,8 +139,10 @@
   font-family: "BoutrosART";
   font-size: 16px;
   font-weight: bold;
-  font-family: "Playwrite DE Grund", cursive !important ;
-
+  font-family: "Playwrite DE Grund", cursive !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .activeLink {
@@ -153,20 +160,48 @@
   color: #fff !important;
 }
 
-/* Show mobile menu on larger screens for better fit */
+/* Responsive adjustments for better text spacing */
 @media (max-width: 1400px) {
   .desktopMenu {
-    gap: 0.5rem;
+    gap: 0.8rem;
+  }
+  
+  .links span,
+  .mobileLinks span {
+    font-size: 15px;
   }
 }
 
 @media (max-width: 1200px) {
+  .desktopMenu {
+    gap: 0.6rem;
+  }
+  
+  .links span,
+  .mobileLinks span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 992px) {
+  .desktopMenu {
+    gap: 0.4rem;
+  }
+  
+  .links span,
+  .mobileLinks span {
+    font-size: 13px;
+  }
+}
+
+/* Mobile menu only for small screens (below 768px) */
+@media (max-width: 767px) {
   .burgerMenu {
     display: block !important;
   }
   
   .links {
-    display: none;
+    display: none !important;
   }
   
   .nav {
