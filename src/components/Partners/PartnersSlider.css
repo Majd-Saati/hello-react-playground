@@ -26,7 +26,7 @@
   font-weight: 700;
   color: hsl(var(--foreground));
   margin-bottom: 16px;
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  background: linear-gradient(135deg, var(--main-color), var(--third-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -40,24 +40,14 @@
   line-height: 1.6;
 }
 
-.partners-carousel {
+.slider-container {
   max-width: 1200px;
   margin: 0 auto;
   position: relative;
 }
 
-.partner-slide {
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 20px;
-}
-
-.partners-grid-slide {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-  justify-items: center;
-  align-items: stretch;
+.partner-slide-item {
+  padding: 0 15px;
 }
 
 .partner-card-slider {
@@ -69,13 +59,13 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  width: 100%;
-  max-width: 280px;
   cursor: default;
   min-height: 180px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  margin: 0 auto;
+  max-width: 280px;
 }
 
 .partner-card-slider::before {
@@ -85,7 +75,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+  background: linear-gradient(90deg, var(--main-color), var(--third-color));
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
@@ -145,60 +135,72 @@
 }
 
 .partner-card-slider:hover .partner-name-slider {
-  color: hsl(var(--primary));
+  color: var(--main-color);
 }
 
-/* Carousel Navigation */
-.carousel-nav-wrapper {
-  top: 50%;
-  transform: translateY(-50%);
+/* Slick Slider Customization */
+.slick-dots {
+  bottom: -50px !important;
 }
 
-.carousel-nav-button {
+.slick-dots li button:before {
+  color: var(--main-color) !important;
+  font-size: 12px !important;
+  opacity: 0.5 !important;
+}
+
+.slick-dots li.slick-active button:before {
+  opacity: 1 !important;
+  color: var(--main-color) !important;
+}
+
+.slick-prev,
+.slick-next {
+  z-index: 1 !important;
+  width: 50px !important;
+  height: 50px !important;
   background: hsl(var(--background)) !important;
   border: 2px solid hsl(var(--border)) !important;
   border-radius: 50% !important;
-  width: 50px !important;
-  height: 50px !important;
   transition: all 0.3s ease !important;
-  backdrop-filter: blur(10px);
 }
 
-.carousel-nav-button:hover {
-  background: hsl(var(--primary)) !important;
-  border-color: hsl(var(--primary)) !important;
+.slick-prev:hover,
+.slick-next:hover {
+  background: var(--main-color) !important;
+  border-color: var(--main-color) !important;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  color: hsl(var(--foreground)) !important;
+  font-size: 16px !important;
+}
+
+.slick-prev:hover:before,
+.slick-next:hover:before {
   color: white !important;
-  transform: scale(1.1);
 }
 
-.carousel-nav-button svg {
-  color: hsl(var(--foreground));
+.slick-prev {
+  left: -70px !important;
 }
 
-.carousel-nav-button:hover svg {
-  color: white;
-}
-
-/* Carousel Indicators */
-.carousel-indicator {
-  background: hsl(var(--muted)) !important;
-  width: 12px !important;
-  height: 12px !important;
-  margin: 0 6px !important;
-  border-radius: 50% !important;
-  transition: all 0.3s ease !important;
-}
-
-.carousel-indicator.active {
-  background: hsl(var(--primary)) !important;
-  transform: scale(1.2);
-}
-
-.carousel-indicator:hover {
-  background: hsl(var(--primary) / 0.7) !important;
+.slick-next {
+  right: -70px !important;
 }
 
 /* Responsive Design */
+@media (max-width: 1200px) {
+  .slick-prev {
+    left: -50px !important;
+  }
+  
+  .slick-next {
+    right: -50px !important;
+  }
+}
+
 @media (max-width: 768px) {
   .partners-slider-section {
     padding: 60px 0;
@@ -211,11 +213,6 @@
   .partners-subtitle {
     font-size: 1rem;
     padding: 0 20px;
-  }
-  
-  .partners-grid-slide {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
   }
   
   .partner-card-slider {
@@ -237,23 +234,32 @@
     font-size: 1rem;
   }
   
-  .carousel-nav-button {
+  .slick-prev,
+  .slick-next {
     width: 40px !important;
     height: 40px !important;
+  }
+  
+  .slick-prev {
+    left: -30px !important;
+  }
+  
+  .slick-next {
+    right: -30px !important;
   }
 }
 
 @media (max-width: 480px) {
-  .partners-grid-slide {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
-  
   .partner-card-slider {
     padding: 20px 12px;
   }
   
   .partners-title {
     font-size: 1.5rem;
+  }
+  
+  .slick-prev,
+  .slick-next {
+    display: none !important;
   }
 }

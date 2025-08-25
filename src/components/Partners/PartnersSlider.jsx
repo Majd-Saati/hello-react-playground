@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Building, ChevronLeft, ChevronRight } from 'lucide-react';
-import Carousel from 'react-material-ui-carousel';
-import { Paper, Box } from '@mui/material';
+import { Building } from 'lucide-react';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 import './PartnersSlider.css';
 
 // Import partner logos
@@ -33,55 +34,42 @@ const partnersData = [
   { id: 11, name: 'عبدالله الفارس', logo: abd_logo },
 ];
 
-// Group partners into slides of 4
-const chunkArray = (array, size) => {
-  const chunks = [];
-  for (let i = 0; i < array.length; i += size) {
-    chunks.push(array.slice(i, i + size));
-  }
-  return chunks;
-};
-
 const PartnersSlider = () => {
   const { t } = useTranslation();
-  const partnerSlides = chunkArray(partnersData, 4);
 
-  const PartnerSlide = ({ partners }) => (
-    <Paper className="partner-slide" elevation={0}>
-      <div className="partners-grid-slide">
-        {partners.map((partner, index) => (
-          <motion.div
-            key={partner.id}
-            className="partner-card-slider"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{
-              y: -8,
-              scale: 1.05,
-              boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)"
-            }}
-          >
-            <div className="logo-container-slider">
-              <img
-                src={partner.logo}
-                alt={`${partner.name} logo`}
-                className="partner-logo-slider"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                  e.target.nextSibling.style.display = 'flex';
-                }}
-              />
-              <div className="logo-fallback" style={{ display: 'none' }}>
-                <Building size={28} />
-              </div>
-            </div>
-            <h3 className="partner-name-slider">{partner.name}</h3>
-          </motion.div>
-        ))}
-      </div>
-    </Paper>
-  );
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: true,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+        }
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        }
+      }
+    ]
+  };
 
   return (
     <section className="partners-slider-section">
@@ -104,34 +92,41 @@ const PartnersSlider = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
+          className="slider-container"
         >
-          <Carousel
-            className="partners-carousel"
-            autoPlay={true}
-            interval={4000}
-            animation="slide"
-            indicators={true}
-            navButtonsAlwaysVisible={true}
-            cycleNavigation={true}
-            navButtonsWrapperProps={{
-              className: 'carousel-nav-wrapper'
-            }}
-            indicatorIconButtonProps={{
-              className: 'carousel-indicator'
-            }}
-            activeIndicatorIconButtonProps={{
-              className: 'carousel-indicator active'
-            }}
-            NextIcon={<ChevronRight size={24} />}
-            PrevIcon={<ChevronLeft size={24} />}
-            navButtonsProps={{
-              className: 'carousel-nav-button'
-            }}
-          >
-            {partnerSlides.map((partners, index) => (
-              <PartnerSlide key={index} partners={partners} />
+          <Slider {...settings}>
+            {partnersData.map((partner, index) => (
+              <div key={partner.id} className="partner-slide-item">
+                <motion.div
+                  className="partner-card-slider"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{
+                    y: -8,
+                    scale: 1.05,
+                    boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)"
+                  }}
+                >
+                  <div className="logo-container-slider">
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      className="partner-logo-slider"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                    <div className="logo-fallback" style={{ display: 'none' }}>
+                      <Building size={28} />
+                    </div>
+                  </div>
+                  <h3 className="partner-name-slider">{partner.name}</h3>
+                </motion.div>
+              </div>
             ))}
-          </Carousel>
+          </Slider>
         </motion.div>
       </div>
     </section>
