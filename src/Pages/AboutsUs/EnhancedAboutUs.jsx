@@ -32,7 +32,6 @@ import a3 from "../../assets/images/a3.webp";
 const EnhancedAboutUs = () => {
   const { t, i18n } = useTranslation();
   const info = useSelector((state) => state.dataSlice.info);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activeSection, setActiveSection] = useState(0);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll();
@@ -46,15 +45,6 @@ const EnhancedAboutUs = () => {
     { number: 2023, label: t("Established"), icon: Calendar },
     { number: 100, label: t("Events Organized"), icon: MapPin },
   ];
-
-  // Mouse follower effect
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
   const infoArray = Object.values(info);
@@ -222,15 +212,6 @@ const EnhancedAboutUs = () => {
   return (
     <Layout>
       <div className="enhanced-about-us">
-        {/* Mouse Follower */}
-        <div 
-          className="mouse-follower"
-          style={{
-            left: mousePosition.x - 10,
-            top: mousePosition.y - 10,
-          }}
-        />
-
         {/* Hero Section */}
         <motion.div 
           ref={heroRef}

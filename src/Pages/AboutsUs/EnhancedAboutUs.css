@@ -5,18 +5,7 @@
   overflow-x: hidden;
 }
 
-/* Mouse Follower */
-.mouse-follower {
-  position: fixed;
-  width: 20px;
-  height: 20px;
-  background: radial-gradient(circle, var(--main-color) 0%, var(--third-color) 70%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.1s ease;
-  mix-blend-mode: difference;
-}
+/* Mouse follower removed - no longer needed */
 
 .about-hero {
   position: relative;
@@ -352,10 +341,6 @@
   
   .floating-element {
     opacity: 0.5;
-  }
-  
-  .mouse-follower {
-    display: none;
   }
 }
 
