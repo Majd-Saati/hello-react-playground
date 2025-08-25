@@ -22,7 +22,7 @@ import MegaMenu from "./MegaMenu";
 const Header = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("md")); // Small screens only (below 768px)
+  const isSmallScreen = useMediaQuery("(max-width: 767px)"); // Small screens only (below 768px)
 
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -209,17 +209,20 @@ const Header = () => {
           <img src={logo} alt="Logo" />
         </NavLink>
 
-        <IconButton 
-          className={classes.burgerMenu} 
-          onClick={toggleMobileMenu}
-          style={{ display: isSmallScreen ? 'block' : 'none' }}
-        >
-          <MenuIcon />
-        </IconButton>
+        {isSmallScreen && (
+          <IconButton 
+            className={classes.burgerMenu} 
+            onClick={toggleMobileMenu}
+          >
+            <MenuIcon />
+          </IconButton>
+        )}
 
-        <div className={classes.links} style={{ display: isSmallScreen ? 'none' : 'flex' }}>
-          {desktopMenu}
-        </div>
+        {!isSmallScreen && (
+          <div className={classes.links}>
+            {desktopMenu}
+          </div>
+        )}
 
         <Drawer
           anchor="right"

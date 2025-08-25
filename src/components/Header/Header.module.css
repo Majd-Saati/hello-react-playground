@@ -157,8 +157,9 @@
   color: #000 !important;
 }
 .burgerMenu {
-  display: none !important;
   color: #fff !important;
+  padding: 8px !important;
+  border-radius: 4px !important;
 }
 
 /* Responsive adjustments for better text spacing */
@@ -195,23 +196,24 @@
   }
 }
 
-/* Mobile menu only for small screens (below 768px) */
+/* Mobile styles */
 @media (max-width: 767px) {
-  .burgerMenu {
-    display: block !important;
-  }
-  
-  .links {
-    display: none !important;
-  }
-  
   .nav {
     padding: 0.5em 1rem;
     min-height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   
   .logo img {
     height: 40px;
+  }
+  
+  .burgerMenu {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
   }
 }
 
