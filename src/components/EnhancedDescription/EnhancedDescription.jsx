@@ -6,6 +6,10 @@ import "./EnhancedDescription.css";
 const EnhancedDescription = ({ textKey, delay = 0 }) => {
   const { t } = useTranslation();
 
+  const handleReadMore = () => {
+    alert(t(textKey));
+  };
+
   return (
     <motion.div
       className="enhanced-description"
@@ -21,6 +25,12 @@ const EnhancedDescription = ({ textKey, delay = 0 }) => {
       <div className="description-content">
         <div className="description-line"></div>
         <p className="description-text">{t(textKey)}</p>
+        <button 
+          className="read-more-button"
+          onClick={handleReadMore}
+        >
+          {t("Read more")}
+        </button>
         <div className="description-glow"></div>
       </div>
     </motion.div>

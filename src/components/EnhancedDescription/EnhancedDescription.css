@@ -48,6 +48,32 @@
   z-index: 2;
 }
 
+.read-more-button {
+  background: linear-gradient(135deg, #00c551, #038739);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 4px 15px rgba(0, 197, 81, 0.2);
+}
+
+.read-more-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 197, 81, 0.3);
+  background: linear-gradient(135deg, #038739, #00c551);
+}
+
+.read-more-button:active {
+  transform: translateY(0);
+}
+
 .description-glow {
   position: absolute;
   top: 50%;
@@ -84,6 +110,11 @@
   .description-content:hover .description-line {
     width: 60px;
   }
+  
+  .read-more-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -93,5 +124,10 @@
   
   .description-text {
     font-size: 0.95rem;
+  }
+  
+  .read-more-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
   }
 }

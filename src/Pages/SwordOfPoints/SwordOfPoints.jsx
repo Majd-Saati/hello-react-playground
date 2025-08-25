@@ -189,7 +189,7 @@ const SwordOfPoints = () => {
           </div>
         </div>
       </div>
-            <p>{t("sword_text")}</p>
+            
       
       <Box className="container" my={4}>
         {swordLoading ? (
