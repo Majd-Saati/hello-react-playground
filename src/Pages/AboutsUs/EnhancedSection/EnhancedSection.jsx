@@ -1,7 +1,7 @@
 import React from "react";
 import "./EnhancedSection.css";
 
-const EnhancedSection = ({ icon: Icon, name, text, img, color = "blue", imageFirst = false, isActive = false }) => {
+const EnhancedSection = ({ icon: Icon, name, text, img, color = "blue", imageFirst = false, isActive = false, subtitle }) => {
   return (
     <div className={`enhanced-section ${imageFirst ? 'image-first' : 'text-first'} ${isActive ? 'active' : ''}`}>
       <div className="section-content">
@@ -11,7 +11,10 @@ const EnhancedSection = ({ icon: Icon, name, text, img, color = "blue", imageFir
               <div className="icon-background"></div>
               <Icon className="section-icon" size={32} />
             </div>
-            <h3 className="section-title">{name}</h3>
+            <div className="title-section">
+              <h3 className="section-title">{name}</h3>
+              {subtitle && <p className="section-subtitle">{subtitle}</p>}
+            </div>
           </div>
           <div className="section-text">
             <p>{text}</p>

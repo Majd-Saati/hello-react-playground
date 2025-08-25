@@ -1,0 +1,254 @@
+.partners-slider-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.partners-slider-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" patternUnits="userSpaceOnUse" width="100" height="100"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.03"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.partners-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.partners-subtitle {
+  font-size: 1.125rem;
+  color: hsl(var(--muted-foreground));
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.partners-carousel {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.partner-slide {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 20px;
+}
+
+.partners-grid-slide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.partner-card-slider {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 280px;
+  cursor: pointer;
+}
+
+.partner-card-slider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.partner-card-slider:hover::before {
+  transform: scaleX(1);
+}
+
+.partner-card-slider:hover {
+  border-color: hsl(var(--primary) / 0.3);
+  background: hsl(var(--card) / 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.logo-container-slider {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--muted) / 0.5);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.partner-card-slider:hover .logo-container-slider {
+  background: hsl(var(--primary) / 0.1);
+  transform: scale(1.1);
+}
+
+.partner-logo-slider {
+  max-width: 60px;
+  max-height: 60px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.logo-fallback {
+  color: hsl(var(--muted-foreground));
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-name-slider {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.partner-card-slider:hover .partner-name-slider {
+  color: hsl(var(--primary));
+}
+
+/* Carousel Navigation */
+.carousel-nav-wrapper {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.carousel-nav-button {
+  background: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  border-radius: 50% !important;
+  width: 50px !important;
+  height: 50px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px);
+}
+
+.carousel-nav-button:hover {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: white !important;
+  transform: scale(1.1);
+}
+
+.carousel-nav-button svg {
+  color: hsl(var(--foreground));
+}
+
+.carousel-nav-button:hover svg {
+  color: white;
+}
+
+/* Carousel Indicators */
+.carousel-indicator {
+  background: hsl(var(--muted)) !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 6px !important;
+  border-radius: 50% !important;
+  transition: all 0.3s ease !important;
+}
+
+.carousel-indicator.active {
+  background: hsl(var(--primary)) !important;
+  transform: scale(1.2);
+}
+
+.carousel-indicator:hover {
+  background: hsl(var(--primary) / 0.7) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .partners-slider-section {
+    padding: 60px 0;
+  }
+  
+  .partners-title {
+    font-size: 1.875rem;
+  }
+  
+  .partners-subtitle {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+  
+  .partners-grid-slide {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  
+  .partner-card-slider {
+    padding: 24px 16px;
+    max-width: none;
+  }
+  
+  .logo-container-slider {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .partner-logo-slider {
+    max-width: 45px;
+    max-height: 45px;
+  }
+  
+  .partner-name-slider {
+    font-size: 1rem;
+  }
+  
+  .carousel-nav-button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .partners-grid-slide {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .partner-card-slider {
+    padding: 20px 12px;
+  }
+  
+  .partners-title {
+    font-size: 1.5rem;
+  }
+}

@@ -78,16 +78,6 @@ export default function InfoDialog({ open, setOpen, serviceInfo }) {
       >
         <DialogTitle className={styles.dialogTitle}>
           <Box className={styles.titleContainer}>
-            <Box className={styles.iconContainer}>
-              {icon && (
-                <Avatar 
-                  src={icon} 
-                  alt={title}
-                  className={styles.serviceIcon}
-                  variant="rounded"
-                />
-              )}
-            </Box>
             <Box className={styles.titleContent}>
               <Typography variant="h5" component="h2" className={styles.title}>
                 {title}

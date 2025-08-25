@@ -6,6 +6,7 @@ import { Target, Eye, Users, Crown, Award, Calendar, MapPin } from "lucide-react
 import Layout from "../../Layout/MainLayout";
 import EnhancedSection from "./EnhancedSection/EnhancedSection";
 import EnhancedMember from "./EnhancedMember/EnhancedMember";
+import PartnersSlider from "../../components/Partners/PartnersSlider";
 import "./EnhancedAboutUs.css";
 
 // Import member images
@@ -90,6 +91,22 @@ const EnhancedAboutUs = () => {
           break;
       }
 
+      // Get subtitle based on section type
+      let subtitle;
+      switch (item.title.toLowerCase()) {
+        case "who are we":
+          subtitle = i18n.language === "ar" ? "نبذة تعريفية عن اتحادنا" : "Introduction to our federation";
+          break;
+        case "vision":
+          subtitle = i18n.language === "ar" ? "رؤيتنا المستقبلية" : "Our future vision";
+          break;
+        case "goal":
+          subtitle = i18n.language === "ar" ? "أهدافنا الاستراتيجية" : "Our strategic objectives";
+          break;
+        default:
+          subtitle = "";
+      }
+
       return {
         icon,
         name: i18n.language === "ar" ? item.name_bl : item.name,
@@ -97,6 +114,7 @@ const EnhancedAboutUs = () => {
         img: img,
         color,
         imageFirst: index % 2 === 0,
+        subtitle,
       };
     });
 
@@ -327,6 +345,7 @@ const EnhancedAboutUs = () => {
                     color={section.color}
                     imageFirst={section.imageFirst}
                     isActive={activeSection === index}
+                    subtitle={section.subtitle}
                   />
                 </motion.div>
               ))}
@@ -379,6 +398,9 @@ const EnhancedAboutUs = () => {
             </div>
           </section>
         </div>
+        
+        {/* Strategic Partners Slider */}
+        <PartnersSlider />
       </div>
     </Layout>
   );
