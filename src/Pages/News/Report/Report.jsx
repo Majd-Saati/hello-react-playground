@@ -138,8 +138,8 @@ const Report = ({
         <CardMedia
           style={{ 
             backgroundSize: image && image.trim() !== "" ? "cover" : "contain",
-            backgroundColor: image && image.trim() !== "" ? "transparent" : "#f8f9fa",
-            backgroundImage: image && image.trim() !== "" ? `url(${image})` : "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)",
+            backgroundColor: image && image.trim() !== "" ? "transparent" : "#f0f4f8",
+            backgroundImage: image && image.trim() !== "" ? `url(${image})` : "linear-gradient(135deg, #e8f3f1 0%, #d4eeea 50%, #c0e8e1 100%)",
             position: "relative"
           }}
           className={classes.media}

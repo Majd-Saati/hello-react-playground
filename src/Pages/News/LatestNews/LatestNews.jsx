@@ -55,13 +55,19 @@ const LatestNews = ({ latestNews }) => {
             <div className={classes.container}>
               {transformedLatestNews?.map((article) => (
                 <div className={classes.box} key={article.id}>
-                  <Box>
-                    <img
-                      decoding="async"
-                      src={article.imgUrl ? article.imgUrl : nodatavector}
-                      alt={article.title}
-                      style={{ marginBottom: "1em" }}
-                    />
+                   <Box>
+                     <img
+                       decoding="async"
+                       src={article.imgUrl ? article.imgUrl : nodatavector}
+                       alt={article.title}
+                       style={{ 
+                         marginBottom: "1em",
+                         backgroundImage: !article.imgUrl || article.imgUrl.trim() === "" 
+                           ? "linear-gradient(135deg, #e8f3f1 0%, #d4eeea 50%, #c0e8e1 100%)" 
+                           : "none",
+                         backgroundColor: !article.imgUrl || article.imgUrl.trim() === "" ? "#f0f4f8" : "transparent"
+                       }}
+                     />
                     <div className={classes.content}>
                       <h3>{article.title}</h3>
                       {/* <p>{article.description}</p> */}

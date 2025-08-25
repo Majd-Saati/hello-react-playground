@@ -149,7 +149,7 @@ const Section = ({ icon: Icon, title, text, img, imageFirst = false, index = 0 }
         display: flex;
         align-items: center;
         justify-content: center;
-        cursor: pointer;
+        cursor: default;
       }
 
       .icon-background {
