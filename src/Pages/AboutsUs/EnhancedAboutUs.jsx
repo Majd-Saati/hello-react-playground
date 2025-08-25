@@ -30,6 +30,7 @@ import a2 from "../../assets/images/a2.webp";
 import a3 from "../../assets/images/a3.webp";
 
 const EnhancedAboutUs = () => {
+  const {statistics} = useSelector((s)=>s.dataSlice)
   const { t, i18n } = useTranslation();
   const info = useSelector((state) => state.dataSlice.info);
   const [activeSection, setActiveSection] = useState(0);
@@ -42,8 +43,9 @@ const EnhancedAboutUs = () => {
   const stats = [
     { number: 13, label: t("Board Members"), icon: Users },
     { number: 50, label: t("Years of Excellence"), icon: Award },
-    { number: 2023, label: t("Established"), icon: Calendar },
-    { number: 100, label: t("Events Organized"), icon: MapPin },
+    { number: 2018, label: t("Established"), icon: Calendar },
+    { number: 123, label: t("Events Organized"), icon: MapPin },
+    { number: statistics.service_count, label: t("Service Count"), icon: MapPin },
   ];
 
   const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
