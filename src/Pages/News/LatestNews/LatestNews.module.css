@@ -33,40 +33,55 @@
   position: relative;
   box-shadow: 0 2px 15px rgb(0 0 0 / 10%);
   background-color: white;
-  /* border-radius: 6px; */
+  border-radius: 12px;
   overflow: hidden;
   transition: transform var(--main-transition),
-    box-shadow var(--main-transition);
+    box-shadow var(--main-transition),
+    background-color var(--main-transition);
+  min-height: 400px;
 }
 .articles .box:hover {
   transform: translateY(-10px);
-  box-shadow: 0 2px 15px rgb(0 0 0 / 20%);
+  box-shadow: 0 8px 25px rgb(0 0 0 / 20%);
+  background-color: #fafafa;
 }
 .articles .box img {
   width: 100%;
-  height: 200px;
+  height: 280px;
   object-fit: cover;
   display: block;
+  transition: transform var(--main-transition);
+}
+
+.articles .box:hover img {
+  transform: scale(1.05);
 }
 .articles .box .content {
-  padding: 20px;
+  padding: 30px 25px;
+  flex-grow: 1;
 }
 .articles .box .content h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.4;
   font-weight: 600;
+  color: var(--sec-color);
+  transition: color var(--main-transition);
+}
+
+.articles .box:hover .content h3 {
+  color: var(--main-color);
 }
 
 @media (min-width: 768px) {
   .articles .box .content h3 {
-    font-size: 1.125rem;
+    font-size: 1.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .articles .box .content h3 {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
   }
 }
 
@@ -90,12 +105,18 @@
 }
 .articles .box .info {
   width: 100%;
-  padding: 20px;
+  padding: 25px;
   border-top: 1px solid #e6e6e7;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  background: linear-gradient(135deg, transparent, rgba(3, 135, 57, 0.02));
+  transition: background var(--main-transition);
+}
+
+.articles .box:hover .info {
+  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(3, 135, 57, 0.1));
 }
 .articles .box .info a {
   color: var(--main-color);
@@ -106,4 +127,16 @@
 }
 .articles .box:hover .info i {
   animation: moving-arrow 0.6s linear infinite;
+}
+
+@keyframes moving-arrow {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }

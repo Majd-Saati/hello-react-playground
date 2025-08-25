@@ -210,7 +210,9 @@ export const en = {
     "Detailed information about competition venues and specifications": "Detailed information about competition venues and specifications",
     "Official schedule and details of all racing events": "Official schedule and details of all racing events",
     "Guidelines for ethical conduct and disciplinary procedures": "Guidelines for ethical conduct and disciplinary procedures", 
-    "Procedures and forms for filing appeals and complaints": "Procedures and forms for filing appeals and complaints"
+    "Procedures and forms for filing appeals and complaints": "Procedures and forms for filing appeals and complaints",
+    "Back to News": "Back to News",
+    "Back": "Back",
 
   },
 };
@@ -483,6 +485,7 @@ export const ar = {
     "Prize Distribution": "توزيع الجوائز",
     "Prizes will be awarded during the official ceremony. Winners must be present to receive their awards or arrange for authorized representation. Unclaimed prizes will be forfeited after 30 days.": "ستُمنح الجوائز خلال الحفل الرسمي. يجب أن يكون الفائزون حاضرين لاستلام جوائزهم أو ترتيب تمثيل مفوض. ستُصادر الجوائز غير المطالب بها بعد 30 يوماً.",
     "Additional Information": "معلومات إضافية",
+    "Back": "رجوع",
     
     // About Page Hero Section
     "About Our Organization": "عن منظمتنا",

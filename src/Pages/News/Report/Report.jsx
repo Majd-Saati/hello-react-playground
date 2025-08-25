@@ -136,9 +136,14 @@ const Report = ({
     <Link to={`/news/${id}`} state={{ article }}>
       <Card boxShadow="none" className={classes.root}>
         <CardMedia
-          style={{ backgroundSize: "contain" }}
+          style={{ 
+            backgroundSize: image && image.trim() !== "" ? "cover" : "contain",
+            backgroundColor: image && image.trim() !== "" ? "transparent" : "#f8f9fa",
+            backgroundImage: image && image.trim() !== "" ? `url(${image})` : "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)",
+            position: "relative"
+          }}
           className={classes.media}
-          image={image}
+          image={image && image.trim() !== "" ? image : undefined}
           title={title}
         />
         <CardContent className={classes.cardContent}>

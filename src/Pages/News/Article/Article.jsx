@@ -60,12 +60,6 @@ console.log('article',article);
         }
         <div className="">
           <h1 className={classes.title}>{article.title}</h1>
-          <div className={classes.infoHolder}>
-            <p className={classes.info}>
-              <CgCalendarDates size={26} />
-              {article.publish_date}
-            </p>
-          </div>
           <p className={classes.content}>{article.content}</p>
         </div>
       </div>
