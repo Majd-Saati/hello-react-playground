@@ -11,6 +11,7 @@ import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
 import { useTranslation } from "react-i18next";
 import PortalRoundsTable from "../Races/PortalRoundsTable";
 import Select from "react-select";
+import EnhancedDescription from "../../components/EnhancedDescription/EnhancedDescription";
 import classes from "./TrainerSeason.module.css";
 
 const TrainerSeason = () => {
@@ -156,6 +157,8 @@ const TrainerSeason = () => {
                 <h1>{t("Camel of the Season")}</h1>
                 <h4>{t("Outstanding camels recognition by season")}</h4>
               </div>
+              
+              <EnhancedDescription textKey="triner_text" delay={0.2} />
 
               <div className={classes.search}>
                 <Grid
