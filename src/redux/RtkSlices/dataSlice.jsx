@@ -8,6 +8,7 @@ const initialState = {
   winners: [],
   winners2: [],
   points: [],
+  statistics : {},
   info: [
     // {
     //   hours: null,
@@ -44,6 +45,9 @@ export const dataSlice = createSlice({
     setPoints: (state, action) => {
       state.points = action.payload;
     },
+    setStatistics : (state, action) => {
+      state.points = action.payload;
+    },
   },
 });
 
@@ -54,5 +58,6 @@ export const {
   setWinners,setWinners2,
   setInfo,
   setPoints,
+  setStatistics
 } = dataSlice.actions;
 export default dataSlice.reducer;

@@ -12,7 +12,7 @@ import ImgCarousel from "../../components/ImageCarousel/ImgCarousel";
 import { useDispatch, useSelector } from "react-redux";
 import Calender from "../../components/Calender/Calender";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
-import { setInfo, setServices, setWinners, setWinners2 } from "../../redux/RtkSlices/dataSlice";
+import { setInfo, setServices, setStatistics, setWinners, setWinners2 } from "../../redux/RtkSlices/dataSlice";
 import Layout from "../../Layout/MainLayout";
 import { useGetInfoMutation, useGetStatisticsMutation } from "../../redux/RtkSlices/racesSlice";
 
@@ -31,7 +31,7 @@ const Home = () => {
     useGetInfoMutation();
   const [getImages, { data: sliderimgs, isLoading: isLoadingsliderimgs }] =
     useGetImagesMutation();
-  const [getStatistics, { data: statistics, isLoading: isLoadingStatistics }] =
+  const [getStatistics, { data: statistics, isLoading: isLoadingStatistics,status:statisticsStatus }] =
     useGetStatisticsMutation();
 
   const { services } = useSelector((state) => state.dataSlice);
@@ -57,6 +57,7 @@ const Home = () => {
       setTimeout(() => setShowContent(true), 100);
     }
   }, [status, data, dispatch]);
+
   useEffect(() => {
     if (infoStatus === "fulfilled") {
       const who = info?.items?.find((item) => item.title === "who are we");

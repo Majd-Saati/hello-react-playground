@@ -38,14 +38,15 @@ const PartnersSlider = () => {
   const { t } = useTranslation();
 
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: 6,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
     pauseOnHover: true,
+    arrows:true,
     responsive: [
       {
         breakpoint: 1024,
@@ -57,7 +58,7 @@ const PartnersSlider = () => {
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: 2,
+          slidesToShow: 3,
           slidesToScroll: 1,
         }
       },
@@ -74,15 +75,15 @@ const PartnersSlider = () => {
   return (
     <section className="partners-slider-section">
       <div className="container">
-        <motion.div 
+
+        <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
         >
-          <h2 className="partners-title">{t("Our Strategic Partners")}</h2>
-          <p className="partners-subtitle">
+          <h2 className="section-title">{t("Our Strategic Partners")}</h2>
+          <p className="section-subtitle">
             {t("Building excellence through meaningful partnerships and collaboration")}
           </p>
         </motion.div>
@@ -103,9 +104,9 @@ const PartnersSlider = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   whileHover={{
-                    y: -8,
-                    scale: 1.05,
-                    boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)"
+                    // y: -8,
+                    // scale: 1.05,
+                    // boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)"
                   }}
                 >
                   <div className="logo-container-slider">

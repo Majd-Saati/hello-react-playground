@@ -41,9 +41,11 @@
   min-height: 400px;
 }
 .articles .box:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 8px 25px rgb(0 0 0 / 20%);
+  /* transform: translateY(-10px); */
+  /* box-shadow: 0 8px 25px rgb(0 0 0 / 20%); */
   background-color: #fafafa;
+    transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(3, 135, 57, 0.15);
 }
 .articles .box img {
   width: 100%;
@@ -68,6 +70,7 @@
   color: var(--sec-color);
   transition: color var(--main-transition);
 }
+
 
 .articles .box:hover .content h3 {
   color: var(--main-color);
@@ -116,7 +119,7 @@
 }
 
 .articles .box:hover .info {
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(3, 135, 57, 0.1));
+  /* background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(3, 135, 57, 0.1)); */
 }
 .articles .box .info a {
   color: var(--main-color);

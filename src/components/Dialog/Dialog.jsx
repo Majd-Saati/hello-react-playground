@@ -82,14 +82,7 @@ export default function InfoDialog({ open, setOpen, serviceInfo }) {
               <Typography variant="h5" component="h2" className={styles.title}>
                 {title}
               </Typography>
-              <Chip
-                icon={is_enabled ? <CheckCircleOutlineIcon /> : <CancelOutlinedIcon />}
-                label={is_enabled ? t("is_Enabled") : t("Not_Enabled")}
-                color={is_enabled ? "success" : "error"}
-                variant="outlined"
-                size="small"
-                className={styles.statusChip}
-              />
+      
             </Box>
           </Box>
           
