@@ -22,7 +22,7 @@ import MegaMenu from "./MegaMenu";
 const Header = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery("(max-width: 1023px)"); // Show drawer on screens below 1024px (lg breakpoint)
+  const isSmallScreen = useMediaQuery("(max-width: 1400px)"); // Show drawer on screens below 1024px (lg breakpoint)
 
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
