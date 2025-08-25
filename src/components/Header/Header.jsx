@@ -22,7 +22,7 @@ import MegaMenu from "./MegaMenu";
 const Header = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("md")); // Changed back to md for mobile menu
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("md")); // Small screens only (below 768px)
 
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

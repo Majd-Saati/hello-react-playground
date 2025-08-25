@@ -10,6 +10,7 @@ import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
 import { useTranslation } from "react-i18next";
 import PortalRoundsTable from "../Races/PortalRoundsTable";
 import Select from "react-select";
+import EnhancedDescription from "../../components/EnhancedDescription/EnhancedDescription";
 import classes from "./SwordOfPoints.module.css";
 
 const SwordOfPoints = () => {
@@ -155,6 +156,8 @@ const SwordOfPoints = () => {
                 <h1>{t("The Champions' Roster")}</h1>
                 <h4>{t("Highlights of those who topped the ranks with stellar scores")}</h4>
               </div>
+              
+              <EnhancedDescription textKey="sword_text" delay={0.2} />
 
               <div className={classes.search}>
                 <Grid
