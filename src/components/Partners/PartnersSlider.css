@@ -22,22 +22,24 @@
 }
 
 .partners-title {
-  font-size: 2.5rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: hsl(var(--foreground));
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--sec-color);
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  text-align: right;
+  direction: rtl;
 }
 
 .partners-subtitle {
-  font-size: 1.125rem;
-  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+  text-align: right;
+  direction: rtl;
   max-width: 600px;
   margin: 0 auto;
-  line-height: 1.6;
 }
 
 .slider-container {
@@ -84,15 +86,9 @@
   transform: scaleX(1);
 }
 
-.partner-card-slider:hover {
-  border-color: hsl(var(--primary) / 0.3);
-  background: hsl(var(--card) / 0.8);
-  backdrop-filter: blur(10px);
-}
-
 .logo-container-slider {
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 120px;
   margin: 0 auto 20px;
   display: flex;
   align-items: center;
@@ -101,19 +97,12 @@
   border-radius: 16px;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.partner-card-slider:hover .logo-container-slider {
-  background: hsl(var(--primary) / 0.1);
-  transform: scale(1.1);
 }
 
 .partner-logo-slider {
-  max-width: 60px;
-  max-height: 60px;
+  max-width: 90px;
+  max-height: 90px;
   object-fit: contain;
-  transition: all 0.3s ease;
 }
 
 .logo-fallback {
@@ -221,13 +210,13 @@
   }
   
   .logo-container-slider {
-    width: 60px;
-    height: 60px;
+    width: 90px;
+    height: 90px;
   }
   
   .partner-logo-slider {
-    max-width: 45px;
-    max-height: 45px;
+    max-width: 70px;
+    max-height: 70px;
   }
   
   .partner-name-slider {

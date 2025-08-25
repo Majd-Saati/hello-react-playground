@@ -74,19 +74,6 @@ const EnhancedReport = ({
           </div>
           
           <div className="report-footer">
-            <div className="report-meta">
-              <div className="meta-item">
-                <Calendar size={16} />
-                <span>{date}</span>
-              </div>
-              {author_name && (
-                <div className="meta-item">
-                  <User size={16} />
-                  <span>{author_name}</span>
-                </div>
-              )}
-            </div>
-            
             <div className="read-more">
               <span>{t("Read More")}</span>
               <ArrowRight size={18} className="arrow-icon" />
