@@ -27,6 +27,7 @@ import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
 import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+import EnhancedAboutUs from "./Pages/AboutsUs/EnhancedAboutUs.jsx";
 
 // Layout with <Outlet /> and scroll to top
 const MainLayout = () => {
@@ -59,7 +60,7 @@ const router = createBrowserRouter([
       { path: "news/:articleId", element: <Article /> },
       { path: "regulations", element: <EnhancedRegulations /> },
       { path: "Sword-of-points", element: <SwordOfPoints /> },
-      { path: "about-us", element: <AboutsUsPage /> },
+      { path: "about-us", element: <EnhancedAboutUs /> },
       { path: "trainer-of-the-season", element: <TrainerSeason /> },
       { path: "camel-of-the-season", element: <CamelSeason /> },
       
