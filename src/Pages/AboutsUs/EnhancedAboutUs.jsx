@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
-import { Target, Eye, Users, Crown, Award, Calendar, MapPin } from "lucide-react";
+import { Target, Eye, Users, Crown, Award, Calendar, MapPin, Trophy, Star, Shield } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedSection from "./EnhancedSection/EnhancedSection";
 import EnhancedMember from "./EnhancedMember/EnhancedMember";
@@ -240,6 +240,50 @@ const EnhancedAboutUs = () => {
                   }}
                 />
               ))}
+              <motion.div
+                className="floating-icon floating-icon-1"
+                animate={{ 
+                  y: [0, -15, 0],
+                  rotate: [0, 10, -10, 0]
+                }}
+                transition={{ 
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Trophy size={32} />
+              </motion.div>
+              <motion.div
+                className="floating-icon floating-icon-2"
+                animate={{ 
+                  y: [0, -20, 0],
+                  x: [0, 10, 0]
+                }}
+                transition={{ 
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1
+                }}
+              >
+                <Star size={28} />
+              </motion.div>
+              <motion.div
+                className="floating-icon floating-icon-3"
+                animate={{ 
+                  y: [0, -10, 0],
+                  rotate: [0, -15, 15, 0]
+                }}
+                transition={{ 
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 2
+                }}
+              >
+                <Shield size={30} />
+              </motion.div>
             </div>
           </div>
           <div className="hero-content">
@@ -252,7 +296,7 @@ const EnhancedAboutUs = () => {
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               >
-                <Crown size={48} className="hero-icon" />
+                <Crown size={80} className="hero-icon" />
               </motion.div>
               <h1 className="hero-title">{t("About Our Organization")}</h1>
               <p className="hero-subtitle">

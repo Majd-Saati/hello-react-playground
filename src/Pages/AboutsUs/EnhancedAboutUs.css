@@ -113,8 +113,42 @@
 }
 
 .hero-icon {
-  margin-bottom: 20px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  margin-bottom: 30px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-icon:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+}
+
+.floating-icon {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.floating-icon-1 {
+  top: 15%;
+  left: 10%;
+}
+
+.floating-icon-2 {
+  top: 25%;
+  right: 15%;
+}
+
+.floating-icon-3 {
+  bottom: 20%;
+  left: 20%;
 }
 
 .hero-title {
