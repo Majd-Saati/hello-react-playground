@@ -152,38 +152,42 @@ const SwordOfPoints = () => {
         <div className={classes.overlay}>
           <div data-aos="fade-up" data-aos-duration={1000}>
             <div className={classes.searchHolder}>
-              <div className={classes.headerHolder}>
-                <h1>{t("The Champions' Roster")}</h1>
-                <h4>{t("Highlights of those who topped the ranks with stellar scores")}</h4>
-              </div>
-              
-              <EnhancedDescription textKey="sword_text" delay={0.2} />
+              <div className={classes.unifiedBox}>
+                <div className={classes.headerSection}>
+                  <h1>{t("The Champions' Roster")}</h1>
+                  <h4>{t("Highlights of those who topped the ranks with stellar scores")}</h4>
+                </div>
+                
+                <div className={classes.descriptionSection}>
+                  <EnhancedDescription textKey="sword_text" delay={0.2} />
+                </div>
 
-              <div className={classes.search}>
-                <Grid
-                  container
-                  spacing={isLargeScreen ? 3 : 2}
-                  style={{
-                    justifyContent: "center",
-                    alignItems: "center",
-                    width: "100%",
-                  }}
-                >
-                  <Grid item xs={6} lg={4}>
-                    <Typography variant="body2" className={classes.selectLabel}>
-                      {t("Select Season")}
-                    </Typography>
-                    <Select
-                      value={selectedSeason}
-                      onChange={handleSeasonChange}
-                      options={seasonsOptions}
-                      placeholder={t("Choose Season")}
-                      isLoading={seasonsLoading}
-                      isClearable={false}
-                      styles={customStyles}
-                    />
+                <div className={classes.searchSection}>
+                  <Grid
+                    container
+                    spacing={isLargeScreen ? 3 : 2}
+                    style={{
+                      justifyContent: "center",
+                      alignItems: "center",
+                      width: "100%",
+                    }}
+                  >
+                    <Grid item xs={6} lg={4}>
+                      <Typography variant="body2" className={classes.selectLabel}>
+                        {t("Select Season")}
+                      </Typography>
+                      <Select
+                        value={selectedSeason}
+                        onChange={handleSeasonChange}
+                        options={seasonsOptions}
+                        placeholder={t("Choose Season")}
+                        isLoading={seasonsLoading}
+                        isClearable={false}
+                        styles={customStyles}
+                      />
+                    </Grid>
                   </Grid>
-                </Grid>
+                </div>
               </div>
             </div>
           </div>
