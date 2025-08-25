@@ -535,6 +535,16 @@ export const ar = {
     "Detailed information about competition venues and specifications": "معلومات مفصلة حول أماكن المسابقات ومواصفاتها",
     "Official schedule and details of all racing events": "الجدول الرسمي وتفاصيل جميع أحداث السباق",
     "Guidelines for ethical conduct and disciplinary procedures": "إرشادات السلوك الأخلاقي والإجراءات التأديبية",
-    "Procedures and forms for filing appeals and complaints": "الإجراءات والنماذج لتقديم الطعون والشكاوى"
+    "Procedures and forms for filing appeals and complaints": "الإجراءات والنماذج لتقديم الطعون والشكاوى",
+    "STC":"STC",
+    "The Saudi Investment Bank":"البنك السعودي للاستثمار",
+    "Royal Commission for jubail & Yanbu":"الهيئة الملكية للجبيل وينبع",
+    "DR SULAIMAN AL HABIB":"د سليمان الحبيب",
+    "ROYAL COMMISSON FOR ALULA":"الهئية الملكية لمحافظة العلا",
+    "SAUDI FALCONS CLUB":"نادي الصقور السعودي",
+    "Al Ahsa Dvelopment Authority":"هيئة تطوير الإحساء",
+    "Al Madinah Region Development Authority":"هيئة تطوير منطقة المدينة المنورة",
+    "Minisitry of Education":"وزارة التعليم",
+    "Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority":"هيئة تطوير محمية الإمام عبد العزيز بن محمد الملكية"
   },
 };

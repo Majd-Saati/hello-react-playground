@@ -20,32 +20,32 @@ import riyda_logo from '../../assets/images/Partnerships/9/riyda_logo.svg';
 import edu_logo from '../../assets/images/Partnerships/10/edu_logo.svg';
 import abd_logo from '../../assets/images/Partnerships/11/abd_logo.png';
 
-const partnersData = [
-  { id: 1, name: 'STC', logo: stc_logo },
-  { id: 2, name: 'السعودي الهولندي', logo: sib_logo },
-  { id: 3, name: 'ينبع الصناعية', logo: gy_logo },
-  { id: 4, name: 'دلة الصحية', logo: dr_logo },
-  { id: 5, name: 'أولى الرياضة', logo: ola_logo },
-  { id: 6, name: 'نادي الهجن', logo: club_logo },
-  { id: 7, name: 'هيئة تطوير المدينة', logo: ihsa_logo },
-  { id: 8, name: 'هيئة الطيران المدني', logo: draea_logo },
-  { id: 9, name: 'ريادة', logo: riyda_logo },
-  { id: 10, name: 'التعليم والتدريب', logo: edu_logo },
-  { id: 11, name: 'عبدالله الفارس', logo: abd_logo },
-];
+
 
 const PartnersSlider = () => {
   const { t } = useTranslation();
-
+const partnersData = [
+  { id: 1, name: 'STC', logo: stc_logo },
+  { id: 2, name: t('The Saudi Investment Bank'), logo: sib_logo },
+  { id: 3, name: t('Royal Commission for jubail & Yanbu'), logo: gy_logo },
+  { id: 4, name: t('DR SULAIMAN AL HABIB'), logo: dr_logo },
+  { id: 5, name:t('ROYAL COMMISSON FOR ALULA'), logo: ola_logo },
+  { id: 6, name: t('SAUDI FALCONS CLUB'), logo: club_logo },
+  { id: 7, name: t('Al Ahsa Dvelopment Authority'), logo: ihsa_logo },
+  { id: 8, name: 'هيئة  تطوير بوابة الدرعية', logo: draea_logo },
+  { id: 9, name: t('Al Madinah Region Development Authority'), logo: riyda_logo },
+  { id: 10, name: t('Minisitry of Education'), logo: edu_logo },
+  { id: 11, name: t('Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority'), logo: abd_logo },
+];
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 6,
+    slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
-    pauseOnHover: true,
+    pauseOnHover: false,
     arrows:true,
     responsive: [
       {
