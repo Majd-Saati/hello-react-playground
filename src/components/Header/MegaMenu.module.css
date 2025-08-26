@@ -371,16 +371,23 @@
 }
 
 /* Mobile responsiveness */
-@media (max-width: 1400px) {
+@media (max-width: 1023px) {
+  .megaMenu {
+    width: 100%;
+    overflow: hidden;
+  }
+
   .menuList {
     flex-direction: column;
     gap: 0;
     width: 100%;
     padding: 1rem 0;
+    overflow: hidden;
   }
 
   .menuItem {
     width: 100%;
+    overflow: hidden;
   }
 
   .menuButton,
@@ -393,6 +400,9 @@
     background: #fff;
     font-size: 16px;
     text-align: start;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .menuButton:hover,
@@ -404,6 +414,7 @@
 
   .chevron {
     color: var(--main-color) !important;
+    flex-shrink: 0;
   }
 
   .signInButton {
@@ -415,47 +426,60 @@
     justify-content: center;
     border-radius: 8px;
     border-bottom: none;
+    white-space: normal;
   }
 
   .megaMenuDropdown {
     position: static;
     transform: none;
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     border-radius: 0;
     box-shadow: none;
     background: #f8f9fa;
     border: none;
     border-top: 1px solid #e9ecef;
+    overflow: hidden;
   }
 
   .megaMenuContent {
     padding: 0;
     background: #f8f9fa;
+    width: 100%;
+    overflow: hidden;
   }
 
   .megaMenuGrid {
     grid-template-columns: 1fr;
     gap: 0;
+    width: 100%;
+    overflow: hidden;
   }
 
   .megaMenuLink,
   .subMenuButton,
   .languageMenuItem {
-    padding: 1rem 2rem;
+    padding: 1rem 1.5rem;
     font-size: 15px;
     border-bottom: 1px solid #e9ecef;
     background: #fff;
     margin: 0;
     color: #333 !important;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .subMenuButton {
     justify-content: space-between;
+    white-space: nowrap;
   }
 
   .subChevron {
     color: var(--main-color) !important;
+    flex-shrink: 0;
   }
 
   .subMenuDropdown {
@@ -463,6 +487,8 @@
     padding-left: 0;
     border-left: none;
     background: #f8f9fa;
+    width: 100%;
+    overflow: hidden;
   }
 
   .subMenuDropdown:dir(rtl) {
@@ -471,16 +497,31 @@
   }
 
   .nestedMenuItem {
-    padding: 1rem 2.5rem;
+    padding: 1rem 2rem;
     margin-left: 0;
     background: #fff;
     border-bottom: 1px solid #e9ecef;
     font-size: 14px;
     color: #333 !important;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nestedMenuItem .menuIcon {
+    flex-shrink: 0;
   }
 
   .languageMenuItem {
     gap: 1rem;
+    white-space: nowrap;
+  }
+
+  .languageMenuItem span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

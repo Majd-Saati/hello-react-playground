@@ -94,6 +94,7 @@
   background: #fff;
   min-height: 100vh;
   color: #000;
+  overflow-x: hidden;
 }
 
 .drawer {
@@ -103,6 +104,7 @@
 .drawer .MuiDrawer-paper {
   width: 85vw !important;
   max-width: 350px !important;
+  overflow-x: hidden !important;
 }
 
 .mobileLinks {
@@ -110,6 +112,7 @@
   background: #fff;
   min-height: 100vh;
   overflow-y: auto;
+  overflow-x: hidden;
   color: #000;
 }
 
