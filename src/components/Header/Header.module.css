@@ -100,6 +100,11 @@
   z-index: 999999 !important;
 }
 
+.drawer .MuiDrawer-paper {
+  width: 85vw !important;
+  max-width: 350px !important;
+}
+
 .mobileLinks {
   width: 100%;
   background: #fff;
