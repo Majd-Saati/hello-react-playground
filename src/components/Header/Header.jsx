@@ -231,8 +231,8 @@ const Header = () => {
           className={classes.drawer}
           PaperProps={{
             style: {
-              width: '100%',
-              maxWidth: '400px',
+              width: '85vw',
+              maxWidth: '350px',
               backgroundColor: '#fff',
               padding: 0
             }
