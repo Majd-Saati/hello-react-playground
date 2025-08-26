@@ -105,6 +105,23 @@
   width: 85vw !important;
   max-width: 350px !important;
   overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.drawer .MuiDrawer-paper * {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.drawer .MuiDrawer-paper .megaMenu,
+.drawer .MuiDrawer-paper .megaMenuDropdown,
+.drawer .MuiDrawer-paper .megaMenuContent,
+.drawer .MuiDrawer-paper .megaMenuGrid,
+.drawer .MuiDrawer-paper .megaMenuItem {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
 .mobileLinks {

@@ -432,28 +432,34 @@
   .megaMenuDropdown {
     position: static;
     transform: none;
-    width: 100%;
-    max-width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     border-radius: 0;
     box-shadow: none;
     background: #f8f9fa;
     border: none;
     border-top: 1px solid #e9ecef;
     overflow: hidden;
+    box-sizing: border-box !important;
   }
 
   .megaMenuContent {
     padding: 0;
     background: #f8f9fa;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow: hidden;
+    box-sizing: border-box !important;
   }
 
   .megaMenuGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
     gap: 0;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow: hidden;
+    box-sizing: border-box !important;
   }
 
   .megaMenuLink,
