@@ -64,6 +64,10 @@ const Header = () => {
     setMobileMenuOpen((prev) => !prev);
   };
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+  };
+
   // Language menu handlers
   const handleLanguageClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -187,6 +191,7 @@ const Header = () => {
         menuItems={menuItems} 
         isSmallScreen={isSmallScreen}
         onLanguageChange={handleLanguageChange}
+        onMenuClose={closeMobileMenu}
       />
     </div>
   );
@@ -197,7 +202,11 @@ const Header = () => {
       <MegaMenu 
         menuItems={menuItems} 
         isSmallScreen={isSmallScreen}
-        onLanguageChange={handleLanguageChange}
+        onLanguageChange={(lang) => {
+          handleLanguageChange(lang);
+          closeMobileMenu();
+        }}
+        onMenuClose={closeMobileMenu}
       />
     </div>
   );
@@ -227,7 +236,7 @@ const Header = () => {
         <Drawer
           anchor="right"
           open={isMobileMenuOpen}
-          onClose={() => setMobileMenuOpen(false)}
+          onClose={closeMobileMenu}
           className={classes.drawer}
           PaperProps={{
             style: {

@@ -6,7 +6,7 @@ import { Sword, Globe, ChevronDown, ChevronUp } from 'lucide-react';
 import ReactCountryFlag from "react-country-flag";
 import classes from './MegaMenu.module.css';
 
-const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
+const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) => {
   const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
   const [openSubMenu, setOpenSubMenu] = useState(null);
@@ -50,6 +50,13 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
   const handleMenuClose = () => {
     setOpenMenu(null);
     setOpenSubMenu(null);
+    if (onMenuClose) {
+      onMenuClose();
+    }
+  };
+
+  const handleLinkClick = () => {
+    handleMenuClose();
   };
 
   return (
@@ -112,7 +119,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                             key={nestedIndex}
                                             to={nestedItem.to}
                                             className={classes.nestedMenuItem}
-                                            onClick={handleMenuClose}
+                                            onClick={handleLinkClick}
                                           >
                                             <i className={`${nestedItem.icon} ${classes.menuIcon}`}></i>
                                             <span>{nestedItem.text}</span>
@@ -147,7 +154,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                          target="_blank"
                                          rel="noopener noreferrer"
                                          className={classes.megaMenuLink}
-                                         onClick={handleMenuClose}
+                                         onClick={handleLinkClick}
                                        >
                                          {subItem.icon === 'lucide-sword' ? (
                                            <Sword className={classes.menuIcon} size={16} />
@@ -160,7 +167,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                                        <NavLink
                                          to={subItem.to}
                                          className={classes.megaMenuLink}
-                                         onClick={handleMenuClose}
+                                         onClick={handleLinkClick}
                                        >
                                          {subItem.icon === 'lucide-sword' ? (
                                            <Sword className={classes.menuIcon} size={16} />
@@ -188,6 +195,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${classes.menuLink} ${item.text === t("Sign In") ? classes.signInButton : ''}`}
+                      onClick={handleLinkClick}
                     >
                       {item.text}
                     </a>
@@ -197,6 +205,7 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange }) => {
                       className={({ isActive }) =>
                         `${classes.menuLink} ${isActive ? classes.activeLink : ''} ${item.text === t("Sign In") ? classes.signInButton : ''}`
                       }
+                      onClick={handleLinkClick}
                     >
                       {item.text}
                     </NavLink>
