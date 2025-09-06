@@ -279,15 +279,16 @@ const Races = () => {
             <div className={classes.floatingIcon} style={{ animationDelay: '2s' }}>
               <Calendar size={20} />
             </div>
+            
             <div className={classes.floatingIcon} style={{ animationDelay: '4s' }}>
               <Users size={22} />
             </div>
             <div className={classes.floatingIcon} style={{ animationDelay: '1s' }}>
               <Target size={18} />
             </div>
-            <div className={classes.floatingIcon} style={{ animationDelay: '3s' }}>
+            {/* <div  className={classes.floatingIcon} style={{ animationDelay: '3s' }}>
               <Search size={20} />
-            </div>
+            </div> */}
           </div>
           
           <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
