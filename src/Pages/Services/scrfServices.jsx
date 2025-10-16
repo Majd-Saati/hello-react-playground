@@ -88,7 +88,7 @@ const ScrfServices = ({ services }) => {
       <div className="container">
         <Heading
           title={t("Services")}
-          subTitle={t("Tailored Solutions for Your Needs")}
+          subTitle={t("services_desc")}
         />
         <div className={styles.container}>
           {transformedServices

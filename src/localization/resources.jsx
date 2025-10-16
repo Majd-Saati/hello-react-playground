@@ -66,8 +66,8 @@ export const en = {
 
     "Sender_Email": "Sender Email",
     "PhoneNumber": "Phone Number",
-    "Name":"Name",
-    "nationalNumber":"ID number",
+    "Name": "Name",
+    "nationalNumber": "ID number",
     "Rank": "Rank",
     "Owner Name": "Owner Name",
     "Country": "Country",
@@ -109,27 +109,27 @@ export const en = {
     "Failed to load seasons": "Failed to load seasons",
     "Failed to load riders data": "Failed to load riders data",
     "No description available": "No description available",
-    
+
     // Award Pages Content
     "Outstanding photography recognition celebrating the art of camel racing documentation": "Outstanding photography recognition celebrating the art of camel racing documentation",
     "Recognizing excellence in digital content creation and camel racing storytelling": "Recognizing excellence in digital content creation and camel racing storytelling",
     "Honoring exceptional journalism and media excellence in camel racing coverage": "Honoring exceptional journalism and media excellence in camel racing coverage",
-    
+
     // Prize Names - Best Photo
     "Best Artistic Composition": "Best Artistic Composition",
     "Outstanding Technical Excellence": "Outstanding Technical Excellence",
     "Creative Photography Award": "Creative Photography Award",
-    
+
     // Prize Names - Best Content Creator
     "Most Engaging Content": "Most Engaging Content",
     "Innovative Storytelling": "Innovative Storytelling",
     "Rising Creator Award": "Rising Creator Award",
-    
+
     // Prize Names - Best Media Coverage
     "Excellence in Sports Journalism": "Excellence in Sports Journalism",
     "Outstanding Broadcasting": "Outstanding Broadcasting",
     "Best Digital Coverage": "Best Digital Coverage",
-    
+
     // Winners Component
     "Winners": "Winners",
     "Congratulations to our outstanding winners!": "Congratulations to our outstanding winners!",
@@ -137,7 +137,7 @@ export const en = {
     "2nd Place": "2nd Place",
     "3rd Place": "3rd Place",
     "Thank you to all participants for making this competition exceptional!": "Thank you to all participants for making this competition exceptional!",
-    
+
     // Winner Descriptions - Best Photo
     "Ahmed Al-Rashid": "Ahmed Al-Rashid",
     "Captured stunning camel portraits with exceptional lighting and composition": "Captured stunning camel portraits with exceptional lighting and composition",
@@ -145,7 +145,7 @@ export const en = {
     "Demonstrated remarkable technical skill in action photography": "Demonstrated remarkable technical skill in action photography",
     "Omar Al-Zahrani": "Omar Al-Zahrani",
     "Showed creative vision in documenting racing moments": "Showed creative vision in documenting racing moments",
-    
+
     // Winner Descriptions - Best Content Creator
     "Khalid Al-Dosari": "Khalid Al-Dosari",
     "Created compelling video content that brought camel racing to new audiences": "Created compelling video content that brought camel racing to new audiences",
@@ -153,7 +153,7 @@ export const en = {
     "Developed innovative digital campaigns showcasing racing heritage": "Developed innovative digital campaigns showcasing racing heritage",
     "Mohammed Al-Harbi": "Mohammed Al-Harbi",
     "Emerging talent with fresh perspective on camel racing storytelling": "Emerging talent with fresh perspective on camel racing storytelling",
-    
+
     // Winner Descriptions - Best Media Coverage
     "Al-Riyadh Sports Network": "Al-Riyadh Sports Network",
     "Comprehensive and professional coverage of the racing season": "Comprehensive and professional coverage of the racing season",
@@ -161,7 +161,7 @@ export const en = {
     "Exceptional live broadcasting and race commentary": "Exceptional live broadcasting and race commentary",
     "Camel Racing Today": "Camel Racing Today",
     "Outstanding digital platform coverage and social media engagement": "Outstanding digital platform coverage and social media engagement",
-    
+
     // Terms and Conditions
     "Terms & Conditions": "Terms & Conditions",
     "Please read the following terms and conditions carefully before participating in our awards program.": "Please read the following terms and conditions carefully before participating in our awards program.",
@@ -178,13 +178,13 @@ export const en = {
     "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.",
     "Contact Information": "Contact Information",
     "Saudi Camel Racing Federation": "Saudi Camel Racing Federation",
-    
+
     // New API-based content
     "To be announced": "To be announced",
     "Outstanding photography capturing the essence of camel racing with exceptional artistic vision": "Outstanding photography capturing the essence of camel racing with exceptional artistic vision",
     "Remarkable technical excellence in documenting the speed and grace of racing camels": "Remarkable technical excellence in documenting the speed and grace of racing camels",
     "Creative composition showcasing the traditional sport with modern photographic techniques": "Creative composition showcasing the traditional sport with modern photographic techniques",
-    
+
     // Additional UI keys
     "Advanced Search & Filters": "Advanced Search & Filters",
     "List": "List",
@@ -200,22 +200,23 @@ export const en = {
     "Successful Events": "Successful Events",
     "Years of Excellence": "Years of Excellence",
     "Awards Won": "Awards Won",
-    
+
     // Regulations section
     "Venues": "Venues",
-    "Events": "Events", 
+    "Events": "Events",
     "Appeals": "Appeals",
     "Ethics": "Ethics",
     "Complete directory of registered participants and their information": "Complete directory of registered participants and their information",
     "Detailed information about competition venues and specifications": "Detailed information about competition venues and specifications",
     "Official schedule and details of all racing events": "Official schedule and details of all racing events",
-    "Guidelines for ethical conduct and disciplinary procedures": "Guidelines for ethical conduct and disciplinary procedures", 
+    "Guidelines for ethical conduct and disciplinary procedures": "Guidelines for ethical conduct and disciplinary procedures",
     "Procedures and forms for filing appeals and complaints": "Procedures and forms for filing appeals and complaints",
     "Back to News": "Back to News",
     "Back": "Back",
-    "triner_text":"An annual award given to the best Saudi trainer during the Saudi Camel Racing Federation's racing season, based on a points-based system at major festivals and races.",
-    "camel_text":"An annual award given to the best Saudi camel rider during the Saudi Camel Federation's racing season, based on a points-based system at major festivals and races.",
-    "sword_text":"An annual award presented by the Saudi Camel Racing Federation to the camel owner with the most points during the racing season, including the most notable major championships of the season."
+    "triner_text": "An annual award given to the best Saudi trainer during the Saudi Camel Racing Federation's racing season, based on a points-based system at major festivals and races.",
+    "camel_text": "An annual award given to the best Saudi camel rider during the Saudi Camel Federation's racing season, based on a points-based system at major festivals and races.",
+    "sword_text": "An annual award presented by the Saudi Camel Racing Federation to the camel owner with the most points during the racing season, including the most notable major championships of the season.",
+    "services_desc": "You can access all electronic services provided by the Camel Federation"
   },
 };
 export const ar = {
@@ -255,7 +256,7 @@ export const ar = {
     "Is Enabled": "مفعل",
     State: "الحالة",
     "No Data Availible": "لا يوجد معلومات",
-    "Tailored Solutions for Your Needs": "حلول مخصصة لاحتياجاتك",
+    "services_desc": "يمكنك الوصول إلى جميع الخدمات الإلكترونية التي يقدمها الاتحاد",
     Details: "التفاصيل",
     "Our Commitment to Excellence": "التزامنا بالتميز",
     "Who We Are": "من نحن",
@@ -376,12 +377,12 @@ export const ar = {
     "Media_Department": "القسم الإعلامي ",
 
     "PhoneNumber": "رقم الجوال ",
-    "nationalNumber":" رقم الهوية",
-    "If you have any complaint or suggestion, you can contact us.":"إذا كان لديك اي شكوى او اقتراح، فيمكنك التواصل معنا",
-    "Appeal list (camels)":"لائحة الاستئناف ",
-    "Code of Discipline and Ethics (Camels)":"لائحة الانضباط والأخلاق ",
-    "Season Awards":"جوائز الموسم",
-    "hump peak":"ذروة سنام",
+    "nationalNumber": " رقم الهوية",
+    "If you have any complaint or suggestion, you can contact us.": "إذا كان لديك اي شكوى او اقتراح، فيمكنك التواصل معنا",
+    "Appeal list (camels)": "لائحة الاستئناف ",
+    "Code of Discipline and Ethics (Camels)": "لائحة الانضباط والأخلاق ",
+    "Season Awards": "جوائز الموسم",
+    "hump peak": "ذروة سنام",
     "Owner Name": "اسم المالك",
     "Country": "الدولة",
     "Points": "النقاط",
@@ -422,35 +423,35 @@ export const ar = {
     "Failed to load seasons": "فشل في تحميل المواسم",
     "Failed to load riders data": "فshل في تحميل بيانات المتسابقين",
     "No description available": "لا يوجد وصف متاح",
-    
+
     // Award Pages Content
     "Outstanding photography recognition celebrating the art of camel racing documentation": "تقدير متميز للتصوير الفوتوغرافي يحتفي بفن توثيق سباقات الهجن",
     "Recognizing excellence in digital content creation and camel racing storytelling": "تقدير التميز في إنشاء المحتوى الرقمي وسرد قصص سباقات الهجن",
     "Honoring exceptional journalism and media excellence in camel racing coverage": "تكريم الصحافة الاستثنائية والتميز الإعلامي في تغطية سباقات الهجن",
-    
+
     // Prize Names - Best Photo
     "Best Artistic Composition": "أفضل تكوين فني",
     "Outstanding Technical Excellence": "التميز التقني المتفوق",
     "Creative Photography Award": "جائزة التصوير الإبداعي",
-    
+
     // Prize Names - Best Content Creator
     "Most Engaging Content": "المحتوى الأكثر جاذبية",
     "Innovative Storytelling": "السرد المبتكر",
     "Rising Creator Award": "جائزة المبدع الصاعد",
-    
+
     // Prize Names - Best Media Coverage
     "Excellence in Sports Journalism": "التميز في الصحافة الرياضية",
     "Outstanding Broadcasting": "البث المتميز",
     "Best Digital Coverage": "أفضل تغطية رقمية",
-    
+
     // Winners Component
     "Winners": "الفائزون",
     "Congratulations to our outstanding winners!": "تهانينا للفائزين المتميزين!",
     "1st Place": "المركز الأول",
-    "2nd Place": "المركز الثاني", 
+    "2nd Place": "المركز الثاني",
     "3rd Place": "المركز الثالث",
     "Thank you to all participants for making this competition exceptional!": "شكراً لجميع المشاركين لجعل هذه المسابقة استثنائية!",
-    
+
     // Winner Descriptions - Best Photo
     "Ahmed Al-Rashid": "أحمد الراشد",
     "Captured stunning camel portraits with exceptional lighting and composition": "التقط صوراً رائعة للهجن بإضاءة وتكوين استثنائيين",
@@ -458,7 +459,7 @@ export const ar = {
     "Demonstrated remarkable technical skill in action photography": "أظهرت مهارة تقنية رائعة في تصوير الحركة",
     "Omar Al-Zahrani": "عمر الزهراني",
     "Showed creative vision in documenting racing moments": "أظهر رؤية إبداعية في توثيق لحظات السباق",
-    
+
     // Winner Descriptions - Best Content Creator
     "Khalid Al-Dosari": "خالد الدوسري",
     "Created compelling video content that brought camel racing to new audiences": "أنشأ محتوى فيديو مقنع جلب سباقات الهجن لجماهير جديدة",
@@ -466,7 +467,7 @@ export const ar = {
     "Developed innovative digital campaigns showcasing racing heritage": "طورت حملات رقمية مبتكرة تعرض تراث السباقات",
     "Mohammed Al-Harbi": "محمد الحربي",
     "Emerging talent with fresh perspective on camel racing storytelling": "موهبة صاعدة بمنظور جديد لسرد قصص سباقات الهجن",
-    
+
     // Winner Descriptions - Best Media Coverage
     "Al-Riyadh Sports Network": "شبكة الرياض الرياضية",
     "Comprehensive and professional coverage of the racing season": "تغطية شاملة ومهنية لموسم السباقات",
@@ -474,7 +475,7 @@ export const ar = {
     "Exceptional live broadcasting and race commentary": "بث مباشر استثنائي وتعليق رائع على السباقات",
     "Camel Racing Today": "سباقات الهجن اليوم",
     "Outstanding digital platform coverage and social media engagement": "تغطية متميزة للمنصة الرقمية وتفاعل وسائل التواصل الاجتماعي",
-    
+
     // Terms and Conditions
     "Terms & Conditions": "الشروط والأحكام",
     "Please read the following terms and conditions carefully before participating in our awards program.": "يرجى قراءة الشروط والأحكام التالية بعناية قبل المشاركة في برنامج الجوائز.",
@@ -488,11 +489,11 @@ export const ar = {
     "Prizes will be awarded during the official ceremony. Winners must be present to receive their awards or arrange for authorized representation. Unclaimed prizes will be forfeited after 30 days.": "ستُمنح الجوائز خلال الحفل الرسمي. يجب أن يكون الفائزون حاضرين لاستلام جوائزهم أو ترتيب تمثيل مفوض. ستُصادر الجوائز غير المطالب بها بعد 30 يوماً.",
     "Additional Information": "معلومات إضافية",
     "Back": "رجوع",
-    
+
     // About Page Hero Section
     "About Our Organization": "عن منظمتنا",
     "Dedicated to excellence, guided by tradition, and committed to the future of our heritage": "مكرسون للتميز، موجهون بالتقاليد، وملتزمون بمستقبل تراثنا",
-    
+
     // About Page Achievements Section
     "Our Achievements": "إنجازاتنا",
     "Numbers that speak for our dedication and success": "أرقام تتحدث عن تفانينا ونجاحنا",
@@ -508,13 +509,13 @@ export const ar = {
     "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "لأي أسئلة أو توضيحات بخصوص هذه الشروط، يرجى الاتصال بمكتبنا الإداري خلال ساعات العمل. نحن ملتزمون بضمان عملية جوائز عادلة وشفافة لجميع المشاركين.",
     "Contact Information": "معلومات الاتصال",
     "Saudi Camel Racing Federation": "الاتحاد السعودي لسباقات الهجن",
-    
+
     // New API-based content
     "لم يتم الإعلان بعد": "لم يتم الإعلان بعد",
     "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة": "تصوير استثنائي يجسد جوهر سباق الهجن برؤية فنية متميزة",
     "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة": "تميز تقني رائع في توثيق سرعة ورشاقة الهجن المتسابقة",
     "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة": "تكوين إبداعي يعرض الرياضة التقليدية بتقنيات التصوير الحديثة",
-    
+
     // Additional UI keys
     "Advanced Search & Filters": "البحث المتقدم والمرشحات",
     "List": "قائمة",
@@ -527,34 +528,34 @@ export const ar = {
     "Community Members": "أعضاء المجتمع",
     "Successful Events": "الأحداث الناجحة",
     "Awards Won": "الجوائز المحققة",
-    
+
     // Regulations section
     "Venues": "الأماكن",
     "Events": "الأحداث",
-    "Appeals": "الطعون", 
+    "Appeals": "الطعون",
     "Ethics": "الأخلاقيات",
     "Complete directory of registered participants and their information": "دليل شامل للمشاركين المسجلين ومعلوماتهم",
     "Detailed information about competition venues and specifications": "معلومات مفصلة حول أماكن المسابقات ومواصفاتها",
     "Official schedule and details of all racing events": "الجدول الرسمي وتفاصيل جميع أحداث السباق",
     "Guidelines for ethical conduct and disciplinary procedures": "إرشادات السلوك الأخلاقي والإجراءات التأديبية",
     "Procedures and forms for filing appeals and complaints": "الإجراءات والنماذج لتقديم الطعون والشكاوى",
-    "STC":"STC",
-    "The Saudi Investment Bank":"البنك السعودي للاستثمار",
-    "Royal Commission for jubail & Yanbu":"الهيئة الملكية للجبيل وينبع",
-    "DR SULAIMAN AL HABIB":"د سليمان الحبيب",
-    "ROYAL COMMISSON FOR ALULA":"الهئية الملكية لمحافظة العلا",
-    "SAUDI FALCONS CLUB":"نادي الصقور السعودي",
-    "Al Ahsa Dvelopment Authority":"هيئة تطوير الإحساء",
-    "Al Madinah Region Development Authority":"هيئة تطوير منطقة المدينة المنورة",
-    "Minisitry of Education":"وزارة التعليم",
-    "Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority":"هيئة تطوير محمية الإمام عبد العزيز بن محمد الملكية",
-    "Service Count":"عدد الخدمات",
-    "triner_text":"جائزة سنوية تُمنح لأفضل مضمر سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
-    "camel_text":"جائزة سنوية تُمنح لأفضل هجان سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
-    "sword_text":"جائزة سنوية يقدمها الاتحاد السعودي للهجن تمنح لمالك الهجن الأكثر حصولاً على النقاط خلال موسم السباقات وتشمل أبرز بطولات الموسم الكبرى.",
-    "Outstanding trainers recognition by season":"تكريم المضمرين المتميزين حسب الموسم",
-    "Read more":"قراءة المزيد",
-    "This Service is not available now":"هذه الخدمة غير متوفرة الآن",
-    "The Champions' Roster":"قائمة الأبطال"
+    "STC": "STC",
+    "The Saudi Investment Bank": "البنك السعودي للاستثمار",
+    "Royal Commission for jubail & Yanbu": "الهيئة الملكية للجبيل وينبع",
+    "DR SULAIMAN AL HABIB": "د سليمان الحبيب",
+    "ROYAL COMMISSON FOR ALULA": "الهئية الملكية لمحافظة العلا",
+    "SAUDI FALCONS CLUB": "نادي الصقور السعودي",
+    "Al Ahsa Dvelopment Authority": "هيئة تطوير الإحساء",
+    "Al Madinah Region Development Authority": "هيئة تطوير منطقة المدينة المنورة",
+    "Minisitry of Education": "وزارة التعليم",
+    "Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority": "هيئة تطوير محمية الإمام عبد العزيز بن محمد الملكية",
+    "Service Count": "عدد الخدمات",
+    "triner_text": "جائزة سنوية تُمنح لأفضل مضمر سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
+    "camel_text": "جائزة سنوية تُمنح لأفضل هجان سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
+    "sword_text": "جائزة سنوية يقدمها الاتحاد السعودي للهجن تمنح لمالك الهجن الأكثر حصولاً على النقاط خلال موسم السباقات وتشمل أبرز بطولات الموسم الكبرى.",
+    "Outstanding trainers recognition by season": "تكريم المضمرين المتميزين حسب الموسم",
+    "Read more": "قراءة المزيد",
+    "This Service is not available now": "هذه الخدمة غير متوفرة الآن",
+    "The Champions' Roster": "قائمة الأبطال"
   },
 };
