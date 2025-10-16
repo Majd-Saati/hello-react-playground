@@ -2,12 +2,20 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FaChevronDown, FaChevronRight, FaChevronUp } from 'react-icons/fa';
-import { Sword, Globe, ChevronDown, ChevronUp } from 'lucide-react';
+import { Sword, Globe, ChevronDown, ChevronUp, Swords, Camera, Video, Newspaper } from 'lucide-react';
 import ReactCountryFlag from "react-country-flag";
 import classes from './MegaMenu.module.css';
 
 const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) => {
   const { t } = useTranslation();
+  
+  // Map of icon names to Lucide components
+  const lucideIcons = {
+    Swords,
+    Camera,
+    Video,
+    Newspaper
+  };
   const [openMenu, setOpenMenu] = useState(null);
   const [openSubMenu, setOpenSubMenu] = useState(null);
   const menuRefs = useRef({});
@@ -96,31 +104,45 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                               <div key={subIndex} className={classes.megaMenuItem}>
                                 {subItem.subItems ? (
                                   <>
-                                    <button
-                                      className={`${classes.subMenuButton} ${openSubMenu === subMenuKey ? classes.active : ''}`}
-                                      onClick={(e) => handleSubMenuClick(subMenuKey, e)}
-                                      >
-                                        <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
-                                        <span>{subItem.text}</span>
-                                        {openSubMenu === subMenuKey ? (
-                                          <ChevronUp className={classes.subChevron} size={12} />
-                                        ) : (
-                                          <ChevronDown className={classes.subChevron} size={12} />
-                                        )}
-                                    </button>
+                                     <button
+                                       className={`${classes.subMenuButton} ${openSubMenu === subMenuKey ? classes.active : ''}`}
+                                       onClick={(e) => handleSubMenuClick(subMenuKey, e)}
+                                       >
+                                         {subItem.isLucide && lucideIcons[subItem.icon] ? (
+                                           React.createElement(lucideIcons[subItem.icon], { 
+                                             className: classes.menuIcon, 
+                                             size: 18 
+                                           })
+                                         ) : (
+                                           <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
+                                         )}
+                                         <span>{subItem.text}</span>
+                                         {openSubMenu === subMenuKey ? (
+                                           <ChevronUp className={classes.subChevron} size={12} />
+                                         ) : (
+                                           <ChevronDown className={classes.subChevron} size={12} />
+                                         )}
+                                     </button>
                                     {openSubMenu === subMenuKey && (
                                       <div className={classes.subMenuDropdown}>
-                                        {subItem.subItems.map((nestedItem, nestedIndex) => (
-                                          <NavLink
-                                            key={nestedIndex}
-                                            to={nestedItem.to}
-                                            className={classes.nestedMenuItem}
-                                            onClick={handleLinkClick}
-                                          >
-                                            <i className={`${nestedItem.icon} ${classes.menuIcon}`}></i>
-                                            <span>{nestedItem.text}</span>
-                                          </NavLink>
-                                        ))}
+                                         {subItem.subItems.map((nestedItem, nestedIndex) => (
+                                           <NavLink
+                                             key={nestedIndex}
+                                             to={nestedItem.to}
+                                             className={classes.nestedMenuItem}
+                                             onClick={handleLinkClick}
+                                           >
+                                             {nestedItem.isLucide && lucideIcons[nestedItem.icon] ? (
+                                               React.createElement(lucideIcons[nestedItem.icon], { 
+                                                 className: classes.menuIcon, 
+                                                 size: 16 
+                                               })
+                                             ) : (
+                                               <i className={`${nestedItem.icon} ${classes.menuIcon}`}></i>
+                                             )}
+                                             <span>{nestedItem.text}</span>
+                                           </NavLink>
+                                         ))}
                                       </div>
                                     )}
                                   </>
@@ -152,8 +174,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                                          className={classes.megaMenuLink}
                                          onClick={handleLinkClick}
                                        >
-                                         {subItem.icon === 'lucide-sword' ? (
-                                           <Sword className={classes.menuIcon} size={16} />
+                                         {subItem.isLucide && lucideIcons[subItem.icon] ? (
+                                           React.createElement(lucideIcons[subItem.icon], { 
+                                             className: classes.menuIcon, 
+                                             size: 18 
+                                           })
                                          ) : (
                                            <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
                                          )}
@@ -165,8 +190,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                                          className={classes.megaMenuLink}
                                          onClick={handleLinkClick}
                                        >
-                                         {subItem.icon === 'lucide-sword' ? (
-                                           <Sword className={classes.menuIcon} size={16} />
+                                         {subItem.isLucide && lucideIcons[subItem.icon] ? (
+                                           React.createElement(lucideIcons[subItem.icon], { 
+                                             className: classes.menuIcon, 
+                                             size: 18 
+                                           })
                                          ) : (
                                            <i className={`${subItem.icon} ${classes.menuIcon}`}></i>
                                          )}
