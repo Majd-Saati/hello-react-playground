@@ -127,7 +127,7 @@
   cursor: auto;
 }
 
-/* RTL Support for dropdown */
+/* RTL Support for dropdown - align to right edge of parent */
 .megaMenuDropdown:dir(rtl) {
   left: auto;
   right: 0;
