@@ -7,8 +7,7 @@
   right: 0;
   width: 100%;
   max-width: 100vw;
-  overflow-x: clip; /* Use clip instead of hidden to allow vertical overflow */
-  overflow-y: visible; /* Allow dropdowns to show below header */
+  overflow: visible; /* Allow dropdowns to show */
   z-index: 99999; /* Ensures the header stays on top of all content */
   background-color: #191919;
   transition: background-color 0.3s, box-shadow 0.3s;

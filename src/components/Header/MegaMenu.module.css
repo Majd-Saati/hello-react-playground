@@ -15,7 +15,12 @@
 
 .menuItem {
   position: relative;
-  z-index: 1000; /* Ensure dropdown parent is above other elements */
+  z-index: auto; /* Reset z-index on item */
+}
+
+/* When dropdown is open, raise z-index */
+.menuItem:has(.megaMenuDropdown) {
+  z-index: 100000;
 }
 
 .menuButton,
@@ -104,9 +109,8 @@
 
 .megaMenuDropdown {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 0.5rem);
   left: 0;
-  margin-top: 0.5rem;
   width: max-content;
   min-width: 300px;
   max-width: 600px;
@@ -114,10 +118,11 @@
   border-radius: 8px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   border: 1px solid #e2e8f0;
-  z-index: 999999;
+  z-index: 100001;
   animation: slideDown 0.3s ease-out;
-  overflow: visible;
-  pointer-events: auto; /* Ensure dropdown is clickable */
+  pointer-events: auto;
+  user-select: auto;
+  cursor: auto;
 }
 
 /* RTL Support for dropdown */
@@ -140,17 +145,20 @@
 .megaMenuContent {
   padding: 1rem;
   background: #ffffff;
-  overflow: visible;
+  pointer-events: auto;
+  user-select: auto;
 }
 
 .megaMenuGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
+  pointer-events: auto;
 }
 
 .megaMenuItem {
   position: relative;
+  pointer-events: auto;
 }
 
 .subMenuButton {
@@ -158,7 +166,7 @@
   align-items: center;
   justify-content: flex-start;
   width: 100%;
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem;
   background: none;
   border: none;
   color: #333;
@@ -170,6 +178,8 @@
   border-radius: 6px;
   text-align: start;
   gap: 0.5rem;
+  pointer-events: auto;
+  user-select: none;
 }
 
 /* RTL Support for subMenuButton */
@@ -183,7 +193,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem;
   color: #333;
   text-decoration: none;
   font-size: 14px;
@@ -192,6 +202,9 @@
   border-radius: 6px;
   text-align: start;
   justify-content: flex-start;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
 }
 
 /* RTL Support for megaMenuLink */
@@ -317,6 +330,8 @@
   width: 100%;
   text-align: start;
   justify-content: flex-start;
+  pointer-events: auto;
+  user-select: none;
 }
 
 /* RTL Support for languageMenuItem */
