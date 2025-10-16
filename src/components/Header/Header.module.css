@@ -7,10 +7,11 @@
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
-  z-index: 99999; /* Ensures the header stays on top */
+  z-index: 99999; /* Ensures the header stays on top of all content */
   background-color: #191919;
   transition: background-color 0.3s, box-shadow 0.3s;
   min-height: var(--header-height);
+  will-change: transform; /* Improves sticky performance */
 }
 
 .scrolled {
