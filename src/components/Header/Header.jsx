@@ -234,7 +234,7 @@ const Header = () => {
         )}
 
         <Drawer
-          anchor="right"
+          anchor={currentLanguageCode === 'ar' ? 'left' : 'right'}
           open={isMobileMenuOpen}
           onClose={closeMobileMenu}
           className={classes.drawer}

@@ -1,9 +1,10 @@
 /* Header.module.css */
 .main {
   --header-height: 60px;
-  position: -webkit-sticky; /* For Safari */
-  position: sticky;
+  position: fixed; /* Fixed position to always stay visible */
   top: 0;
+  left: 0;
+  right: 0;
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
@@ -34,9 +35,21 @@
   gap: 1rem;
 }
 
-/* RTL Support */
+/* RTL Support - Ensures proper layout for Arabic */
 .nav:dir(rtl) {
   flex-direction: row-reverse;
+}
+
+.logo:dir(rtl) {
+  order: 3; /* Moves logo to the right in RTL */
+}
+
+.links:dir(rtl) {
+  order: 1;
+}
+
+.burgerMenu:dir(rtl) {
+  order: 1; /* Keeps burger menu on the left in RTL for mobile */
 }
 
 .logo {
