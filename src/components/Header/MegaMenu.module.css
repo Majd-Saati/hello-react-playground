@@ -102,9 +102,10 @@
 }
 
 .megaMenuDropdown {
-  position: fixed;
-  top: var(--header-height, 60px);
+  position: absolute;
+  top: 100%;
   left: 0;
+  margin-top: 0.5rem;
   width: max-content;
   min-width: 300px;
   max-width: 600px;
@@ -114,6 +115,13 @@
   border: 1px solid #e2e8f0;
   z-index: 999999;
   animation: slideDown 0.3s ease-out;
+  overflow: visible;
+}
+
+/* RTL Support for dropdown */
+.megaMenuDropdown:dir(rtl) {
+  left: auto;
+  right: 0;
 }
 
 @keyframes slideDown {
@@ -130,6 +138,7 @@
 .megaMenuContent {
   padding: 1rem;
   background: #ffffff;
+  overflow: visible;
 }
 
 .megaMenuGrid {
@@ -234,7 +243,8 @@
 .subMenuDropdown {
   margin-top: 0.5rem;
   padding-left: 1rem;
-  border-left: 2px solid rgba(var(--main-color-rgb), 0.2);
+  border-left: 2px solid rgba(3, 135, 57, 0.2);
+  background: #ffffff;
 }
 
 /* RTL Support for subMenuDropdown */
@@ -242,7 +252,7 @@
   padding-left: 0;
   padding-right: 1rem;
   border-left: none;
-  border-right: 2px solid rgba(var(--main-color-rgb), 0.2);
+  border-right: 2px solid rgba(3, 135, 57, 0.2);
 }
 
 .nestedMenuItem {

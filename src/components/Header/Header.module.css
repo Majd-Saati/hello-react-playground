@@ -212,6 +212,7 @@
   color: #fff !important;
   padding: 8px !important;
   border-radius: 4px !important;
+  display: none; /* Hidden by default on larger screens */
 }
 
 /* Responsive adjustments for better text spacing */
@@ -237,19 +238,12 @@
   }
 }
 
-@media (max-width: 992px) {
-  .desktopMenu {
-    gap: 0.4rem;
-  }
-  
-  .links span,
-  .mobileLinks span {
-    font-size: 13px;
-  }
-}
-
 /* Mobile styles */
 @media (max-width: 1023px) {
+  .desktopMenu {
+    display: none;
+  }
+  
   .nav {
     padding: 0.5em 1rem;
     min-height: 50px;
