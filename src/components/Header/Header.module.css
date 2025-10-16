@@ -7,7 +7,8 @@
   right: 0;
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip; /* Use clip instead of hidden to allow vertical overflow */
+  overflow-y: visible; /* Allow dropdowns to show below header */
   z-index: 99999; /* Ensures the header stays on top of all content */
   background-color: #191919;
   transition: background-color 0.3s, box-shadow 0.3s;
@@ -31,7 +32,7 @@
   align-items: center;
   padding: 0.5em 1.5em;
   max-width: 100vw;
-  overflow: hidden;
+  overflow: visible; /* Allow dropdowns to be visible */
   gap: 1rem;
 }
 
@@ -72,7 +73,7 @@
   align-items: center;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible; /* Changed from hidden to allow dropdowns */
 }
 
 .desktopMenu {
@@ -81,7 +82,7 @@
   gap: 1rem;
   flex: 1;
   justify-content: flex-end;
-  overflow: hidden;
+  overflow: visible; /* Changed from hidden to allow dropdowns */
   min-width: 0;
 }
 

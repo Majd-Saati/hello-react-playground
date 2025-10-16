@@ -15,6 +15,7 @@
 
 .menuItem {
   position: relative;
+  z-index: 1000; /* Ensure dropdown parent is above other elements */
 }
 
 .menuButton,
@@ -116,6 +117,7 @@
   z-index: 999999;
   animation: slideDown 0.3s ease-out;
   overflow: visible;
+  pointer-events: auto; /* Ensure dropdown is clickable */
 }
 
 /* RTL Support for dropdown */
