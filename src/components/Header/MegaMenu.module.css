@@ -113,10 +113,10 @@
 .megaMenuDropdown {
   position: absolute;
   top: calc(100% + 0.5rem);
-  right: 0; /* Align to right edge of button for all languages */
+  right: 0; /* Align to right edge of button in LTR */
   width: max-content;
-  min-width: 200px; /* Reduced from 300px */
-  max-width: min(400px, 90vw); /* Prevent viewport overflow */
+  min-width: 200px;
+  max-width: min(400px, 90vw);
   background: #ffffff;
   border-radius: 8px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
@@ -128,11 +128,10 @@
   cursor: auto;
 }
 
-/* For LTR, keep right-aligned since Language is last item */
-/* For RTL, also keep right-aligned as button is on right visually */
+/* RTL: align to left edge of button since button is on left side */
 .megaMenuDropdown:dir(rtl) {
-  right: 0;
-  left: auto;
+  right: auto;
+  left: 0;
 }
 
 @keyframes slideDown {
