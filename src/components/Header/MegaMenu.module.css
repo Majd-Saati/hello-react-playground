@@ -15,12 +15,13 @@
 
 .menuItem {
   position: relative;
-  z-index: auto; /* Reset z-index on item */
+  z-index: auto;
 }
 
 /* When dropdown is open, raise z-index */
 .menuItem:has(.megaMenuDropdown) {
   z-index: 100000;
+  position: relative; /* Ensure positioning context */
 }
 
 .menuButton,
@@ -112,10 +113,10 @@
 .megaMenuDropdown {
   position: absolute;
   top: calc(100% + 0.5rem);
-  left: 0;
+  right: 0; /* Align to right edge of button for all languages */
   width: max-content;
-  min-width: 300px;
-  max-width: 600px;
+  min-width: 200px; /* Reduced from 300px */
+  max-width: min(400px, 90vw); /* Prevent viewport overflow */
   background: #ffffff;
   border-radius: 8px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
@@ -127,10 +128,11 @@
   cursor: auto;
 }
 
-/* RTL Support for dropdown - align to right edge of parent */
+/* For LTR, keep right-aligned since Language is last item */
+/* For RTL, also keep right-aligned as button is on right visually */
 .megaMenuDropdown:dir(rtl) {
-  left: auto;
   right: 0;
+  left: auto;
 }
 
 @keyframes slideDown {
@@ -149,13 +151,17 @@
   background: #ffffff;
   pointer-events: auto;
   user-select: auto;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .megaMenuGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr; /* Single column for language menu */
+  gap: 0.25rem;
   pointer-events: auto;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .megaMenuItem {
@@ -316,12 +322,12 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   color: #333;
   background: none;
   border: none;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   transition: all 0.3s ease;
   border-radius: 6px;
@@ -331,11 +337,12 @@
   justify-content: flex-start;
   pointer-events: auto;
   user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 /* RTL Support for languageMenuItem */
 .languageMenuItem:dir(rtl) {
-  flex-direction: row-reverse;
   text-align: end;
   justify-content: flex-start;
 }
