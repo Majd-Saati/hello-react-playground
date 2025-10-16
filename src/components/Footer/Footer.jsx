@@ -84,9 +84,7 @@ const Footer = () => {
               )}
             </ul>
             <p className={styles.text}>
-              {t(
-                "An international organization specialized in camel racing that seeks to enhance communication and preserve cultural heritage."
-              )}
+              {t("footer_site_title")}
             </p>
           </div>
           

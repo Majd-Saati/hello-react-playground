@@ -28,9 +28,10 @@ import m13 from "../../assets/images/أعضاء مجلس الادارة/m13.jpg"
 import a1 from "../../assets/images/a1.webp";
 import a2 from "../../assets/images/a2.webp";
 import a3 from "../../assets/images/a3.webp";
+import { Coins } from "lucide-react";
 
 const EnhancedAboutUs = () => {
-  const {statistics} = useSelector((s)=>s.dataSlice)
+  const { statistics } = useSelector((s) => s.dataSlice)
   const { t, i18n } = useTranslation();
   const info = useSelector((state) => state.dataSlice.info);
   const [activeSection, setActiveSection] = useState(0);
@@ -38,19 +39,27 @@ const EnhancedAboutUs = () => {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-
-  // Statistics data
-  const stats = [
-    { number: 13, label: t("Board Members"), icon: Users },
-    { number: 50, label: t("Years of Excellence"), icon: Award },
-    { number: 2018, label: t("Established"), icon: Calendar },
-    { number: 123, label: t("Events Organized"), icon: MapPin },
-    { number: statistics.service_count, label: t("Service Count"), icon: MapPin },
-  ];
+  const mk = (number, label, icon, plus = true) =>
+    ({ number, label, icon, plus });
+  const stats = (i18n.language === "ar"
+    ? [
+      mk(45, "ميدان لسباقات الهجن", MapPin),
+      mk(10, "سباقات للهجن تقام كل موسم", Calendar),
+      mk(4, "أرقام قياسية في موسوعة غينيس", Trophy), // or Medal
+      mk(100000, "مطية مشاركة", Users /* or Users */),
+      mk(250, "جوائز مالية موسمية", Coins),
+    ]
+    : [
+      mk(45, "Camel racing fields", MapPin),
+      mk(10, "Camel races held each season", Calendar),
+      mk(4, "Guinness World Records", Trophy), // or Medal
+      mk(100000, "Participating camels", Users /* or Users */),
+      mk(250, "Seasonal cash prizes", Coins),
+    ]);
 
   const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
   const infoArray = Object.values(info);
-  
+
   const sections = infoArray
     ?.filter(
       (item) =>
@@ -196,7 +205,7 @@ const EnhancedAboutUs = () => {
         const animate = (timestamp) => {
           if (!startTime) startTime = timestamp;
           const progress = (timestamp - startTime) / duration;
-          
+
           if (progress < 1) {
             setCount(Math.floor(number * progress));
             requestAnimationFrame(animate);
@@ -215,7 +224,7 @@ const EnhancedAboutUs = () => {
     <Layout>
       <div className="enhanced-about-us">
         {/* Hero Section */}
-        <motion.div 
+        <motion.div
           ref={heroRef}
           className="about-hero"
           style={{ y, opacity }}
@@ -244,11 +253,11 @@ const EnhancedAboutUs = () => {
               ))}
               <motion.div
                 className="floating-icon floating-icon-1"
-                animate={{ 
+                animate={{
                   y: [0, -15, 0],
                   rotate: [0, 10, -10, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 4,
                   repeat: Infinity,
                   ease: "easeInOut"
@@ -258,11 +267,11 @@ const EnhancedAboutUs = () => {
               </motion.div>
               <motion.div
                 className="floating-icon floating-icon-2"
-                animate={{ 
+                animate={{
                   y: [0, -20, 0],
                   x: [0, 10, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 5,
                   repeat: Infinity,
                   ease: "easeInOut",
@@ -273,11 +282,11 @@ const EnhancedAboutUs = () => {
               </motion.div>
               <motion.div
                 className="floating-icon floating-icon-3"
-                animate={{ 
+                animate={{
                   y: [0, -10, 0],
                   rotate: [0, -15, 15, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 6,
                   repeat: Infinity,
                   ease: "easeInOut",
@@ -300,7 +309,7 @@ const EnhancedAboutUs = () => {
               >
                 <Crown size={80} className="hero-icon" />
               </motion.div>
-              <h1 className="hero-title">{t("About Our Organization")}</h1>
+              <h1 className="hero-title">{t("about_us_title")}</h1>
               <p className="hero-subtitle">
                 {t("Dedicated to excellence, guided by tradition, and committed to the future of our heritage")}
               </p>
@@ -311,7 +320,7 @@ const EnhancedAboutUs = () => {
         {/* Statistics Section */}
         <section className="stats-section">
           <div className="container">
-            <motion.div 
+            <motion.div
               className="stats-grid"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -326,8 +335,8 @@ const EnhancedAboutUs = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  whileHover={{ 
-                    scale: 1.05, 
+                  whileHover={{
+                    scale: 1.05,
                     rotateY: 10,
                     boxShadow: "0 20px 40px rgba(0, 0, 0, 0.15)"
                   }}
@@ -349,46 +358,46 @@ const EnhancedAboutUs = () => {
         <div className="container">
           {/* Vision & Mission Section */}
           <section className="vision-section">
-              {sections?.map((section, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ 
-                    duration: 0.8, 
-                    delay: index * 0.2,
-                    type: "spring",
-                    stiffness: 100 
-                  }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  className="section-wrapper"
-                  onViewportEnter={() => setActiveSection(index)}
-                >
-                  <EnhancedSection
-                    icon={section.icon}
-                    name={section.name}
-                    text={section.text}
-                    img={section.img}
-                    color={section.color}
-                    imageFirst={section.imageFirst}
-                    isActive={activeSection === index}
-                    subtitle={section.subtitle}
-                  />
-                </motion.div>
-              ))}
+            {sections?.map((section, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.8,
+                  delay: index * 0.2,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                viewport={{ once: true, margin: "-100px" }}
+                className="section-wrapper"
+                onViewportEnter={() => setActiveSection(index)}
+              >
+                <EnhancedSection
+                  icon={section.icon}
+                  name={section.name}
+                  text={section.text}
+                  img={section.img}
+                  color={section.color}
+                  imageFirst={section.imageFirst}
+                  isActive={activeSection === index}
+                  subtitle={section.subtitle}
+                />
+              </motion.div>
+            ))}
           </section>
 
           {/* Board Members Section */}
           <section className="members-section">
-            <motion.div 
+            <motion.div
               className="section-header"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
-              <h2 className="section-title">{t("Board of Directors")}</h2>
+              <h2 className="section-title">{t("members_title")}</h2>
               <p className="section-subtitle">
-                {t("Meet the distinguished leaders who guide our organization towards excellence")}
+                {t("members_subtitle")}
               </p>
             </motion.div>
 
@@ -399,14 +408,14 @@ const EnhancedAboutUs = () => {
                     key={index}
                     initial={{ opacity: 0, rotateX: -90 }}
                     whileInView={{ opacity: 1, rotateX: 0 }}
-                    transition={{ 
-                      duration: 0.8, 
+                    transition={{
+                      duration: 0.8,
                       delay: index * 0.05,
                       type: "spring",
                       stiffness: 100
                     }}
                     viewport={{ once: true, margin: "-50px" }}
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
                       transition: { duration: 0.2 }
                     }}
@@ -425,7 +434,7 @@ const EnhancedAboutUs = () => {
             </div>
           </section>
         </div>
-        
+
         {/* Strategic Partners Slider */}
         <PartnersSlider />
       </div>

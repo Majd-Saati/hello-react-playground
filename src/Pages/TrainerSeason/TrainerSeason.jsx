@@ -155,8 +155,8 @@ const TrainerSeason = () => {
             <div className={classes.searchHolder}>
               <div className={classes.unifiedBox}>
                 <div className={classes.headerSection}>
-                  <h1>{t("Trainer of the Season")}</h1>
-                  <h4>{t("Outstanding trainers recognition by season")}</h4>
+                  <h1>{t("triner_page_title")}</h1>
+                  <h4>{t("triner_page_subtitle")}</h4>
                 </div>
                 
                 <div className={classes.descriptionSection}>

@@ -215,9 +215,9 @@ const EnhancedRegulations = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <h2 className="section-title">{t("Download Official Documents")}</h2>
+              <h2 className="section-title">{t("regulation_page_title")}</h2>
               <p className="section-subtitle">
-                {t("Access all necessary documentation for participation and compliance")}
+                {t("regulation_page_subtitle")}
               </p>
             </motion.div>
 
@@ -244,7 +244,7 @@ const EnhancedRegulations = () => {
           </section>
 
           {/* Info Section */}
-          <motion.section 
+          {/* <motion.section 
             className="info-section"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -272,7 +272,7 @@ const EnhancedRegulations = () => {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </motion.section> */}
         </div>
       </div>
     </Layout>

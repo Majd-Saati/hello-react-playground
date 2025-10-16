@@ -61,7 +61,7 @@ console.log('winnersData',winnersData);
       <div style={{ padding: "20px" }}>
         <Heading
           title={t("Best Photo")}
-          subTitle={t("Outstanding photography recognition celebrating the art of camel racing documentation")}
+          subTitle={t("best_photo_page_subtitle")}
         />
       </div>
 

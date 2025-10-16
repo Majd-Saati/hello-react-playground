@@ -29,7 +29,7 @@ const Section = ({ icon: Icon, title, text, imageFirst, imgSrc, enhanced = false
         </div>
       </Grid>
     )}
-    
+
     {enhanced && (
       <style jsx>{`
         .enhanced-section-grid {

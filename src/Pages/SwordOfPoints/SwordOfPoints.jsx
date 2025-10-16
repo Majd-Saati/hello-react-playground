@@ -154,8 +154,8 @@ const SwordOfPoints = () => {
             <div className={classes.searchHolder}>
               <div className={classes.unifiedBox}>
                 <div className={classes.headerSection}>
-                  <h1>{t("The Champions' Roster")}</h1>
-                  <h4>{t("Highlights of those who topped the ranks with stellar scores")}</h4>
+                  <h1>{t("swordofpoints_page_title")}</h1>
+                  <h4>{t("swordofpoints_page_subtitle")}</h4>
                 </div>
                 
                 <div className={classes.descriptionSection}>

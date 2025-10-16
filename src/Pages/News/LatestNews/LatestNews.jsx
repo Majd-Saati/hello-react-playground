@@ -47,8 +47,8 @@ const LatestNews = ({ latestNews }) => {
     <div className={classes.main}>
       <div className="container">
         <Heading
-          title={t("Latest News")}
-          subTitle={t("Stay Informed with Our Recent Updates")}
+          title={t("Latest_News")}
+          subTitle={t("Latest_News_desc")}
         />{" "}
         <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
           <div className={classes.articles} id="articles">

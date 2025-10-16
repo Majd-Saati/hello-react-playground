@@ -14,6 +14,8 @@ import classes from "./AboutUs.module.css";
 import { useMediaQuery, useTheme } from "@material-ui/core";
 
 const AboutUs = ({ info }) => {
+  console.log('info', info);
+
   const { t, i18n } = useTranslation();
   const theme = useTheme();
 
@@ -41,7 +43,7 @@ const AboutUs = ({ info }) => {
         case "vision":
           icon = AdsClickIcon;
           imgSrc = targetImg;
-          imageFirst = !isXsSmallScreen ? false :true;
+          imageFirst = !isXsSmallScreen ? false : true;
           break;
         case "goal":
           icon = MailOutlineIcon;
@@ -68,8 +70,8 @@ const AboutUs = ({ info }) => {
     <div className={classes.main}>
       <div className="container">
         <Heading
-          title={t("About Us")}
-          subTitle={t("Our Commitment to Excellence")}
+          title={t("about_us_title")}
+          subTitle={t("about_us_desc")}
         />
         {sections?.map((section, index) => (
           <div

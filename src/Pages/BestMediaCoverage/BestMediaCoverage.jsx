@@ -59,8 +59,8 @@ const BestMediaCoverage = () => {
     <Layout>
       <div style={{ padding: "20px" }}>
         <Heading
-          title={t("Best Media Coverage")}
-          subTitle={t("Honoring exceptional journalism and media excellence in camel racing coverage")}
+          title={t("Best_Media_Coverage_page_title")}
+          subTitle={t("best_content_creator_page_subtitle")}
         />
       </div>
       

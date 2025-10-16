@@ -183,7 +183,7 @@ const EnhancedNews = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
-                {t("Stay informed with our comprehensive coverage of events, achievements, and developments")}
+                {t("news_page_subtitle")}
               </motion.p>
               <motion.div 
                 className="hero-stats"

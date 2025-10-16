@@ -155,8 +155,8 @@ const CamelSeason = () => {
             <div className={classes.searchHolder}>
               <div className={classes.unifiedBox}>
                 <div className={classes.headerSection}>
-                  <h1>{t("Camel of the Season")}</h1>
-                  <h4>{t("Outstanding camels recognition by season")}</h4>
+                  <h1>{t("camel_page_title")}</h1>
+                  <h4>{t("camel_page_subtitle")}</h4>
                 </div>
                 
                 <div className={classes.descriptionSection}>

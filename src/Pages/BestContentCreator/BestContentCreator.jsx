@@ -59,8 +59,8 @@ const BestContentCreator = () => {
     <Layout>
       <div style={{ padding: "20px" }}>
         <Heading
-          title={t("Best Content Creator")}
-          subTitle={t("Recognizing excellence in digital content creation and camel racing storytelling")}
+          title={t("Best_Content_Creator_page_title")}
+          subTitle={t("best_content_creator_page_subtitle")}
         />
       </div>
       
