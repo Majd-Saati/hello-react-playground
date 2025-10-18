@@ -23,10 +23,6 @@ const EnhancedRegulationCard = ({
           <div className="icon-background"></div>
           <Icon className="card-icon" size={28} />
         </div>
-        <div className="category-badge">{category}</div>
-      </div>
-      
-      <div className="card-content">
         <h3 className="card-title">{title}</h3>
       </div>
       
