@@ -1,9 +1,9 @@
 import React from "react";
 import "./EnhancedSection.css";
 
-const EnhancedSection = ({ icon: Icon, name, text, img, color = "blue", imageFirst = false, isActive = false, subtitle }) => {
+const EnhancedSection = ({ icon: Icon, name, text, img, color = "blue", imageFirst = false, subtitle }) => {
   return (
-    <div className={`enhanced-section ${imageFirst ? 'image-first' : 'text-first'} ${isActive ? 'active' : ''}`}>
+    <div className={`enhanced-section ${imageFirst ? 'image-first' : 'text-first'}`}>
       <div className="section-content">
         <div className="text-content">
           <div className="content-header">

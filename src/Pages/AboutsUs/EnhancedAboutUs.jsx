@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
-import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
-import { Target, Eye, Users, Crown, Award, Calendar, MapPin, Trophy, Star, Shield } from "lucide-react";
+import { Target, Eye, Users, Crown, Calendar, MapPin, Trophy } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedSection from "./EnhancedSection/EnhancedSection";
 import EnhancedMember from "./EnhancedMember/EnhancedMember";
@@ -31,14 +31,8 @@ import a3 from "../../assets/images/a3.webp";
 import { Coins } from "lucide-react";
 
 const EnhancedAboutUs = () => {
-  const { statistics } = useSelector((s) => s.dataSlice)
   const { t, i18n } = useTranslation();
   const info = useSelector((state) => state.dataSlice.info);
-  const [activeSection, setActiveSection] = useState(0);
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
   const mk = (number, label, icon, plus = true) =>
     ({ number, label, icon, plus });
   const stats = (i18n.language === "ar"
@@ -224,98 +218,18 @@ const EnhancedAboutUs = () => {
     <Layout>
       <div className="enhanced-about-us">
         {/* Hero Section */}
-        <motion.div
-          ref={heroRef}
-          className="about-hero"
-          style={{ y, opacity }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div className="about-hero">
           <div className="hero-background">
             <div className="hero-pattern"></div>
-            <div className="floating-elements">
-              {[...Array(6)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className={`floating-element element-${i + 1}`}
-                  animate={{
-                    y: [0, -20, 0],
-                    rotate: [0, 360],
-                  }}
-                  transition={{
-                    duration: 4 + i,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: i * 0.5,
-                  }}
-                />
-              ))}
-              <motion.div
-                className="floating-icon floating-icon-1"
-                animate={{
-                  y: [0, -15, 0],
-                  rotate: [0, 10, -10, 0]
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                <Trophy size={32} />
-              </motion.div>
-              <motion.div
-                className="floating-icon floating-icon-2"
-                animate={{
-                  y: [0, -20, 0],
-                  x: [0, 10, 0]
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1
-                }}
-              >
-                <Star size={28} />
-              </motion.div>
-              <motion.div
-                className="floating-icon floating-icon-3"
-                animate={{
-                  y: [0, -10, 0],
-                  rotate: [0, -15, 15, 0]
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 2
-                }}
-              >
-                <Shield size={30} />
-              </motion.div>
-            </div>
           </div>
           <div className="hero-content">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <motion.div
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              >
-                <Crown size={80} className="hero-icon" />
-              </motion.div>
-              <h1 className="hero-title">{t("about_us_title")}</h1>
-              <p className="hero-subtitle">
-                {t("Dedicated to excellence, guided by tradition, and committed to the future of our heritage")}
-              </p>
-            </motion.div>
+            <Crown size={80} className="hero-icon" />
+            <h1 className="hero-title">{t("about_us_title")}</h1>
+            <p className="hero-subtitle">
+              {t("Dedicated to excellence, guided by tradition, and committed to the future of our heritage")}
+            </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Statistics Section */}
         <section className="stats-section">
@@ -361,17 +275,10 @@ const EnhancedAboutUs = () => {
             {sections?.map((section, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: index * 0.2,
-                  type: "spring",
-                  stiffness: 100
-                }}
-                viewport={{ once: true, margin: "-100px" }}
-                className="section-wrapper"
-                onViewportEnter={() => setActiveSection(index)}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
               >
                 <EnhancedSection
                   icon={section.icon}
@@ -380,7 +287,6 @@ const EnhancedAboutUs = () => {
                   img={section.img}
                   color={section.color}
                   imageFirst={section.imageFirst}
-                  isActive={activeSection === index}
                   subtitle={section.subtitle}
                 />
               </motion.div>
@@ -389,48 +295,30 @@ const EnhancedAboutUs = () => {
 
           {/* Board Members Section */}
           <section className="members-section">
-            <motion.div
-              className="section-header"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-            >
+            <div className="section-header">
               <h2 className="section-title">{t("members_title")}</h2>
-              <p className="section-subtitle">
-                {t("members_subtitle")}
-              </p>
-            </motion.div>
+              <p className="section-subtitle">{t("members_subtitle")}</p>
+            </div>
 
             <div className="members-grid">
-              <AnimatePresence>
-                {members.map((member, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, rotateX: -90 }}
-                    whileInView={{ opacity: 1, rotateX: 0 }}
-                    transition={{
-                      duration: 0.8,
-                      delay: index * 0.05,
-                      type: "spring",
-                      stiffness: 100
-                    }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    whileHover={{
-                      scale: 1.02,
-                      transition: { duration: 0.2 }
-                    }}
-                  >
-                    <EnhancedMember
-                      name={member.name}
-                      position={member.position}
-                      imgSrc={member.imgSrc}
-                      isChairman={member.isChairman}
-                      isViceChairman={member.isViceChairman}
-                      index={index}
-                    />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+              {members.map((member, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                  viewport={{ once: true }}
+                >
+                  <EnhancedMember
+                    name={member.name}
+                    position={member.position}
+                    imgSrc={member.imgSrc}
+                    isChairman={member.isChairman}
+                    isViceChairman={member.isViceChairman}
+                    index={index}
+                  />
+                </motion.div>
+              ))}
             </div>
           </section>
         </div>

@@ -19,7 +19,6 @@ import Article from "./Pages/News/Article/Article";
 import EnhancedRegulations from "./Pages/Regulations/EnhancedRegulations";
 import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
 import NotFound from "./Pages/NotFound/NotFound";
-import AboutsUsPage from "./Pages/AboutsUs/AboutsUsPage.jsx";
 import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
 import BestPhoto from "./Pages/BestPhoto/BestPhoto";
 import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
