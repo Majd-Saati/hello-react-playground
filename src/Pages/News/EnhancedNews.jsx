@@ -185,7 +185,7 @@ const EnhancedNews = () => {
               >
                 {t("news_page_subtitle")}
               </motion.p>
-              <motion.div 
+              {/* <motion.div 
                 className="hero-stats"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -203,7 +203,7 @@ const EnhancedNews = () => {
                   <Newspaper size={20} />
                   <span>{t("Official News")}</span>
                 </div>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
           </div>
         </motion.div>
@@ -216,13 +216,12 @@ const EnhancedNews = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            <div className="section-header">
+            {/* <div className="section-header">
               <h2 className="section-title">{t("Recent Articles")}</h2>
               <p className="section-subtitle">
                 {t("Discover the latest stories and updates from our newsroom")}
               </p>
               
-              {/* View Mode Switcher - Hidden on mobile */}
               <div className="view-mode-switcher hidden md:flex">
                 <button
                   className={`mode-button ${viewMode === 'grid' ? 'active' : ''}`}
@@ -241,7 +240,7 @@ const EnhancedNews = () => {
                   <span>{t("List")}</span>
                 </button>
               </div>
-            </div>
+            </div> */}
             <div className={`news-grid ${viewMode === 'horizontal' ? 'horizontal-view' : ''}`}>
               {transformedNews?.map((article, index) => (
                 <motion.div

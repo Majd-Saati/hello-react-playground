@@ -14,7 +14,6 @@ import classes from "./AboutUs.module.css";
 import { useMediaQuery, useTheme } from "@material-ui/core";
 
 const AboutUs = ({ info }) => {
-  console.log('info', info);
 
   const { t, i18n } = useTranslation();
   const theme = useTheme();

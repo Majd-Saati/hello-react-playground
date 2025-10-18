@@ -10,7 +10,7 @@ const EnhancedRegulations = () => {
   const { t } = useTranslation();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 300], [0, 100]);
-  
+
   const regulationsData = [
     {
       title: t("List of participants"),
@@ -62,47 +62,47 @@ const EnhancedRegulations = () => {
     <Layout>
       <div className="enhanced-regulations">
         {/* Enhanced Hero Section */}
-        <motion.div 
+        <motion.div
           className="regulations-hero"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <motion.div 
+          <motion.div
             className="hero-background"
             style={{ y }}
           >
             <div className="hero-shapes">
-              <motion.div 
+              <motion.div
                 className="shape shape-1"
-                animate={{ 
+                animate={{
                   rotate: 360,
                   scale: [1, 1.1, 1]
                 }}
-                transition={{ 
+                transition={{
                   duration: 20,
                   repeat: Infinity,
                   ease: "linear"
                 }}
               ></motion.div>
-              <motion.div 
+              <motion.div
                 className="shape shape-2"
-                animate={{ 
+                animate={{
                   rotate: -360,
                   scale: [1, 0.9, 1]
                 }}
-                transition={{ 
+                transition={{
                   duration: 25,
                   repeat: Infinity,
                   ease: "linear"
                 }}
               ></motion.div>
-              <motion.div 
+              <motion.div
                 className="shape shape-3"
-                animate={{ 
+                animate={{
                   y: [-10, 10, -10]
                 }}
-                transition={{ 
+                transition={{
                   duration: 6,
                   repeat: Infinity,
                   ease: "easeInOut"
@@ -110,13 +110,13 @@ const EnhancedRegulations = () => {
               ></motion.div>
             </div>
             <div className="floating-elements">
-              <motion.div 
+              <motion.div
                 className="floating-icon floating-icon-1"
-                animate={{ 
+                animate={{
                   y: [-20, 20, -20],
                   rotate: [0, 10, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 5,
                   repeat: Infinity,
                   ease: "easeInOut"
@@ -124,13 +124,13 @@ const EnhancedRegulations = () => {
               >
                 <BookOpen size={32} />
               </motion.div>
-              <motion.div 
+              <motion.div
                 className="floating-icon floating-icon-2"
-                animate={{ 
+                animate={{
                   y: [20, -20, 20],
                   rotate: [0, -10, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 7,
                   repeat: Infinity,
                   ease: "easeInOut"
@@ -138,13 +138,13 @@ const EnhancedRegulations = () => {
               >
                 <Shield size={28} />
               </motion.div>
-              <motion.div 
+              <motion.div
                 className="floating-icon floating-icon-3"
-                animate={{ 
+                animate={{
                   y: [-15, 15, -15],
                   rotate: [0, 5, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 6,
                   repeat: Infinity,
                   ease: "easeInOut"
@@ -167,23 +167,23 @@ const EnhancedRegulations = () => {
               >
                 <FileText size={64} className="hero-icon" />
               </motion.div>
-              <motion.h1 
+              <motion.h1
                 className="hero-title"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
               >
-                {t("Official Regulations")}
+                {t("regulation_page_title")}
               </motion.h1>
-              <motion.p 
+              <motion.p
                 className="hero-subtitle"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
-                {t("Comprehensive documentation ensuring fair play, safety, and excellence in all competitions")}
+                {t("regulation_page_subtitle")}
               </motion.p>
-              <motion.div 
+              <motion.div
                 className="hero-stats"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -209,7 +209,7 @@ const EnhancedRegulations = () => {
         <div className="container">
           {/* Regulations Grid */}
           <section className="regulations-section">
-            <motion.div 
+            {/* <motion.div
               className="section-header"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -219,7 +219,7 @@ const EnhancedRegulations = () => {
               <p className="section-subtitle">
                 {t("regulation_page_subtitle")}
               </p>
-            </motion.div>
+            </motion.div> */}
 
             <div className="regulations-grid">
               {regulationsData.map((regulation, index) => (

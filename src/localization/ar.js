@@ -1,5 +1,8 @@
 export const ar = {
   translation: {
+    "Scrf_calender_subtitle":"موسم سباقات 2025-2026",
+    "Scrf_calender_title":"تقويم الاتحاد",
+    
     "members_subtitle": "للدورة الانتخابية 2024-2028",
     "members_title": "أعضاء مجلس الإدارة",
     "regulation_page_subtitle": "يمكنك الاطلاع على لوائح وأنظمة سباقات الهجن في المملكة العربية السعودية",
