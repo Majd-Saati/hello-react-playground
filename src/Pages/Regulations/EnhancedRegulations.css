@@ -191,10 +191,15 @@
 .regulations-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4.5rem;
-  max-width: 1400px;
+  gap: 2rem;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
+  align-items: stretch;
+}
+
+.regulations-grid > * {
+  height: 100%;
 }
 
 @media (min-width: 640px) {

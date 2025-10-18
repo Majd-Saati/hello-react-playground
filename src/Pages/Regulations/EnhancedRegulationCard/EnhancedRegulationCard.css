@@ -1,201 +1,151 @@
 .enhanced-regulation-card {
   position: relative;
   background: white;
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
   cursor: pointer;
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.05);
   height: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
 }
 
 .enhanced-regulation-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-.enhanced-regulation-card:hover .card-hover-effect {
-  opacity: 1;
+.enhanced-regulation-card:hover .regulation-icon-background {
+  transform: scale(1.05);
 }
 
-.enhanced-regulation-card:hover .download-icon {
-  transform: translateY(-2px);
-}
-
-.enhanced-regulation-card:hover .external-icon {
-  transform: translate(2px, -2px);
-}
-
-.enhanced-regulation-card:hover .icon-background {
-  transform: scale(1.1) rotate(5deg);
-}
-
-.card-hover-effect {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.03) 0%, rgba(102, 223, 152, 0.03) 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.icon-container {
+.regulation-icon-container {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 80px;
+  height: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.icon-background {
+.regulation-icon-background {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   border-radius: 50%;
-  transition: transform 0.3s ease;
+  background: var(--main-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(3, 135, 57, 0.2);
 }
 
-.card-icon {
+.regulation-icon {
   position: relative;
   z-index: 2;
   color: white;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-.card-title {
-  font-size: 1.25rem;
+.regulation-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+.regulation-title {
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--sec-color);
   margin: 0;
   line-height: 1.4;
-  flex: 1;
 }
 
-.card-description {
-  color: #6b7280;
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-.card-footer {
-  margin-top: auto;
-}
-
-.download-button {
-  width: 100%;
-  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+.regulation-download-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--main-color);
   color: white;
   border: none;
-  border-radius: 12px;
-  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  position: relative;
-  z-index: 2;
+  box-shadow: 0 2px 8px rgba(3, 135, 57, 0.2);
 }
 
-.download-button:hover {
+.regulation-download-button:hover {
+  background: var(--third-color);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(3, 135, 57, 0.3);
+  box-shadow: 0 4px 12px rgba(3, 135, 57, 0.3);
 }
 
-.download-button:active {
+.regulation-download-button:active {
   transform: translateY(0);
 }
 
-.download-icon,
-.external-icon {
-  transition: transform 0.3s ease;
-}
-
-.external-icon {
-  opacity: 0.7;
-}
-
-/* Color variants */
-.color-blue .icon-background {
-  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
-}
-
-.color-green .icon-background {
-  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
-}
-
-.color-purple .icon-background {
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
-}
-
-.color-orange .icon-background {
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-}
-
-.color-red .icon-background {
-  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
-}
-
-/* Responsive Design */
+/* Responsive adjustments */
 @media (max-width: 768px) {
   .enhanced-regulation-card {
-    padding: 1.5rem;
+    padding: 1.75rem 1.25rem;
+    gap: 1.25rem;
   }
   
-  .icon-container {
-    width: 50px;
-    height: 50px;
+  .regulation-icon-container {
+    width: 70px;
+    height: 70px;
   }
   
-  .card-icon {
+  .regulation-icon {
     width: 24px;
     height: 24px;
   }
   
-  .card-title {
-    font-size: 1.1rem;
+  .regulation-title {
+    font-size: 1.05rem;
   }
   
-  .card-description {
-    font-size: 0.875rem;
-  }
-  
-  .download-button {
-    padding: 0.75rem 1.25rem;
-    font-size: 0.875rem;
+  .regulation-download-button {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
   }
 }
 
 @media (max-width: 480px) {
   .enhanced-regulation-card {
-    padding: 1.25rem;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
   }
   
-  .card-header {
-    gap: 0.75rem;
+  .regulation-icon-container {
+    width: 60px;
+    height: 60px;
   }
   
-  .card-title {
-    font-size: 1rem;
+  .regulation-icon {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .regulation-title {
+    font-size: 0.95rem;
+  }
+  
+  .regulation-download-button {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
   }
 }

@@ -1,14 +1,11 @@
 import React from "react";
-import { Download, ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 import "./EnhancedRegulationCard.css";
 
 const EnhancedRegulationCard = ({ 
   title, 
-  description, 
   downloadLink, 
   icon: Icon, 
-  color = "blue", 
-  category,
   t 
 }) => {
   const handleDownload = (e) => {
@@ -17,28 +14,24 @@ const EnhancedRegulationCard = ({
   };
 
   return (
-    <div className={`enhanced-regulation-card color-${color}`}>
-      <div className="card-header">
-        <div className="icon-container">
-          <div className="icon-background"></div>
-          <Icon className="card-icon" size={28} />
-        </div>
-        <h3 className="card-title">{title}</h3>
+    <div className="enhanced-regulation-card">
+      <div className="regulation-icon-container">
+        <div className="regulation-icon-background"></div>
+        <Icon className="regulation-icon" size={28} />
       </div>
       
-      <div className="card-footer">
+      <div className="regulation-content">
+        <h3 className="regulation-title">{title}</h3>
+        
         <button 
-          className="download-button"
+          className="regulation-download-button"
           onClick={handleDownload}
           aria-label={`Download ${title}`}
         >
-          <Download size={18} className="download-icon" />
+          <Download size={18} />
           <span>{t("Download")}</span>
-          {/* <ExternalLink size={16} className="external-icon" /> */}
         </button>
       </div>
-      
-      <div className="card-hover-effect"></div>
     </div>
   );
 };
