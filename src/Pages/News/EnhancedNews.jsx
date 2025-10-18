@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Newspaper, Grid3x3, List } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedReport from "./EnhancedReport/EnhancedReport";
-import { useGetNewsMutation } from "../../redux/RtkSlices/newsSlice";
+import { useGetNewsQuery } from "../../redux/RtkSlices/newsSlice";
 import useHeaders from "../../hooks/useHeaders";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
 import "./EnhancedNews.css";
@@ -11,12 +11,8 @@ import "./EnhancedNews.css";
 const EnhancedNews = () => {
   const headers = useHeaders();
   const { t, i18n } = useTranslation();
-  const [getNews, { data, isLoading }] = useGetNewsMutation();
+  const { data, isLoading } = useGetNewsQuery({ headers });
   const [viewMode, setViewMode] = useState('grid');
-
-  useEffect(() => {
-    getNews({ headers: headers });
-  }, []);
 
   const transformedNews = data?.items?.map((item) => {
     const base64Image = `data:${item.file_mime_type};base64,${item.file_blob}`;

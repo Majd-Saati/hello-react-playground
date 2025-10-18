@@ -4,7 +4,7 @@ import Heading from "../../components/Heading/Heading";
 import { t } from "i18next";
 import { Grid, Box, Typography, CircularProgress, useTheme, useMediaQuery } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { useGetAllSeasonsMutation, useGetTrainerOfSeasonMutation } from "../../redux/RtkSlices/racesSlice";
+import { useGetAllSeasonsQuery, useGetTrainerOfSeasonQuery } from "../../redux/RtkSlices/racesSlice";
 import useHeaders from "../../hooks/useHeaders";
 import toast from "react-hot-toast";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
@@ -22,9 +22,7 @@ const TrainerSeason = () => {
   const { i18n } = useTranslation();
   const isEn = i18n.language === "en";
 
-  const [seasons, setSeasons] = useState([]);
   const [selectedSeason, setSelectedSeason] = useState(null);
-  const [trainersData, setTrainersData] = useState([]);
 
   const columns = useMemo(() => [
     { Header: t("Rank"), accessor: isEn ? "rank" : "rank_bl" },
@@ -33,71 +31,33 @@ const TrainerSeason = () => {
     { Header: t("Points"), accessor: "points" },
   ], [isEn]);
 
-  const [
-    getAllSeasons,
-    {
-      data: seasonsData,
-      isLoading: seasonsLoading,
-      status: seasonsStatus,
-    },
-  ] = useGetAllSeasonsMutation();
+  // Auto-fetch seasons
+  const { data: seasonsData, isLoading: seasonsLoading } = useGetAllSeasonsQuery({ headers });
 
-  const [
-    getTrainerOfSeason,
-    {
-      data: trainersResponse,
-      isLoading: trainersLoading,
-      status: trainersStatus,
-    },
-  ] = useGetTrainerOfSeasonMutation();
+  // Fetch trainers only when season is selected
+  const { data: trainersResponse, isLoading: trainersLoading } = useGetTrainerOfSeasonQuery(
+    { headers, season_id: selectedSeason?.value },
+    { skip: !selectedSeason }
+  );
 
+  const seasons = useMemo(() => 
+    seasonsData?.items?.filter(season => season.is_enabled === "Y") || []
+  , [seasonsData]);
+
+  const trainersData = useMemo(() => 
+    trainersResponse?.items?.filter(trainer => trainer.is_enabled === "Y") || []
+  , [trainersResponse]);
+
+  // Auto-select first season
   useEffect(() => {
-    const fetchSeasons = async () => {
-      await getAllSeasons({ headers: headers });
-    };
-    fetchSeasons();
-  }, []);
-
-  useEffect(() => {
-    if (seasonsStatus === "fulfilled" && seasonsData?.items) {
-      const enabledSeasons = seasonsData.items.filter(season => season.is_enabled === "Y");
-      setSeasons(enabledSeasons);
-      
-      // Auto-select first season if available
-      if (enabledSeasons.length > 0 && !selectedSeason) {
-        const firstSeason = enabledSeasons[0];
-        setSelectedSeason({
-          value: firstSeason.id,
-          label: isEn ? firstSeason.name : firstSeason.name_bl
-        });
-      }
+    if (seasons.length > 0 && !selectedSeason) {
+      const firstSeason = seasons[0];
+      setSelectedSeason({
+        value: firstSeason.id,
+        label: isEn ? firstSeason.name : firstSeason.name_bl
+      });
     }
-    if (seasonsStatus === "rejected") {
-      toast.error(t("Failed to load seasons"));
-    }
-  }, [seasonsStatus, seasonsData, isEn, selectedSeason]);
-
-  useEffect(() => {
-    if (selectedSeason) {
-      const fetchTrainers = async () => {
-        await getTrainerOfSeason({ 
-          headers: headers, 
-          season_id: selectedSeason.value 
-        });
-      };
-      fetchTrainers();
-    }
-  }, [selectedSeason]);
-
-  useEffect(() => {
-    if (trainersStatus === "fulfilled" && trainersResponse?.items) {
-      const enabledTrainers = trainersResponse.items.filter(trainer => trainer.is_enabled === "Y");
-      setTrainersData(enabledTrainers);
-    }
-    if (trainersStatus === "rejected") {
-      toast.error(t("Failed to load trainers data"));
-    }
-  }, [trainersStatus, trainersResponse]);
+  }, [seasons, isEn, selectedSeason]);
 
   const seasonsOptions = useMemo(() => 
     seasons.map(season => ({
@@ -136,7 +96,6 @@ const TrainerSeason = () => {
 
   const handleSeasonChange = (selectedOption) => {
     setSelectedSeason(selectedOption);
-    setTrainersData([]); // Clear previous data
   };
 
   useEffect(() => {

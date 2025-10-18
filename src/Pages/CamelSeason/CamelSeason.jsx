@@ -4,7 +4,7 @@ import Heading from "../../components/Heading/Heading";
 import { t } from "i18next";
 import { Grid, Box, Typography, CircularProgress, useTheme, useMediaQuery } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { useGetAllSeasonsMutation, useGetRiderOfSeasonMutation } from "../../redux/RtkSlices/racesSlice";
+import { useGetAllSeasonsQuery, useGetRiderOfSeasonQuery } from "../../redux/RtkSlices/racesSlice";
 import useHeaders from "../../hooks/useHeaders";
 import toast from "react-hot-toast";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
@@ -22,9 +22,7 @@ const CamelSeason = () => {
   const { i18n } = useTranslation();
   const isEn = i18n.language === "en";
 
-  const [seasons, setSeasons] = useState([]);
   const [selectedSeason, setSelectedSeason] = useState(null);
-  const [ridersData, setRidersData] = useState([]);
 
   const columns = useMemo(() => [
     { Header: t("Rank"), accessor: isEn ? "rank" : "rank_bl" },
@@ -33,71 +31,33 @@ const CamelSeason = () => {
     { Header: t("Points"), accessor: "points" },
   ], [isEn]);
 
-  const [
-    getAllSeasons,
-    {
-      data: seasonsData,
-      isLoading: seasonsLoading,
-      status: seasonsStatus,
-    },
-  ] = useGetAllSeasonsMutation();
+  // Auto-fetch seasons
+  const { data: seasonsData, isLoading: seasonsLoading } = useGetAllSeasonsQuery({ headers });
 
-  const [
-    getRiderOfSeason,
-    {
-      data: ridersResponse,
-      isLoading: ridersLoading,
-      status: ridersStatus,
-    },
-  ] = useGetRiderOfSeasonMutation();
+  // Fetch riders only when season is selected
+  const { data: ridersResponse, isLoading: ridersLoading } = useGetRiderOfSeasonQuery(
+    { headers, season_id: selectedSeason?.value },
+    { skip: !selectedSeason }
+  );
 
+  const seasons = useMemo(() => 
+    seasonsData?.items?.filter(season => season.is_enabled === "Y") || []
+  , [seasonsData]);
+
+  const ridersData = useMemo(() => 
+    ridersResponse?.items?.filter(rider => rider.is_enabled === "Y") || []
+  , [ridersResponse]);
+
+  // Auto-select first season
   useEffect(() => {
-    const fetchSeasons = async () => {
-      await getAllSeasons({ headers: headers });
-    };
-    fetchSeasons();
-  }, []);
-
-  useEffect(() => {
-    if (seasonsStatus === "fulfilled" && seasonsData?.items) {
-      const enabledSeasons = seasonsData.items.filter(season => season.is_enabled === "Y");
-      setSeasons(enabledSeasons);
-      
-      // Auto-select first season if available
-      if (enabledSeasons.length > 0 && !selectedSeason) {
-        const firstSeason = enabledSeasons[0];
-        setSelectedSeason({
-          value: firstSeason.id,
-          label: isEn ? firstSeason.name : firstSeason.name_bl
-        });
-      }
+    if (seasons.length > 0 && !selectedSeason) {
+      const firstSeason = seasons[0];
+      setSelectedSeason({
+        value: firstSeason.id,
+        label: isEn ? firstSeason.name : firstSeason.name_bl
+      });
     }
-    if (seasonsStatus === "rejected") {
-      toast.error(t("Failed to load seasons"));
-    }
-  }, [seasonsStatus, seasonsData, isEn, selectedSeason]);
-
-  useEffect(() => {
-    if (selectedSeason) {
-      const fetchRiders = async () => {
-        await getRiderOfSeason({ 
-          headers: headers, 
-          season_id: selectedSeason.value 
-        });
-      };
-      fetchRiders();
-    }
-  }, [selectedSeason]);
-
-  useEffect(() => {
-    if (ridersStatus === "fulfilled" && ridersResponse?.items) {
-      const enabledRiders = ridersResponse.items.filter(rider => rider.is_enabled === "Y");
-      setRidersData(enabledRiders);
-    }
-    if (ridersStatus === "rejected") {
-      toast.error(t("Failed to load riders data"));
-    }
-  }, [ridersStatus, ridersResponse]);
+  }, [seasons, isEn, selectedSeason]);
 
   const seasonsOptions = useMemo(() => 
     seasons.map(season => ({
@@ -136,7 +96,6 @@ const CamelSeason = () => {
 
   const handleSeasonChange = (selectedOption) => {
     setSelectedSeason(selectedOption);
-    setRidersData([]); // Clear previous data
   };
 
   useEffect(() => {

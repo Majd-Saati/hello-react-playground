@@ -7,24 +7,24 @@ export const servicesSlice = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: apiUrl }),
   keepUnusedDataFor: 2,
   endpoints: (builder) => ({
-    getServices: builder.mutation({
+    getServices: builder.query({
       query: ({ headers }) => ({
         url: `services`,
         headers: headers,
       }),
-      keepUnusedDataFor: 20,
+      keepUnusedDataFor: 3600, // 1 hour cache
     }),
 
-    getImages: builder.mutation({
+    getImages: builder.query({
       query: ({ headers }) => ({
         url: `sliders`,
         headers: headers,
       }),
-      keepUnusedDataFor: 20,
+      keepUnusedDataFor: 3600, // 1 hour cache
     }),
 
 
   }),
 });
 
-export const { useGetServicesMutation, useGetImagesMutation } = servicesSlice;
+export const { useGetServicesQuery, useGetImagesQuery } = servicesSlice;

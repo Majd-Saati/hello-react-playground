@@ -1,12 +1,12 @@
 import { useEffect, useState, useRef } from "react";
 import useHeaders from "../../hooks/useHeaders";
 import {
-  useGetImagesMutation,
-  useGetServicesMutation,
+  useGetImagesQuery,
+  useGetServicesQuery,
 } from "../../redux/RtkSlices/servicesSlice";
 import AboutUs from "../../components/AboutUs/AboutUs";
 import LatestNews from "../News/LatestNews/LatestNews";
-import { useGetlatestNewsMutation } from "../../redux/RtkSlices/newsSlice";
+import { useGetlatestNewsQuery } from "../../redux/RtkSlices/newsSlice";
 import ScrfServices from "../Services/scrfServices";
 import ImgCarousel from "../../components/ImageCarousel/ImgCarousel";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,74 +14,52 @@ import Calender from "../../components/Calender/Calender";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
 import { setInfo, setServices, setStatistics, setWinners, setWinners2 } from "../../redux/RtkSlices/dataSlice";
 import Layout from "../../Layout/MainLayout";
-import { useGetInfoMutation, useGetStatisticsMutation } from "../../redux/RtkSlices/racesSlice";
+import { useGetInfoQuery, useGetStatisticsQuery } from "../../redux/RtkSlices/racesSlice";
 
 const Home = () => {
   const headers = useHeaders();
   const dispatch = useDispatch();
-  const [isDataFetched, setIsDataFetched] = useState(false);
   const [showContent, setShowContent] = useState(false);
-  const hasFetchedData = useRef(false);
 
-  const [getServices, { data, isLoading: isLoadingServices, status }] =
-    useGetServicesMutation();
-  const [getlatestNews, { data: latestNews, isLoading: isLoadingLatestNews }] =
-    useGetlatestNewsMutation();
-  const [getInfo, { data: info, isLoading: isLoadingInfo,status:infoStatus }] =
-    useGetInfoMutation();
-  const [getImages, { data: sliderimgs, isLoading: isLoadingsliderimgs }] =
-    useGetImagesMutation();
-  const [getStatistics, { data: statistics, isLoading: isLoadingStatistics,status:statisticsStatus }] =
-    useGetStatisticsMutation();
+  // Using queries with automatic caching
+  const { data, isLoading: isLoadingServices } = useGetServicesQuery({ headers });
+  const { data: latestNews, isLoading: isLoadingLatestNews } = useGetlatestNewsQuery({ headers });
+  const { data: info, isLoading: isLoadingInfo } = useGetInfoQuery({ headers });
+  const { data: sliderimgs, isLoading: isLoadingsliderimgs } = useGetImagesQuery({ headers });
+  const { data: statistics, isLoading: isLoadingStatistics } = useGetStatisticsQuery({ headers });
 
   const { services } = useSelector((state) => state.dataSlice);
-  useEffect(() => {
-    if (hasFetchedData.current) return; // Prevent duplicate calls
-    
-    const fetchData = async () => {
-      hasFetchedData.current = true;
-      await getServices({ headers });
-      await getlatestNews({ headers });
-      await getInfo({ headers });
-      await getImages({ headers });
-      await getStatistics({ headers });
-    };
-    fetchData();
-  }, []); // Empty dependency array to run only once on mount
 
   useEffect(() => {
-    if (status === "fulfilled") {
-      dispatch(setServices(data?.items));
-      setIsDataFetched(true);
-      // Add small delay to prevent flash
+    if (data?.items) {
+      dispatch(setServices(data.items));
       setTimeout(() => setShowContent(true), 100);
     }
-  }, [status, data, dispatch]);
+  }, [data, dispatch]);
 
   useEffect(() => {
-    if (infoStatus === "fulfilled") {
-      const who = info?.items?.find((item) => item.title === "who are we");
-      const vision = info?.items?.find((item) => item.title === "vision");
-      const goal = info?.items?.find((item) => item.title === "goal");
-      const hours = info?.items?.find((item) => item.title === "business hour");
-      const address = info?.items?.find((item) => item.title === "address");
-      const numbers = info?.items?.find((item) => item.title === "contact number");
+    if (info?.items) {
+      const who = info.items.find((item) => item.title === "who are we");
+      const vision = info.items.find((item) => item.title === "vision");
+      const goal = info.items.find((item) => item.title === "goal");
+      const hours = info.items.find((item) => item.title === "business hour");
+      const address = info.items.find((item) => item.title === "address");
+      const numbers = info.items.find((item) => item.title === "contact number");
 
-      dispatch(setInfo({who,vision,goal, hours, address, numbers }));
-      
-      // Store all winners/awards data
-      dispatch(setWinners2(info?.items || []));
+      dispatch(setInfo({who, vision, goal, hours, address, numbers}));
+      dispatch(setWinners2(info.items));
     }
-  }, [infoStatus, info, dispatch]);
+  }, [info, dispatch]);
 
   useEffect(() => {
-    if (statisticsStatus === "fulfilled") {
+    if (statistics) {
       dispatch(setStatistics(statistics));
     }
-  }, [statisticsStatus, statistics, dispatch]);
+  }, [statistics, dispatch]);
+
   let isPageLoading =
     isLoadingServices ||
-    !isDataFetched ||
+    !data?.items ||
     isLoadingLatestNews ||
     isLoadingInfo ||
     isLoadingsliderimgs ||

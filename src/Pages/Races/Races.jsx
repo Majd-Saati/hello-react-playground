@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import classes from "./Races.module.css";
 import {
   useGetAgeMutation,
-  useGetRacesMutation,
+  useGetRacesQuery,
   useGetRoundsMutation,
   useGetSexMutation,
   useGetWinnersMutation,
@@ -144,9 +144,9 @@ const Races = () => {
       };
     });
   // =========================================================
-  // Queres
-  const [getRaces, { data, isLoading: racesLoading, status }] =
-    useGetRacesMutation();
+  // Queries
+  const { data, isLoading: racesLoading } = useGetRacesQuery({ headers });
+  
   const [
     getSex,
     {
@@ -184,24 +184,12 @@ const Races = () => {
 
   // =========================================================
 
-  // status - Fix duplicate API call with ref
+  // Auto-populate races
   useEffect(() => {
-    let isMounted = true;
-    const fetchData = async () => {
-      if (isMounted && (!data || !racesInfo.length)) {
-        await getRaces({ headers: headers });
-      }
-    };
-    fetchData();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (status === "fulfilled") setRacesInfo(data?.items);
-    if (status === "rejected") toast.error(t("Failed to load races"));
-  }, [status]);
+    if (data?.items) {
+      setRacesInfo(data.items);
+    }
+  }, [data]);
   useEffect(() => {
     if (sexStatus === "fulfilled") setSex(sexData?.items);
     if (status === "rejected") toast.error(t("Failed to load camel sex"));

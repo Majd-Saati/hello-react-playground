@@ -8,20 +8,20 @@ export const newsSlice = createApi({
   keepUnusedDataFor: 2,
   endpoints: (builder) => ({
 
-    getlatestNews: builder.mutation({
+    getlatestNews: builder.query({
       query: ({ headers }) => ({
         url: `latest_knews`,
         headers: headers,
       }),
-      keepUnusedDataFor: 20,
+      keepUnusedDataFor: 3600, // 1 hour cache
     }),
 
-    getNews: builder.mutation({
+    getNews: builder.query({
       query: ({ headers }) => ({
         url: `knews`,
         headers: headers,
       }),
-      keepUnusedDataFor: 20,
+      keepUnusedDataFor: 3600, // 1 hour cache
     }),
 sendEmail: builder.mutation({
   query: ({ headers, body }) => ({
@@ -37,4 +37,4 @@ sendEmail: builder.mutation({
   }),
 });
 
-export const { useGetlatestNewsMutation ,useGetNewsMutation,useSendEmailMutation } = newsSlice;
+export const { useGetlatestNewsQuery, useGetNewsQuery, useSendEmailMutation } = newsSlice;
