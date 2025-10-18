@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import { Provider } from "react-redux";
@@ -9,24 +9,27 @@ import "aos/dist/aos.css";
 import "./index.css";
 import "./localization/index.jsx";
 
-// Pages
-import Home from "./Pages/Home/Home";
-import EnhancedContactUs from "./Pages/ContactUs/EnhancedContactUs.jsx";
-import Races from "./Pages/Races/Races";
-import RacesProgramme from "./Pages/RacesProgramme/RacesProgramme";
-import EnhancedNews from "./Pages/News/EnhancedNews";
-import Article from "./Pages/News/Article/Article";
-import EnhancedRegulations from "./Pages/Regulations/EnhancedRegulations";
-import SwordOfPoints from "./Pages/SwordOfPoints/SwordOfPoints";
-import NotFound from "./Pages/NotFound/NotFound";
-import TrainerSeason from "./Pages/TrainerSeason/TrainerSeason";
-import BestPhoto from "./Pages/BestPhoto/BestPhoto";
-import BestContentCreator from "./Pages/BestContentCreator/BestContentCreator";
-import BestMediaCoverage from "./Pages/BestMediaCoverage/BestMediaCoverage";
-import CamelSeason from "./Pages/CamelSeason/CamelSeason.jsx";
+// Layout components (not lazy loaded as they're needed immediately)
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
-import EnhancedAboutUs from "./Pages/AboutsUs/EnhancedAboutUs.jsx";
+import LogoSpinner from "./components/LogoSpinner/LogoSpinner";
+
+// Lazy loaded pages
+const Home = lazy(() => import("./Pages/Home/Home"));
+const EnhancedContactUs = lazy(() => import("./Pages/ContactUs/EnhancedContactUs.jsx"));
+const Races = lazy(() => import("./Pages/Races/Races"));
+const RacesProgramme = lazy(() => import("./Pages/RacesProgramme/RacesProgramme"));
+const EnhancedNews = lazy(() => import("./Pages/News/EnhancedNews"));
+const Article = lazy(() => import("./Pages/News/Article/Article"));
+const EnhancedRegulations = lazy(() => import("./Pages/Regulations/EnhancedRegulations"));
+const SwordOfPoints = lazy(() => import("./Pages/SwordOfPoints/SwordOfPoints"));
+const NotFound = lazy(() => import("./Pages/NotFound/NotFound"));
+const TrainerSeason = lazy(() => import("./Pages/TrainerSeason/TrainerSeason"));
+const BestPhoto = lazy(() => import("./Pages/BestPhoto/BestPhoto"));
+const BestContentCreator = lazy(() => import("./Pages/BestContentCreator/BestContentCreator"));
+const BestMediaCoverage = lazy(() => import("./Pages/BestMediaCoverage/BestMediaCoverage"));
+const CamelSeason = lazy(() => import("./Pages/CamelSeason/CamelSeason.jsx"));
+const EnhancedAboutUs = lazy(() => import("./Pages/AboutsUs/EnhancedAboutUs.jsx"));
 
 // Layout with <Outlet /> and scroll to top
 const MainLayout = () => {
@@ -39,7 +42,9 @@ const MainLayout = () => {
   return (
     <div>
       <Header />
-      <Outlet />
+      <Suspense fallback={<LogoSpinner />}>
+        <Outlet />
+      </Suspense>
       <Footer />
     </div>
   );
