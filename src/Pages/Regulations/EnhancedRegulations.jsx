@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FileText, Download, Shield, Users, Trophy, Gavel, Scale, BookOpen, AlertCircle, CheckCircle } from "lucide-react";
+import { FileText, Download, Shield, Users, Trophy, Gavel, Scale, BookOpen, AlertCircle, CheckCircle, List, MapPin, Calendar } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedRegulationCard from "./EnhancedRegulationCard/EnhancedRegulationCard";
 import "./EnhancedRegulations.css";
@@ -14,7 +14,6 @@ const EnhancedRegulations = () => {
   const regulationsData = [
     {
       title: t("List of participants"),
-      description: t("Complete directory of registered participants and their information"),
       downloadLink: "https://drive.google.com/file/d/183fajWsGGRvNJhW6kx9KevvnxceaoTq5/view?usp=sharing",
       icon: Users,
       color: "blue",
@@ -22,23 +21,20 @@ const EnhancedRegulations = () => {
     },
     {
       title: t("List of fields"),
-      description: t("Detailed information about competition venues and specifications"),
       downloadLink: "https://drive.google.com/file/d/1xC7SHw3pSOkPk01Kc3rbhB-rchr2hCO8/view?usp=sharing",
-      icon: Trophy,
+      icon: MapPin,
       color: "green",
       category: t("Venues")
     },
     {
       title: t("Race list"),
-      description: t("Official schedule and details of all racing events"),
       downloadLink: "https://drive.google.com/file/d/1NHGEzTFtO2QGeG9HCWTk--an-H4k0oVc/view?usp=sharing",
-      icon: Shield,
+      icon: Calendar,
       color: "purple",
       category: t("Events")
     },
     {
       title: t("Code of Discipline and Ethics (Camels)"),
-      description: t("Guidelines for ethical conduct and disciplinary procedures"),
       downloadLink: "https://drive.google.com/file/d/131tJ7jy8YC0cm236z1A2d_STjAOq83lV/view?usp=sharing",
       icon: Scale,
       color: "orange",
@@ -46,7 +42,6 @@ const EnhancedRegulations = () => {
     },
     {
       title: t("Appeal list (camels)"),
-      description: t("Procedures and forms for filing appeals and complaints"),
       downloadLink: "https://drive.google.com/file/d/1y_spX-aGJecnUO7XmEUCMNBsY4-lJRcC/view?usp=sharing",
       icon: Gavel,
       color: "red",
@@ -231,7 +226,6 @@ const EnhancedRegulations = () => {
                 >
                   <EnhancedRegulationCard
                     title={regulation.title}
-                    description={regulation.description}
                     downloadLink={regulation.downloadLink}
                     icon={regulation.icon}
                     color={regulation.color}

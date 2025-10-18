@@ -28,7 +28,6 @@ const EnhancedRegulationCard = ({
       
       <div className="card-content">
         <h3 className="card-title">{title}</h3>
-        <p className="card-description">{description}</p>
       </div>
       
       <div className="card-footer">

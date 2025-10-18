@@ -129,7 +129,8 @@ const Header = () => {
         {
           to: "/Sword-of-points",
           text: t("Sword Of Points"),
-          icon: "fa fa-trophy",
+          icon: "Swords",
+          isLucide: true,
         },
         {
           text: t("Sanam Peak"),
@@ -149,17 +150,20 @@ const Header = () => {
             {
               to: "/best-photo",
               text: t("Best Photo"),
-              icon: "fa fa-camera",
+              icon: "Camera",
+              isLucide: true,
             },
             {
               to: "/best-content-creator",
               text: t("Best Content Creator"),
-              icon: "fa fa-video",
+              icon: "Video",
+              isLucide: true,
             },
             {
               to: "/best-media-coverage",
               text: t("Best Media Coverage"),
-              icon: "fa fa-newspaper",
+              icon: "Newspaper",
+              isLucide: true,
             },
           ],
         },

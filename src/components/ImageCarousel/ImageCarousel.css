@@ -30,7 +30,13 @@
   z-index: 1;
 }
 
-/* Custom navigation button hover effects */
+/* Custom navigation button styles - center icons properly */
+.MuiIconButton-root {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
 .MuiIconButton-root:hover {
   background-color: rgba(3, 135, 57, 1) !important;
   transform: scale(1.05);
