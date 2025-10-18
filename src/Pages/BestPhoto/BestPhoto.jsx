@@ -12,7 +12,6 @@ const BestPhoto = () => {
   const { i18n } = useTranslation();
   const winnersData = useSelector(state => state.dataSlice.winners2);
   const currentLang = i18n.language;
-console.log('winnersData',winnersData);
 
   // Get specific Best Photo winners by ID
   const photoWinnersIds = [11, 18, 19];
