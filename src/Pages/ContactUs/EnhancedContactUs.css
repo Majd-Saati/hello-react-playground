@@ -103,6 +103,11 @@
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
+  align-items: stretch;
+}
+
+.contact-info-grid > * {
+  height: 100%;
 }
 
 @media (min-width: 640px) {

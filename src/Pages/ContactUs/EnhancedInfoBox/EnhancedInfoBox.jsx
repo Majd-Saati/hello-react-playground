@@ -12,7 +12,7 @@ const EnhancedInfoBox = ({ title, desc, icon: Icon, color = "blue" }) => {
   };
 
   return (
-    <div className={`enhanced-info-box color-${color}`}>
+    <div className="enhanced-info-box">
       <div className="info-icon-container">
         <div className="icon-background"></div>
         <Icon className="info-icon" size={24} />
@@ -24,8 +24,6 @@ const EnhancedInfoBox = ({ title, desc, icon: Icon, color = "blue" }) => {
           {renderDescription()}
         </div>
       </div>
-      
-      <div className="info-hover-effect"></div>
     </div>
   );
 };
