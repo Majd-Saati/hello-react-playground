@@ -5,44 +5,32 @@ import {
   useGetAgeMutation,
   useGetRacesMutation,
   useGetRoundsMutation,
-  useGetRunsMutation,
   useGetSexMutation,
   useGetWinnersMutation,
 } from "../../redux/RtkSlices/racesSlice";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import useHeaders from "../../hooks/useHeaders";
 import { useDispatch, useSelector } from "react-redux";
-import { useState } from "react";
 import Select from "react-select";
 import {
   Box,
-  Chip,
   CircularProgress,
   Grid,
   Typography,
-  useMediaQuery,
-  useTheme,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
-import { Trophy, Calendar, Users, Target, Search, Filter } from "lucide-react";
-import PortalRoundsTable from "./ResultsRoundsTable";
+import { Trophy, Calendar, Users, Target, Filter } from "lucide-react";
 import { customStyles, dataAosDuration } from "../../util/util";
 import { setPortalRounds, setWinners } from "../../redux/RtkSlices/dataSlice";
-import noData from "../../assets/images/noData.png";
 import Layout from "../../Layout/MainLayout";
 import { toast } from "react-hot-toast";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CancelIcon from "@mui/icons-material/Cancel";
 import ResultsRoundsTable from "./ResultsRoundsTable";
+import PortalRoundsTable from "./PortalRoundsTable";
 import Heading from "../../components/Heading/Heading";
-// import AOS from "aos";
-const Races = () => {
-  // AOS.init();
 
+const Races = () => {
   const dispatch = useDispatch();
-  const theme = useTheme();
-  const isLargeScreen = useMediaQuery(theme.breakpoints.up("lg"));
   const headers = useHeaders();
   const { t, i18n } = useTranslation();
   let isEn = i18n.language === "en";
@@ -53,7 +41,6 @@ const Races = () => {
   const [type, setType] = useState("");
   const [selectedAge, setSelectedAge] = useState("");
   const [selectedSex, setSelectedSex] = useState("");
-  const [selectedCat, setSelectedCategory] = useState("");
   useEffect(() => {
     dispatch(setPortalRounds([]));
   }, []);
@@ -136,12 +123,6 @@ const Races = () => {
     { label: t("Open category"), value: "O" },
     { label: t("General category"), value: "G" },
   ];
-  const RoundsOptions = sex?.map((item) => {
-    return {
-      label: item.value,
-      value: item.key,
-    };
-  });
   const sexOptions = sex?.map((item) => {
     return {
       label: item.value,
@@ -171,7 +152,6 @@ const Races = () => {
     {
       data: sexData,
       isLoading: sexLoading,
-      // error: sexError,
       status: sexStatus,
     },
   ] = useGetSexMutation();
@@ -180,7 +160,6 @@ const Races = () => {
     {
       data: ageData,
       isLoading: ageLoading,
-      // error: ageError,
       status: ageStatus,
     },
   ] = useGetAgeMutation();
@@ -189,20 +168,9 @@ const Races = () => {
     {
       data: RoundsData,
       isLoading: RoundsLoading,
-      // error: RoundsError,
       status: RoundsStatus,
     },
   ] = useGetRoundsMutation();
-
-  const [
-    getRuns,
-    {
-      data: RunsData,
-      isLoading: RunsLoading,
-      // error: RunsError,
-      status: RunsStatus,
-    },
-  ] = useGetRunsMutation();
   const { portalRounds, winners } = useSelector((state) => state.dataSlice);
 
   const [
@@ -210,7 +178,6 @@ const Races = () => {
     {
       data: winnersData,
       isLoading: winnersLoading,
-      // error: winnersError,
       status: winnersStatus,
     },
   ] = useGetWinnersMutation();
@@ -353,10 +320,9 @@ const Races = () => {
                         styles={customStyles}
                         options={typeOptions}
                         placeholder={t("Type")}
-                        onChange={(selected) => {
-                          selected.value === "G" ? setType("G") : setType("O");
-                          setType(selected.value);
-                          getSex({
+                onChange={(selected) => {
+                  setType(selected.value);
+                  getSex({
                             headers: headers,
                             selectedRaceId,
                             type: selected.value,
@@ -500,10 +466,9 @@ const Races = () => {
                 styles={customStyles}
                 options={typeOptions}
                 placeholder={t("Type")}
-                onChange={(selected) => {
-                  selected.value === "G" ? setType("G") : setType("O");
-                  setType(selected.value);
-                  getSex({
+              onChange={(selected) => {
+                setType(selected.value);
+                getSex({
                     headers: headers,
                     selectedRaceId,
                     type: selected.value,
@@ -604,12 +569,8 @@ const Races = () => {
           </Grid>
         </div>
       </div>
-      {/* <Heading
-        title={t("Races & Routes")}
-        subTitle={t("Your Comprehensive Guide to Upcoming Races and Events")}
-      /> */}
 
-      {/* Protal rounds table */}
+      {/* Portal rounds table */}
       <Box my={3}>
         <Heading
           title={t("Portal Rounds Overview")}

@@ -3,11 +3,8 @@ import classes from "./Races.module.css";
 import {
   useGetRaceMutation,
   useGetRacesMutation,
-  useGetRoundsMutation,
-  useGetRunsMutation,
-  useGetWinnersMutation,
 } from "../../redux/RtkSlices/racesSlice";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import useHeaders from "../../hooks/useHeaders";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
@@ -26,12 +23,10 @@ import { setRuns } from "../../redux/RtkSlices/dataSlice";
 import Layout from "../../Layout/MainLayout";
 import { toast } from "react-hot-toast";
 import SearchIcon from "@mui/icons-material/Search";
-import PortalRoundsTable from "../Races/PortalRoundsTable";
 import ProgrammePortalRoundsTable from "./ProgrammePortalRoundsTable";
 import Heading from "../../components/Heading/Heading";
-import { Trophy, Calendar, Users, Target, Search, Filter } from "lucide-react";
+import { Trophy, Calendar, Users, Target, Search } from "lucide-react";
 
-// import AOS from "aos";
 const RacesProgramme = () => {
   const { t, i18n } = useTranslation();
   let isEn = i18n.language === "en";
@@ -199,8 +194,6 @@ const RacesProgramme = () => {
                       options={racesOptions}
                       placeholder={t("Event")}
                       onChange={(selected) => {
-                        console.log("s", selected);
-
                         setSelectedEvent(selected);
                       }}
                     />
