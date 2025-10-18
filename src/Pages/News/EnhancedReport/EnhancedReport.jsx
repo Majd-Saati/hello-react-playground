@@ -15,6 +15,7 @@ const EnhancedReport = ({
   file_blob,
   file_mime_type,
   file_name,
+  isHorizontal = false,
 }) => {
   const { t } = useTranslation();
   
@@ -33,7 +34,7 @@ const EnhancedReport = ({
 
   return (
     <Link to={`/news/${id}`} state={{ article }} className="report-link">
-      <article className="enhanced-report">
+      <article className={`enhanced-report ${isHorizontal ? 'horizontal-layout' : ''}`}>
         <div className="report-image-container">
           <img 
             src={image || '/api/placeholder/400/250'} 

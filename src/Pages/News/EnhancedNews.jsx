@@ -107,6 +107,7 @@ const EnhancedNews = () => {
                   file_blob={article.file_blob}
                   file_mime_type={article.file_mime_type}
                   file_name={article.file_name}
+                  isHorizontal={viewMode === 'horizontal'}
                 />
               ))}
             </div>
