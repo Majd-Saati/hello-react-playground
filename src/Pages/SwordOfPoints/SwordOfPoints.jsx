@@ -3,7 +3,7 @@ import Layout from "../../Layout/MainLayout";
 import { t } from "i18next";
 import { Grid, Box, Typography, CircularProgress, useTheme, useMediaQuery } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { useGetAllSeasonsQuery, useGetSwordOfSeasonQuery } from "../../redux/RtkSlices/racesSlice";
+import { useGetAllSeasonsMutation, useGetSwordOfSeasonMutation } from "../../redux/RtkSlices/racesSlice";
 import useHeaders from "../../hooks/useHeaders";
 import toast from "react-hot-toast";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
@@ -21,7 +21,9 @@ const SwordOfPoints = () => {
   const { i18n } = useTranslation();
   const isEn = i18n.language === "en";
 
+  const [seasons, setSeasons] = useState([]);
   const [selectedSeason, setSelectedSeason] = useState(null);
+  const [swordData, setSwordData] = useState([]);
 
   const columns = useMemo(() => [
     { Header: t("Rank"), accessor: isEn ? "rank" : "rank_bl" },
@@ -30,33 +32,71 @@ const SwordOfPoints = () => {
     { Header: t("Points"), accessor: "points" },
   ], [isEn]);
 
-  // Auto-fetch seasons
-  const { data: seasonsData, isLoading: seasonsLoading } = useGetAllSeasonsQuery({ headers });
+  const [
+    getAllSeasons,
+    {
+      data: seasonsData,
+      isLoading: seasonsLoading,
+      status: seasonsStatus,
+    },
+  ] = useGetAllSeasonsMutation();
 
-  // Fetch sword data only when season is selected
-  const { data: swordResponse, isLoading: swordLoading } = useGetSwordOfSeasonQuery(
-    { headers, season_id: selectedSeason?.value },
-    { skip: !selectedSeason }
-  );
+  const [
+    getSwordOfSeason,
+    {
+      data: swordResponse,
+      isLoading: swordLoading,
+      status: swordStatus,
+    },
+  ] = useGetSwordOfSeasonMutation();
 
-  const seasons = useMemo(() => 
-    seasonsData?.items?.filter(season => season.is_enabled === "Y") || []
-  , [seasonsData]);
-
-  const swordData = useMemo(() => 
-    swordResponse?.items?.filter(item => item.is_enabled === "Y") || []
-  , [swordResponse]);
-
-  // Auto-select first season
   useEffect(() => {
-    if (seasons.length > 0 && !selectedSeason) {
-      const firstSeason = seasons[0];
-      setSelectedSeason({
-        value: firstSeason.id,
-        label: isEn ? firstSeason.name : firstSeason.name_bl
-      });
+    const fetchSeasons = async () => {
+      await getAllSeasons({ headers: headers });
+    };
+    fetchSeasons();
+  }, []);
+
+  useEffect(() => {
+    if (seasonsStatus === "fulfilled" && seasonsData?.items) {
+      const enabledSeasons = seasonsData.items.filter(season => season.is_enabled === "Y");
+      setSeasons(enabledSeasons);
+      
+      // Auto-select first season if available
+      if (enabledSeasons.length > 0 && !selectedSeason) {
+        const firstSeason = enabledSeasons[0];
+        setSelectedSeason({
+          value: firstSeason.id,
+          label: isEn ? firstSeason.name : firstSeason.name_bl
+        });
+      }
     }
-  }, [seasons, isEn, selectedSeason]);
+    if (seasonsStatus === "rejected") {
+      toast.error(t("Failed to load seasons"));
+    }
+  }, [seasonsStatus, seasonsData, isEn, selectedSeason]);
+
+  useEffect(() => {
+    if (selectedSeason) {
+      const fetchSwordData = async () => {
+        await getSwordOfSeason({ 
+          headers: headers, 
+          season_id: selectedSeason.value 
+        });
+      };
+      fetchSwordData();
+    }
+  }, [selectedSeason]);
+
+  useEffect(() => {
+    if (swordStatus === "fulfilled" && swordResponse?.items) {
+      const enabledSwordData = swordResponse.items.filter(item => item.is_enabled === "Y");
+      setSwordData(enabledSwordData);
+    }
+    if (swordStatus === "rejected") {
+      toast.error(t("Failed to load sword data"));
+    }
+  }, [swordStatus, swordResponse]);
 
   const seasonsOptions = useMemo(() => 
     seasons.map(season => ({
@@ -95,6 +135,7 @@ const SwordOfPoints = () => {
 
   const handleSeasonChange = (selectedOption) => {
     setSelectedSeason(selectedOption);
+    setSwordData([]); // Clear previous data
   };
 
   useEffect(() => {

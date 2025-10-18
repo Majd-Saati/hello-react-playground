@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
 import classes from "./Races.module.css";
 import {
-  useGetRaceQuery,
-  useGetRacesQuery,
+  useGetRaceMutation,
+  useGetRacesMutation,
 } from "../../redux/RtkSlices/racesSlice";
 import { useEffect } from "react";
 import useHeaders from "../../hooks/useHeaders";
 import { useDispatch, useSelector } from "react-redux";
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Select from "react-select";
 import {
   Box,
@@ -77,38 +77,52 @@ const RacesProgramme = () => {
   const theme = useTheme();
   const isLargeScreen = useMediaQuery(theme.breakpoints.up("lg"));
   const headers = useHeaders();
+  const [racesInfo, setRacesInfo] = useState([]);
   const [selectedEvent, setSelectedEvent] = useState(null);
 
-  // Auto-fetch races
-  const { data, isLoading: racesLoading } = useGetRacesQuery({ headers });
-  
-  // Fetch specific race only when selected
-  const { data: raceData, isLoading: raceDataLoading } = useGetRaceQuery(
-    { id: selectedEvent?.value, headers },
-    { skip: !selectedEvent }
-  );
+  // السباقات
+  const racesOptions =
+    racesInfo &&
+    racesInfo?.map((item) => {
+      return {
+        label: i18n.language === "ar" ? item.name_bl : item.name,
+        value: item.id,
+      };
+    });
 
-  const racesInfo = useMemo(() => data?.items || [], [data]);
+  // Queres
+  const [getRaces, { data, isLoading: racesLoading, status }] =
+    useGetRacesMutation();
+  const [
+    getRace,
+    { data: raceData, isLoading: raceDataLoading, status: raceDataStatus },
+  ] = useGetRaceMutation();
 
-  // Race options
-  const racesOptions = useMemo(() => 
-    racesInfo.map((item) => ({
-      label: i18n.language === "ar" ? item.name_bl : item.name,
-      value: item.id,
-    }))
-  , [racesInfo, i18n.language]);
+  // =========================================================
+
+  // staus
+  useEffect(() => {
+    const fetchData = async () => {
+      await getRaces({ headers: headers });
+    };
+    fetchData();
+  }, []);
 
   useEffect(() => {
-    if (raceData?.items) {
-      dispatch(setRuns(raceData.items));
-    }
-  }, [raceData, dispatch]);
+    if (status === "fulfilled") setRacesInfo(data?.items);
+    if (status === "rejected") toast.error(t("Failed to load races"));
+  }, [status]);
+
+  useEffect(() => {
+    if (raceDataStatus === "fulfilled") dispatch(setRuns(raceData?.items));
+    if (raceDataStatus === "rejected") toast.error(t("Failed to load Runs"));
+  }, [raceDataStatus]);
 
   useEffect(() => {
     return () => {
       dispatch(setRuns([]));
     };
-  }, [dispatch]);
+  }, []);
   useEffect(() => {
     window.scroll(0, 0)
   }, [])
@@ -214,6 +228,11 @@ const RacesProgramme = () => {
                       >
                         <SearchIcon
                           className={classes.icon}
+                          onClick={() => {
+                            if (selectedEvent?.value) {
+                              getRace({ id: selectedEvent.value });
+                            }
+                          }}
                           style={{
                             cursor: !selectedEvent?.value ? 'not-allowed' : 'pointer',
                             opacity: !selectedEvent?.value ? 0.5 : 1

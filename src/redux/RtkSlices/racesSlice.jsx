@@ -7,126 +7,126 @@ export const racesSlice = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: racesUrl }),
   keepUnusedDataFor: 2,
   endpoints: (builder) => ({
-    getRaces: builder.query({
+    getRaces: builder.mutation({
       query: ({ headers }) => ({
         url: `race/races`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getRace: builder.query({
+    getRace: builder.mutation({
       query: ({id, headers }) => ({
         url: `race/race/${id}`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getSex: builder.query({
+    getSex: builder.mutation({
       query: ({ selectedRaceId, type, headers }) => ({
         url: `race/round_camel_sex?race=${selectedRaceId}&type=${type}`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getAge: builder.query({
+    getAge: builder.mutation({
       query: ({ selectedRaceId, type, sex, headers }) => ({
         url: `/race/round_camel_age?race=${selectedRaceId}&type=${type}&sex=${sex}`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
 
-    getRounds: builder.query({
+    getRounds: builder.mutation({
       query: ({ selectedRaceId, type, sex, age, headers }) => ({
         url: `/race/portal_rounds?race=${selectedRaceId}&sex=${sex}&age=${age}&type=${type}`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
 
-    getInfo: builder.query({
+    getInfo: builder.mutation({
       query: ({ headers }) => ({
         url: `/portal/data`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getRuns: builder.query({
+    getRuns: builder.mutation({
       query: ({ id, headers }) => ({
         url: `/race/rounds?race=${id}`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getWinners: builder.query({
+    getWinners: builder.mutation({
       query: ({ id, headers }) => ({
         url: `/race/portal_winners?round=${id}`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getPoints: builder.query({
+    getPoints: builder.mutation({
       query: ({ headers }) => ({
         url: `/portal/sword_of_point`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getAllSeasons: builder.query({
+    getAllSeasons: builder.mutation({
       query: ({ headers }) => ({
         url: "/portal/all_seasons",
         method: "GET",
         headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getTrainerOfSeason: builder.query({
+    getTrainerOfSeason: builder.mutation({
       query: ({ headers, season_id }) => ({
         url: `/portal/trainer_of_season?season_id=${season_id}`,
         method: "GET",
         headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getRiderOfSeason: builder.query({
+    getRiderOfSeason: builder.mutation({
       query: ({ headers, season_id }) => ({
         url: `/portal/rider_of_a_season?season_id=${season_id}`,
         method: "GET",
         headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getSwordOfSeason: builder.query({
+    getSwordOfSeason: builder.mutation({
       query: ({ headers, season_id }) => ({
         url: `/portal/saudi_sword_of_a_season?season_id=${season_id}`,
         method: "GET",
         headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
-    getStatistics: builder.query({
+    getStatistics: builder.mutation({
       query: ({ headers }) => ({
         url: `/portal/statistics`,
         headers: headers,
       }),
-      keepUnusedDataFor: 3600,
+      keepUnusedDataFor: 20,
     }),
   }),
 });
 
 export const {
-  useGetRacesQuery,
-  useGetSexQuery,
-  useGetAgeQuery,
-  useGetRoundsQuery,
-  useGetInfoQuery,
-  useGetRunsQuery,
-  useGetWinnersQuery,
-  useGetPointsQuery,
-  useGetRaceQuery,
-  useGetAllSeasonsQuery,
-  useGetTrainerOfSeasonQuery,
-  useGetRiderOfSeasonQuery,
-  useGetSwordOfSeasonQuery,
-  useGetStatisticsQuery,
+  useGetRacesMutation,
+  useGetSexMutation,
+  useGetAgeMutation,
+  useGetRoundsMutation,
+  useGetInfoMutation,
+  useGetRunsMutation,
+  useGetWinnersMutation,
+  useGetPointsMutation,
+  useGetRaceMutation,
+  useGetAllSeasonsMutation,
+  useGetTrainerOfSeasonMutation,
+  useGetRiderOfSeasonMutation,
+  useGetSwordOfSeasonMutation,
+  useGetStatisticsMutation,
 } = racesSlice;
