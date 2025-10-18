@@ -181,6 +181,7 @@ const Races = () => {
       status: winnersStatus,
     },
   ] = useGetWinnersMutation();
+  console.log('winnersData', winnersData);
 
   // =========================================================
 
@@ -246,7 +247,7 @@ const Races = () => {
             <div className={classes.floatingIcon} style={{ animationDelay: '2s' }}>
               <Calendar size={20} />
             </div>
-            
+
             <div className={classes.floatingIcon} style={{ animationDelay: '4s' }}>
               <Users size={22} />
             </div>
@@ -257,7 +258,7 @@ const Races = () => {
               <Search size={20} />
             </div> */}
           </div>
-          
+
           <div data-aos="fade-up" data-aos-duration={dataAosDuration}>
             <div className={classes.searchHolder}>
               <div className={classes.headerHolder}>
@@ -324,9 +325,9 @@ const Races = () => {
                         placeholder={t("Type")}
                         menuPortalTarget={document.body}
                         menuPosition="fixed"
-                onChange={(selected) => {
-                  setType(selected.value);
-                  getSex({
+                        onChange={(selected) => {
+                          setType(selected.value);
+                          getSex({
                             headers: headers,
                             selectedRaceId,
                             type: selected.value,
@@ -478,9 +479,9 @@ const Races = () => {
                 placeholder={t("Type")}
                 menuPortalTarget={document.body}
                 menuPosition="fixed"
-              onChange={(selected) => {
-                setType(selected.value);
-                getSex({
+                onChange={(selected) => {
+                  setType(selected.value);
+                  getSex({
                     headers: headers,
                     selectedRaceId,
                     type: selected.value,
