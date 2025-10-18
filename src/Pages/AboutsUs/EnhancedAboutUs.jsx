@@ -46,7 +46,7 @@ const EnhancedAboutUs = () => {
       mk(250, "جوائز مالية موسمية", Banknote, "M"),
     ]
     : [
-      mk(45, "Camel racing fields", MaMappPin),
+      mk(45, "Camel racing fields", Map),
       mk(10, "Camel races held each season", Flag),
       mk(4, "Guinness World Records", Crown),
       mk(100000, "Participating camels", PawPrint),

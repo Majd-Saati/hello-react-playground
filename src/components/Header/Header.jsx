@@ -129,7 +129,7 @@ const Header = () => {
         {
           to: "/Sword-of-points",
           text: t("Sword Of Points"),
-          icon: "Swords",
+          icon: "Swordsap",
           isLucide: true,
         },
         {
