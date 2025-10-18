@@ -2,15 +2,16 @@ export const customStyles = {
   control: (provided, state) => ({
     ...provided,
     backgroundColor: "#ffffff",
-    borderColor: state.isFocused ? "#009879" : "#ddd",
-    boxShadow: state.isFocused ? "0 0 0 1px #009879" : "none",
+    borderColor: state.isFocused ? "#00c551" : "#ddd",
+    boxShadow: state.isFocused ? "0 0 0 1px #00c551" : "none",
     "&:hover": {
-      borderColor: "#009879",
+      borderColor: "#00c551",
     },
     padding: "5px",
     zIndex: 1,
     minHeight: "38px",
     opacity: 1,
+    transition: "all 0.3s ease",
   }),
   placeholder: (provided) => ({
     ...provided,
@@ -48,20 +49,18 @@ export const customStyles = {
   option: (provided, state) => ({
     ...provided,
     backgroundColor: state.isSelected
-      ? "#009879"
+      ? "#00c551"
       : state.isFocused
-      ? "#f1f1f1"
+      ? "rgba(0, 197, 81, 0.1)"
       : "#ffffff",
     color: state.isSelected ? "#ffffff" : "#333333",
-    "&:hover": {
-      backgroundColor: "#f1f1f1",
-      color: "#333333",
-    },
-    padding: "8px 12px",
+    padding: "10px 12px",
     cursor: "pointer",
     opacity: 1,
-    backdropFilter: "none",
-    WebkitBackdropFilter: "none",
+    transition: "all 0.2s ease",
+    "&:active": {
+      backgroundColor: "#00a644",
+    },
   }),
 };
 export const dataAosDuration="3000"

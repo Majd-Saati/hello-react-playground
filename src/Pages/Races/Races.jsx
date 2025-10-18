@@ -414,16 +414,22 @@ const Races = () => {
                           height="100%"
                         >
                           <SearchIcon
-                            className={classes.icon}
-                            onClick={() =>
-                              getRounds({
-                                headers: headers,
-                                selectedRaceId,
-                                type,
-                                sex: selectedSex,
-                                age: selectedAge,
-                              })
-                            }
+                            className={`${classes.icon} ${!selectedRaceId || !type || !selectedSex || !selectedAge ? classes.iconDisabled : ''}`}
+                            onClick={() => {
+                              if (selectedRaceId && type && selectedSex && selectedAge) {
+                                getRounds({
+                                  headers: headers,
+                                  selectedRaceId,
+                                  type,
+                                  sex: selectedSex,
+                                  age: selectedAge,
+                                })
+                              }
+                            }}
+                            style={{
+                              cursor: (!selectedRaceId || !type || !selectedSex || !selectedAge) ? 'not-allowed' : 'pointer',
+                              opacity: (!selectedRaceId || !type || !selectedSex || !selectedAge) ? 0.5 : 1
+                            }}
                           />
                         </Box>
                       )}
@@ -568,16 +574,22 @@ const Races = () => {
                   height="100%"
                 >
                   <SearchIcon
-                    className={classes.icon}
-                    onClick={() =>
-                      getRounds({
-                        headers: headers,
-                        selectedRaceId,
-                        type,
-                        sex: selectedSex,
-                        age: selectedAge,
-                      })
-                    }
+                    className={`${classes.icon} ${!selectedRaceId || !type || !selectedSex || !selectedAge ? classes.iconDisabled : ''}`}
+                    onClick={() => {
+                      if (selectedRaceId && type && selectedSex && selectedAge) {
+                        getRounds({
+                          headers: headers,
+                          selectedRaceId,
+                          type,
+                          sex: selectedSex,
+                          age: selectedAge,
+                        })
+                      }
+                    }}
+                    style={{
+                      cursor: (!selectedRaceId || !type || !selectedSex || !selectedAge) ? 'not-allowed' : 'pointer',
+                      opacity: (!selectedRaceId || !type || !selectedSex || !selectedAge) ? 0.5 : 1
+                    }}
                   />
                 </Box>
               )}
