@@ -69,8 +69,8 @@ const Races = () => {
       {
         Header: t("Sex"),
         accessor: isEn
-          ? "round_camel_sex_formatted"
-          : "round_camel_sex_formatted_bl",
+          ? "camel_sex_formatted"
+          : "camel_sex_formatted_bl",
       },
       {
         Header: t("Total Camel Number"),
@@ -181,7 +181,6 @@ const Races = () => {
       status: winnersStatus,
     },
   ] = useGetWinnersMutation();
-  console.log('winnersData', winnersData);
 
   // =========================================================
 
