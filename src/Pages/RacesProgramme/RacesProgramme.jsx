@@ -229,7 +229,13 @@ const RacesProgramme = () => {
                         <SearchIcon
                           className={classes.icon}
                           onClick={() => {
-                            getRace({ id: selectedEvent.value });
+                            if (selectedEvent?.value) {
+                              getRace({ id: selectedEvent.value });
+                            }
+                          }}
+                          style={{
+                            cursor: !selectedEvent?.value ? 'not-allowed' : 'pointer',
+                            opacity: !selectedEvent?.value ? 0.5 : 1
                           }}
                         />
                       </Box>
