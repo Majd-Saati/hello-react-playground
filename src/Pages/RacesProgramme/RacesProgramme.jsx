@@ -193,6 +193,8 @@ const RacesProgramme = () => {
                       styles={customStyles}
                       options={racesOptions}
                       placeholder={t("Event")}
+                      menuPortalTarget={document.body}
+                      menuPosition="fixed"
                       onChange={(selected) => {
                         setSelectedEvent(selected);
                       }}

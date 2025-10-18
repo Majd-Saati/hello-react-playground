@@ -306,6 +306,8 @@ const Races = () => {
                         styles={customStyles}
                         options={racesOptions}
                         placeholder={t("Event")}
+                        menuPortalTarget={document.body}
+                        menuPosition="fixed"
                         onChange={(selected) => {
                           setSRaceId(selected.value);
                         }}
@@ -320,6 +322,8 @@ const Races = () => {
                         styles={customStyles}
                         options={typeOptions}
                         placeholder={t("Type")}
+                        menuPortalTarget={document.body}
+                        menuPosition="fixed"
                 onChange={(selected) => {
                   setType(selected.value);
                   getSex({
@@ -343,6 +347,8 @@ const Races = () => {
                           styles={customStyles}
                           options={sexOptions}
                           placeholder={t("Sex")}
+                          menuPortalTarget={document.body}
+                          menuPosition="fixed"
                           onChange={(selected) => {
                             setSelectedSex(selected.value);
                             getAge({
@@ -368,6 +374,8 @@ const Races = () => {
                           styles={customStyles}
                           options={ageOptions}
                           placeholder={t("Age")}
+                          menuPortalTarget={document.body}
+                          menuPosition="fixed"
                           onChange={(selected) => {
                             setSelectedAge(selected.value);
                           }}
@@ -452,6 +460,8 @@ const Races = () => {
                 styles={customStyles}
                 options={racesOptions}
                 placeholder={t("Event")}
+                menuPortalTarget={document.body}
+                menuPosition="fixed"
                 onChange={(selected) => {
                   setSRaceId(selected.value);
                 }}
@@ -466,6 +476,8 @@ const Races = () => {
                 styles={customStyles}
                 options={typeOptions}
                 placeholder={t("Type")}
+                menuPortalTarget={document.body}
+                menuPosition="fixed"
               onChange={(selected) => {
                 setType(selected.value);
                 getSex({
@@ -489,6 +501,8 @@ const Races = () => {
                   styles={customStyles}
                   options={sexOptions}
                   placeholder={t("Sex")}
+                  menuPortalTarget={document.body}
+                  menuPosition="fixed"
                   onChange={(selected) => {
                     setSelectedSex(selected.value);
                     getAge({
@@ -514,6 +528,8 @@ const Races = () => {
                   styles={customStyles}
                   options={ageOptions}
                   placeholder={t("Age")}
+                  menuPortalTarget={document.body}
+                  menuPosition="fixed"
                   onChange={(selected) => {
                     setSelectedAge(selected.value);
                   }}
