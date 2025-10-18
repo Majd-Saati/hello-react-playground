@@ -33,22 +33,22 @@ import { Coins } from "lucide-react";
 const EnhancedAboutUs = () => {
   const { t, i18n } = useTranslation();
   const info = useSelector((state) => state.dataSlice.info);
-  const mk = (number, label, icon, plus = true) =>
-    ({ number, label, icon, plus });
+  const mk = (number, label, icon, suffix = "") =>
+    ({ number, label, icon, suffix });
   const stats = (i18n.language === "ar"
     ? [
       mk(45, "ميدان لسباقات الهجن", MapPin),
       mk(10, "سباقات للهجن تقام كل موسم", Calendar),
-      mk(4, "أرقام قياسية في موسوعة غينيس", Trophy), // or Medal
-      mk(100000, "مطية مشاركة", Users /* or Users */),
-      mk(250, "جوائز مالية موسمية", Coins),
+      mk(4, "أرقام قياسية في موسوعة غينيس", Trophy),
+      mk(100000, "مطية مشاركة", Users),
+      mk(250, "جوائز مالية موسمية", Coins, "M"),
     ]
     : [
       mk(45, "Camel racing fields", MapPin),
       mk(10, "Camel races held each season", Calendar),
-      mk(4, "Guinness World Records", Trophy), // or Medal
-      mk(100000, "Participating camels", Users /* or Users */),
-      mk(250, "Seasonal cash prizes", Coins),
+      mk(4, "Guinness World Records", Trophy),
+      mk(100000, "Participating camels", Users),
+      mk(250, "Seasonal cash prizes", Coins, "M"),
     ]);
 
   const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
@@ -260,7 +260,7 @@ const EnhancedAboutUs = () => {
                   </div>
                   <div className="stat-number">
                     <AnimatedCounter number={stat.number} />
-                    {stat.number > 1000 ? "+" : ""}
+                    {stat.suffix || (stat.number > 1000 ? "+" : "")}
                   </div>
                   <div className="stat-label">{stat.label}</div>
                 </motion.div>
