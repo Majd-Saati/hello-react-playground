@@ -109,9 +109,9 @@ const ResultsRoundsTable = ({ columns, data, getWinners, selectedRaceId }) => {
     });
     
     const handleNameClick = () => {
-    console.log("rows handleNameClick", rows);
-
-    getWinners({ id: rows[0]?.original?.id });
+    if (rows.length > 0 && rows[0]?.original?.id) {
+      getWinners({ id: rows[0].original.id });
+    }
   };
   return (
     <StyledTable>
@@ -145,15 +145,14 @@ const ResultsRoundsTable = ({ columns, data, getWinners, selectedRaceId }) => {
               return (
                 <tr {...row.getRowProps()}>
                   {row.cells.map((cell) => (
-                    console.log('cell',cell)
-                    // <td
-                    //   data-label={cell.column.Header}
-                    //   style={{ textAlign: "center" }}
-                    //   {...cell.getCellProps()}
-                    //   onClick={() => handleNameClick()}
-                    // >
-                    //   {cell.render("Cell")}
-                    // </td>
+                    <td
+                      data-label={cell.column.Header}
+                      style={{ textAlign: "center" }}
+                      {...cell.getCellProps()}
+                      onClick={() => handleNameClick()}
+                    >
+                      {cell.render("Cell")}
+                    </td>
                   ))}
                 </tr>
               );
