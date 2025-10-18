@@ -89,7 +89,7 @@ export const ar = {
     Regulations: "اللوائح",
     "Our Regulations": "لوائحنا",
     "Meet our Regulations": "تعرف على لوائحنا",
-    "Sword Of Points": "سيف النقاط",
+    "Sword Of Points": "سيف السعودية",
     "owner name": "المتسابق",
     "country name": "الدولة",
     points: "النقاط",
@@ -353,10 +353,12 @@ export const ar = {
     "triner_page_subtitle": "تكريم لرحلة موسم من التميز وحصد النقاط في كل ميدان ",
     "triner_page_title": "جائزة مضمر الموسم",
     "Best_Content_Creator_page_title": " أفضل صانع محتوى",
-    "best_content_creator_page_subtitle": "جائزة سنوية تكرّم المبدعين في صناعة محتوى أصيل وملهم يعكس مكانة رياضة الهجن كموروث وطني",
+    "best_content_creator_page_subtitle":"جائزة سنوية تحتفي بأفضل تغطية مبتكرة وملهمة لسباقات الهجن",
     "Best_Media_Coverage_page_title": "أفضل تغطية على منصات التواصل الاجتماعي",
     "best_Media_Coverage_page_subtitle": "جائزة سنوية تحتفي بأفضل تغطية مبتكرة وملهمة لسباقات الهجن",
     "about_page_subtitle": "",
     "about_page_title": "عن الاتحاد",
+    "Rotana sings":"روتانا ساينز",
+    "Suadi International Travel Company":"شركة السياحة الدولية السعودية"
   },
 };

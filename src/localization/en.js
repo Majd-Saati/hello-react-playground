@@ -6,7 +6,8 @@ export const en = {
     "about_page_title": "About the Camel Federation",
     "Best_Media_Coverage_page_subtitle": "An annual award celebrating the most innovative and inspiring coverage of camel racing",
     "Best_Media_Coverage_page_title": "Best social media coverage",
-    "best_content_creator_page_subtitle": "An annual award honoring creators who create authentic and inspiring content that reflects the status of camel racing as a national heritage",
+    "best_content_creator_page_subtitle": 
+    "An annual award celebrating the most innovative and inspiring coverage of camel racing",
     "Best_Content_Creator_page_title": "Best Content Creator",
     "swordofpoints_page_title": "Sword of Saudi Arabia",
     "triner_page_subtitle": "A tribute to a season of excellence and points-scoring in every field",
@@ -61,7 +62,7 @@ export const en = {
     Message: "Message",
     Subject: "Subject",
     Email: "Email Address",
-    "Sword Of Points": "Sword of Points",
+    "Sword Of Points": "Sword of Saudi Arabia",
     rank: "Rank",
     "owner name": "Owner Name",
     "country name": "Country Name",

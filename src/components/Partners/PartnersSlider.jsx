@@ -19,6 +19,8 @@ import draea_logo from '../../assets/images/Partnerships/8/draea_logo.svg';
 import riyda_logo from '../../assets/images/Partnerships/9/riyda_logo.svg';
 import edu_logo from '../../assets/images/Partnerships/10/edu_logo.svg';
 import abd_logo from '../../assets/images/Partnerships/11/abd_logo.png';
+import inter from '../../assets/images/Partnerships/13/inter.png';
+import rotana from '../../assets/images/Partnerships/12/rotana.png';
 
 
 
@@ -36,6 +38,8 @@ const partnersData = [
   { id: 9, name: t('Al Madinah Region Development Authority'), logo: riyda_logo },
   { id: 10, name: t('Minisitry of Education'), logo: edu_logo },
   { id: 11, name: t('Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority'), logo: abd_logo },
+  { id: 12, name: t('Rotana sings'), logo: rotana },
+  { id: 13, name: t('Suadi International Travel Company'), logo: inter },
 ];
   const settings = {
     dots: false,
