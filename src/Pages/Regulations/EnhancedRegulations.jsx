@@ -5,37 +5,45 @@ import { FileText, Users, Scale, Gavel, MapPin, Calendar } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedRegulationCard from "./EnhancedRegulationCard/EnhancedRegulationCard";
 import "./EnhancedRegulations.css";
+import { ListChecks, Map, Flag, ScrollText, FileWarning } from "lucide-react";
 
 const EnhancedRegulations = () => {
   const { t } = useTranslation();
 
-  const regulationsData = [
-    {
-      title: t("List of participants"),
-      downloadLink: "https://drive.google.com/file/d/183fajWsGGRvNJhW6kx9KevvnxceaoTq5/view?usp=sharing",
-      icon: Users
-    },
-    {
-      title: t("List of fields"),
-      downloadLink: "https://drive.google.com/file/d/1xC7SHw3pSOkPk01Kc3rbhB-rchr2hCO8/view?usp=sharing",
-      icon: MapPin
-    },
-    {
-      title: t("Race list"),
-      downloadLink: "https://drive.google.com/file/d/1NHGEzTFtO2QGeG9HCWTk--an-H4k0oVc/view?usp=sharing",
-      icon: Calendar
-    },
-    {
-      title: t("Code of Discipline and Ethics (Camels)"),
-      downloadLink: "https://drive.google.com/file/d/131tJ7jy8YC0cm236z1A2d_STjAOq83lV/view?usp=sharing",
-      icon: Scale
-    },
-    {
-      title: t("Appeal list (camels)"),
-      downloadLink: "https://drive.google.com/file/d/1y_spX-aGJecnUO7XmEUCMNBsY4-lJRcC/view?usp=sharing",
-      icon: Gavel
-    },
-  ];
+
+const regulationsData = [
+  {
+    title: t("List of participants"),
+    downloadLink:
+      "https://drive.google.com/file/d/183fajWsGGRvNJhW6kx9KevvnxceaoTq5/view?usp=sharing",
+    icon: ListChecks, // a checklist for a roster/list
+  },
+  {
+    title: t("List of fields"),
+    downloadLink:
+      "https://drive.google.com/file/d/1xC7SHw3pSOkPk01Kc3rbhB-rchr2hCO8/view?usp=sharing",
+    icon: Map, // map for multiple fields/venues
+  },
+  {
+    title: t("Race list"),
+    downloadLink:
+      "https://drive.google.com/file/d/1NHGEzTFtO2QGeG9HCWTk--an-H4k0oVc/view?usp=sharing",
+    icon: Flag, // race/finish flag
+  },
+  {
+    title: t("Code of Discipline and Ethics (Camels)"),
+    downloadLink:
+      "https://drive.google.com/file/d/131tJ7jy8YC0cm236z1A2d_STjAOq83lV/view?usp=sharing",
+    icon: ScrollText, // policy/document vibe
+  },
+  {
+    title: t("Appeal list (camels)"),
+    downloadLink:
+      "https://drive.google.com/file/d/1y_spX-aGJecnUO7XmEUCMNBsY4-lJRcC/view?usp=sharing",
+    icon: FileWarning, // appeal/objection document
+  },
+];
+
 
   useEffect(() => {
     window.scroll(0, 0);

@@ -84,8 +84,8 @@ const Header = () => {
 
   // Menu items data
   const menuItems = [
-    { to: "/", text: t("Home") },
-    { to: "/contact", text: t("Contact") },
+    // { to: "/", text: t("Home") },
+
     {
       to: "/races",
       text: t("Track Racing"),
@@ -120,12 +120,12 @@ const Header = () => {
         },
       ],
     },
-    { to: "/news", text: t("News") },
-    { to: "/regulations", text: t("Regulations") },
+
     {
       text: t("Season Awards"),
       dropdown: true,
-      subItems: [
+      subItems:
+       [
         {
           to: "/Sword-of-points",
           text: t("Sword Of Points"),
@@ -145,35 +145,31 @@ const Header = () => {
             {
               to: "/camel-of-the-season",
               text: t("Camel of the Season"),
-              icon: "fa fa-star",
+        icon: "fa fa-paw", // FA6: use "fa-solid fa-camel"; fallback: "fa fa-paw"
             },
-            {
-              to: "/best-photo",
-              text: t("Best Photo"),
-              icon: "Camera",
-              isLucide: true,
-            },
-            {
-              to: "/best-content-creator",
-              text: t("Best Content Creator"),
-              icon: "Video",
-              isLucide: true,
-            },
-            {
-              to: "/best-media-coverage",
-              text: t("Best Media Coverage"),
-              icon: "Newspaper",
-              isLucide: true,
-            },
+      {
+        to: "/best-photo",
+        text: t("Best Photo"),
+        icon: "fa fa-camera",
+      },
+      {
+        to: "/best-content-creator",
+        text: t("Best Content Creator"),
+        icon: "fa fa-video", // FA6 alt: "fa-solid fa-clapperboard"
+      },
+      {
+        to: "/best-media-coverage",
+        text: t("Best Media Coverage"),
+        icon: "fa fa-newspaper",
+      },
           ],
         },
       ],
     },
+    { to: "/contact", text: t("Contact") },
+    { to: "/news", text: t("News") },
+    { to: "/regulations", text: t("Regulations") },
     { to: "/about-us", text: t("About Us") },
-    {
-      to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
-      text: t("Sign In"),
-    },
     {
       text: t("Language"),
       dropdown: true,
@@ -186,13 +182,18 @@ const Header = () => {
         isLanguageItem: true
       }))
     },
+    {
+      to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
+      text: t("Sign In"),
+    },
+
   ];
 
   // Desktop menu component
   const desktopMenu = (
     <div className={classes.desktopMenu}>
-      <MegaMenu 
-        menuItems={menuItems} 
+      <MegaMenu
+        menuItems={menuItems}
         isSmallScreen={isSmallScreen}
         onLanguageChange={handleLanguageChange}
         onMenuClose={closeMobileMenu}
@@ -203,8 +204,8 @@ const Header = () => {
   // Mobile menu component
   const mobileMenu = (
     <div className={classes.mobileMenuContent}>
-      <MegaMenu 
-        menuItems={menuItems} 
+      <MegaMenu
+        menuItems={menuItems}
         isSmallScreen={isSmallScreen}
         onLanguageChange={(lang) => {
           handleLanguageChange(lang);
@@ -223,8 +224,8 @@ const Header = () => {
         </NavLink>
 
         {isSmallScreen && (
-          <IconButton 
-            className={classes.burgerMenu} 
+          <IconButton
+            className={classes.burgerMenu}
             onClick={toggleMobileMenu}
           >
             <MenuIcon />
@@ -251,9 +252,9 @@ const Header = () => {
             }
           }}
         >
-          <div 
+          <div
             className={classes.mobileLinks}
-            style={{ 
+            style={{
               width: '100%',
               height: '100%',
               display: 'flex',

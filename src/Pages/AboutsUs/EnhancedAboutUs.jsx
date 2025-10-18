@@ -3,6 +3,8 @@ import { motion, useInView } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { Target, Eye, Users, Crown, Calendar, MapPin, Trophy } from "lucide-react";
+import { Map, Flag,  PawPrint, Banknote } from "lucide-react";
+
 import Layout from "../../Layout/MainLayout";
 import EnhancedSection from "./EnhancedSection/EnhancedSection";
 import EnhancedMember from "./EnhancedMember/EnhancedMember";
@@ -37,18 +39,18 @@ const EnhancedAboutUs = () => {
     ({ number, label, icon, suffix });
   const stats = (i18n.language === "ar"
     ? [
-      mk(45, "ميدان لسباقات الهجن", MapPin),
-      mk(10, "سباقات للهجن تقام كل موسم", Calendar),
-      mk(4, "أرقام قياسية في موسوعة غينيس", Trophy),
-      mk(100000, "مطية مشاركة", Users),
-      mk(250, "جوائز مالية موسمية", Coins, "M"),
+      mk(45, "ميدان لسباقات الهجن", Map),
+      mk(10, "سباقات للهجن تقام كل موسم", Flag),
+      mk(4, "أرقام قياسية في موسوعة غينيس", Crown),
+      mk(100000, "مطية مشاركة", PawPrint),
+      mk(250, "جوائز مالية موسمية", Banknote, "M"),
     ]
     : [
-      mk(45, "Camel racing fields", MapPin),
-      mk(10, "Camel races held each season", Calendar),
-      mk(4, "Guinness World Records", Trophy),
-      mk(100000, "Participating camels", Users),
-      mk(250, "Seasonal cash prizes", Coins, "M"),
+      mk(45, "Camel racing fields", MaMappPin),
+      mk(10, "Camel races held each season", Flag),
+      mk(4, "Guinness World Records", Crown),
+      mk(100000, "Participating camels", PawPrint),
+      mk(250, "Seasonal cash prizes", Banknote, "M"),
     ]);
 
   const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
