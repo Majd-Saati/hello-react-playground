@@ -5,7 +5,7 @@ import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import Heading from "../Heading/Heading";
 import classes from "./Calendar.module.css";
-
+import dots from "../../assets/images/dots.png";
 import { dataAosDuration } from "../../util/util";
 // eslint-disable-next-line react/prop-types
 
@@ -119,6 +119,12 @@ const Calender = () => {
 
   return (
     <div className={classes.main}>
+      <div className={classes.dotsHolder}>
+        <img src={dots} alt="" />
+      </div>
+      <div className={classes.dotsHolder2}>
+        <img src={dots} alt="" />
+      </div>
       <div className="container">
         <Heading title={t("Scrf_calender_title")} subTitle={t("Scrf_calender_subtitle")} />
         <div className={classes.container}>

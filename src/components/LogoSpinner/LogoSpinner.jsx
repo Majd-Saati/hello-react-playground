@@ -14,6 +14,19 @@ const LogoSpinner = ({ isVisible = true }) => {
     }
   }, [isVisible]);
 
+  // Prevent scrolling when loading screen is visible
+  useEffect(() => {
+    if (isVisible) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isVisible]);
+
   if (!shouldRender) return null;
 
   return (
