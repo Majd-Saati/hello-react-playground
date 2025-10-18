@@ -747,6 +747,7 @@
   border-radius: 8px !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
   opacity: 1 !important;
+  overflow: hidden !important;
 }
 
 .mobileSearchContainer :global([class*="react-select__menu"]),
@@ -758,6 +759,16 @@
   border-radius: 8px !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
   opacity: 1 !important;
+  overflow: hidden !important;
+}
+
+/* Fix react-select wrapper positioning */
+.search :global([class*="react-select__menu-list"]),
+.mobileSearchContainer :global([class*="react-select__menu-list"]) {
+  background: #ffffff !important;
+  padding: 4px 0 !important;
+  max-height: 250px !important;
+  overflow-y: auto !important;
 }
 
 /* Ensure dropdown options are completely opaque */
@@ -842,9 +853,25 @@
   overflow: visible !important;
 }
 
-/* Fix react-select wrapper positioning */
-.search :global([class*="react-select__menu-list"]),
-.mobileSearchContainer :global([class*="react-select__menu-list"]) {
-  background: #ffffff !important;
-  padding: 4px 0 !important;
+/* Scrollbar styling for menu list */
+.search :global([class*="react-select__menu-list"])::-webkit-scrollbar,
+.mobileSearchContainer :global([class*="react-select__menu-list"])::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search :global([class*="react-select__menu-list"])::-webkit-scrollbar-track,
+.mobileSearchContainer :global([class*="react-select__menu-list"])::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.search :global([class*="react-select__menu-list"])::-webkit-scrollbar-thumb,
+.mobileSearchContainer :global([class*="react-select__menu-list"])::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.search :global([class*="react-select__menu-list"])::-webkit-scrollbar-thumb:hover,
+.mobileSearchContainer :global([class*="react-select__menu-list"])::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }

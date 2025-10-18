@@ -29,9 +29,8 @@ export const customStyles = {
     zIndex: 999999,
     backgroundColor: "#ffffff",
     border: "1px solid #ddd",
-    maxHeight: "250px",
-    overflowY: "auto",
     opacity: 1,
+    overflow: "hidden",
   }),
   menuPortal: (provided) => ({
     ...provided,
@@ -43,6 +42,8 @@ export const customStyles = {
     backgroundColor: "#ffffff",
     opacity: 1,
     padding: "4px 0",
+    maxHeight: "250px",
+    overflowY: "auto",
   }),
   option: (provided, state) => ({
     ...provided,
