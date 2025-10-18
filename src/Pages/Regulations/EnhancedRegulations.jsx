@@ -178,7 +178,7 @@ const EnhancedRegulations = () => {
               >
                 {t("regulation_page_subtitle")}
               </motion.p>
-              <motion.div
+              {/* <motion.div
                 className="hero-stats"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -196,7 +196,7 @@ const EnhancedRegulations = () => {
                   <AlertCircle size={20} />
                   <span>{t("Regular Updates")}</span>
                 </div>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
           </div>
         </motion.div>
