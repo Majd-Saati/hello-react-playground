@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Newspaper } from "lucide-react";
+import { Newspaper, Grid3x3, List } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedReport from "./EnhancedReport/EnhancedReport";
 import { useGetNewsMutation } from "../../redux/RtkSlices/newsSlice";
@@ -12,6 +12,7 @@ const EnhancedNews = () => {
   const headers = useHeaders();
   const { t, i18n } = useTranslation();
   const [getNews, { data, isLoading }] = useGetNewsMutation();
+  const [viewMode, setViewMode] = useState('grid');
 
   useEffect(() => {
     getNews({ headers: headers });
@@ -74,7 +75,25 @@ const EnhancedNews = () => {
         {/* News Grid */}
         <div className="container">
           <div className="news-section">
-            <div className="news-grid">
+            <div className="section-header">
+              <div className="view-mode-switcher">
+                <button
+                  className={`mode-button ${viewMode === 'grid' ? 'active' : ''}`}
+                  onClick={() => setViewMode('grid')}
+                >
+                  <Grid3x3 size={20} />
+                  <span>{t('Grid View')}</span>
+                </button>
+                <button
+                  className={`mode-button ${viewMode === 'horizontal' ? 'active' : ''}`}
+                  onClick={() => setViewMode('horizontal')}
+                >
+                  <List size={20} />
+                  <span>{t('List View')}</span>
+                </button>
+              </div>
+            </div>
+            <div className={`news-grid ${viewMode === 'horizontal' ? 'horizontal-view' : ''}`}>
               {transformedNews?.map((article) => (
                 <EnhancedReport
                   key={article.id}
