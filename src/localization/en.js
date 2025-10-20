@@ -1,5 +1,8 @@
 export const en = {
   translation: {
+    "Our_Partners_title":"Our Partners",
+    "Our_Partners_subtitle":"Partners in Preserving Heritage",
+    "about_us_sub_title":"Our commitment to leadership",
     "Scrf_calender_subtitle":"2025-2026 Racing Season",
     "Scrf_calender_title":"Scrf calender",
     "about_page_subtitle": "The Saudi Camel Racing Federation was established on February 9, 2018, under the chairmanship of Prince Fahd bin Jalawi bin Abdulaziz bin Musaed. The Saudi Camel Racing Federation's role is centered around supporting and consolidating our rich Arab heritage and elevating camel racing to international standards, in line with Saudi Vision 2030. The Federation is primarily responsible for the governance and management of camel racing, providing services to racecourses and owners, and creating an ideal environment for practicing this sport in the Kingdom",

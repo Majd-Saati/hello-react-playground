@@ -1,8 +1,12 @@
 export const ar = {
   translation: {
-    "Scrf_calender_subtitle":"موسم سباقات 2025-2026",
-    "Scrf_calender_title":"تقويم الاتحاد",
-    
+    "Our_Partners_title": "شركاؤنا",
+    "Our_Partners_subtitle": "شركاء في حفظ الموروث ",
+    "about_us_sub_title": "التزامنا بالريادة",
+
+    "Scrf_calender_subtitle": "موسم سباقات 2025-2026",
+    "Scrf_calender_title": "تقويم الاتحاد",
+
     "members_subtitle": "للدورة الانتخابية 2024-2028",
     "members_title": "أعضاء مجلس الإدارة",
     "regulation_page_subtitle": "يمكنك الاطلاع على لوائح وأنظمة سباقات الهجن في المملكة العربية السعودية",
@@ -353,12 +357,12 @@ export const ar = {
     "triner_page_subtitle": "تكريم لرحلة موسم من التميز وحصد النقاط في كل ميدان ",
     "triner_page_title": "جائزة مضمر الموسم",
     "Best_Content_Creator_page_title": " أفضل صانع محتوى",
-    "best_content_creator_page_subtitle":"جائزة سنوية تحتفي بأفضل تغطية مبتكرة وملهمة لسباقات الهجن",
+    "best_content_creator_page_subtitle": "جائزة سنوية تحتفي بأفضل تغطية مبتكرة وملهمة لسباقات الهجن",
     "Best_Media_Coverage_page_title": "أفضل تغطية على منصات التواصل الاجتماعي",
     "best_Media_Coverage_page_subtitle": "جائزة سنوية تحتفي بأفضل تغطية مبتكرة وملهمة لسباقات الهجن",
     "about_page_subtitle": "",
     "about_page_title": "عن الاتحاد",
-    "Rotana sings":"روتانا ساينز",
-    "Suadi International Travel Company":"شركة السياحة الدولية السعودية"
+    "Rotana sings": "روتانا ساينز",
+    "Suadi International Travel Company": "شركة السياحة الدولية السعودية"
   },
 };

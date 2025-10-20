@@ -115,75 +115,76 @@ const EnhancedAboutUs = () => {
       };
     });
 
-  const members = [
-    {
-      name: "صاحب السمو الأمير فهد بن جلوي بن عبد العزيز بن مساعد",
-      imgSrc: m1,
-      position: "رئيس مجلس الإدارة",
-      isChairman: true,
-    },
-    {
-      name: "الأستاذ محمد بن حماد البلوي",
-      imgSrc: m2,
-      position: "نائب رئيس مجلس الإدارة",
-      isViceChairman: true,
-    },
-    {
-      name: "صاحب السمو الأمير سلطان بن سعود بن عبدالله آل سعود",
-      imgSrc: m3,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "الأستاذ رائد بن عبدالله بن أحمد",
-      imgSrc: m4,
-      position: "عضو مجلس الإدارة (جهة حكومية)",
-    },
-    {
-      name: "الأستاذ محمد بن علي أبو ساق",
-      imgSrc: m5,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "المهندس أحمد بن صالح الخمشي",
-      imgSrc: m6,
-      position: "عضو مجلس الإدارة (جهة حكومية)",
-    },
-    {
-      name: "الأستاذ عبدالله بن محمد السدحان",
-      imgSrc: m7,
-      position: "عضو مجلس الإدارة (جهة حكومية)",
-    },
-    {
-      name: "الأستاذ عبدالله بن محمد الراجحي",
-      imgSrc: m8,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "الأستاذ إبراهيم بن عبدالله المهيدب",
-      imgSrc: m9,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "الأستاذ عايض بن رفعان القحطاني",
-      imgSrc: m10,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "الأستاذ حمد بن عوضه بن لبدان المري",
-      imgSrc: m11,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "الأستاذ محمد بن ناصر المكيرش",
-      imgSrc: m12,
-      position: "عضو مجلس الإدارة",
-    },
-    {
-      name: "الأستاذة ابتسام بنت عبدالعزيز الوهيبي",
-      imgSrc: m13,
-      position: "عضو مجلس الإدارة",
-    },
-  ];
+const members = [
+  {
+    name: i18n.language === "ar" ? "صاحب السمو الأمير فهد بن جلوي بن عبد العزيز بن مساعد" : "His Highness Prince Fahd bin Jalawi bin Abdulaziz bin Musaed",
+    imgSrc: m1,
+    position: i18n.language === "ar" ? "رئيس مجلس الإدارة" : "Chairman of the Board of Directors",
+    isChairman: true,
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ محمد بن حماد البلوي" : "Mr. Mohammed bin Hammad Al-Balawi",
+    imgSrc: m2,
+    position: i18n.language === "ar" ? "نائب رئيس مجلس الإدارة" : "Vice Chairman of the Board of Directors",
+    isViceChairman: true,
+  },
+  {
+    name: i18n.language === "ar" ? "صاحب السمو الأمير سلطان بن سعود بن عبدالله آل سعود" : "His Highness Prince Sultan bin Saud bin Abdullah Al Saud",
+    imgSrc: m3,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Member of the Board of Directors",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ رائد بن عبدالله بن أحمد" : "Mr. Raed bin Abdullah bin Ahmed",
+    imgSrc: m4,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة (جهة حكومية)" : "Board Member (Government Agency)",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ محمد بن علي أبو ساق" : "Mr. Mohammed bin Ali Abu Saq",
+    imgSrc: m5,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+  {
+    name: i18n.language === "ar" ? "المهندس أحمد بن صالح الخمشي" : "Engineer Ahmed bin Saleh Al-Khamshi",
+    imgSrc: m6,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة (جهة حكومية)" : "Board Member (Government Agency)",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ عبدالله بن محمد السدحان" : "Mr. Abdullah bin Mohammed Al-Sadhan",
+    imgSrc: m7,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة (جهة حكومية)" : "Board Member (Government Agency)",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ عبدالله بن محمد الراجحي" : "Professor Abdullah bin Mohammed Al Rajhi",
+    imgSrc: m8,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ إبراهيم بن عبدالله المهيدب" : "Mr. Ibrahim bin Abdullah Al-Muhaidib",
+    imgSrc: m9,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ عايض بن رفعان القحطاني" : "Mr. Ayed bin Rafaan Al-Qahtani",
+    imgSrc: m10,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ حمد بن عوضه بن لبدان المري" : "Mr. Hamad bin Awadha bin Labdan Al Marri",
+    imgSrc: m11,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذ محمد بن ناصر المكيرش" : "Mr. Mohammed bin Nasser Al-Mukairish",
+    imgSrc: m12,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+  {
+    name: i18n.language === "ar" ? "الأستاذة ابتسام بنت عبدالعزيز الوهيبي" : "Ms. Ibtisam bint Abdulaziz Al-Wahaibi",
+    imgSrc: m13,
+    position: i18n.language === "ar" ? "عضو مجلس الإدارة" : "Board Member",
+  },
+];
+
 
   useEffect(() => {
     window.scroll(0, 0);
@@ -228,7 +229,7 @@ const EnhancedAboutUs = () => {
             <Crown size={80} className="hero-icon" />
             <h1 className="hero-title">{t("about_us_title")}</h1>
             <p className="hero-subtitle">
-              {t("Dedicated to excellence, guided by tradition, and committed to the future of our heritage")}
+              {t("about_us_sub_title")}
             </p>
           </div>
         </div>

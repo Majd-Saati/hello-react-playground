@@ -86,9 +86,9 @@ const partnersData = [
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
-          <h2 className="section-title">{t("Our Strategic Partners")}</h2>
+          <h2 className="section-title">{t("Our_Partners_title")}</h2>
           <p className="section-subtitle">
-            {t("Building excellence through meaningful partnerships and collaboration")}
+            {t("Our_Partners_subtitle")}
           </p>
         </motion.div>
 
