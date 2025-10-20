@@ -9,7 +9,7 @@ import f4 from "../../assets/images/footerImages/f4.webp";
 import f5 from "../../assets/images/footerImages/f5.webp";
 import f6 from "../../assets/images/footerImages/f6.webp";
 import { useSelector } from "react-redux";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaXTwitter, FaYoutube, FaLinkedinIn, FaSnapchatGhost, FaInstagram } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -19,7 +19,6 @@ const Footer = () => {
   const isRTL = i18n.language === "ar";
 
   const socialLinks = [
-    // { href: "", className: styles.facebook, iconClass: "fab fa-facebook-f" },
     {
       href: "https://twitter.com/scrfsa",
       className: styles.twitter,
@@ -28,22 +27,22 @@ const Footer = () => {
     {
       href: "https://www.youtube.com/@scrfsa",
       className: styles.youtube,
-      iconClass: "fab fa-youtube",
+      iconComponent: <FaYoutube />,
     },
     {
       href: "https://www.linkedin.com/in/scrfsa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
       className: styles.linkedin,
-      iconClass: "fab fa-linkedin-in",
+      iconComponent: <FaLinkedinIn />,
     },
     {
       href: "https://www.snapchat.com/add/scrfsa",
       className: styles.snapchat,
-      iconClass: "fab fa-snapchat-ghost",
+      iconComponent: <FaSnapchatGhost />,
     },
     {
       href: "https://www.instagram.com/scrfsa/",
       className: styles.instagram,
-      iconClass: "fab fa-instagram",
+      iconComponent: <FaInstagram />,
     },
   ];
   const importantLinks = [
@@ -65,7 +64,7 @@ const Footer = () => {
             <img className={styles.logo} src={logo} alt="Logo" />
             <ul className={styles.social}>
               {socialLinks.map(
-                ({ href, className, iconClass, iconComponent }, index) => (
+                ({ href, className, iconComponent }, index) => (
                   <li key={index}>
                     <a
                       href={href}
@@ -73,11 +72,7 @@ const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {iconComponent ? (
-                        iconComponent
-                      ) : (
-                        <i className={iconClass}></i>
-                      )}
+                      {iconComponent}
                     </a>
                   </li>
                 )
