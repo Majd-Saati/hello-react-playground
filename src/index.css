@@ -52,7 +52,7 @@ h1,
 h2,
 h3,
 p {
-  font-family: "Noto Sans Arabic", sans-serif !important;
+  font-family: "Neue Helvetica Arabic", "Helvetica Neue", Arial, sans-serif !important;
 }
 
 /* Font for English */
@@ -60,8 +60,9 @@ html[lang="en"] body,
 html[lang="en"] h1,
 html[lang="en"] h2,
 html[lang="en"] h3,
-html[lang="en"] p {
-  font-family: "Montserrat", sans-serif !important;
+html[lang="en"] p,
+html[lang="en"] * {
+  font-family: "Gotham", "Montserrat", sans-serif !important;
 }
 
 /* Responsive text utilities */

@@ -43,7 +43,10 @@ const Header = () => {
   const currentLanguage = languages.find((l) => l.code === currentLanguageCode);
 
   useEffect(() => {
-    document.body.dir = currentLanguage.dir || "ltr";
+    const dir = currentLanguage.dir || "ltr";
+    document.body.dir = dir;
+    document.documentElement.lang = currentLanguage.code;
+    document.documentElement.setAttribute('lang', currentLanguage.code);
 
     const handleScroll = () => {
       if (window.scrollY > 50) {
