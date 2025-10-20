@@ -2,7 +2,6 @@
 :root {
   line-height: 1.5;
   font-weight: 400;
-  font-family: "Playwrite DE Grund", cursive;
   font-optical-sizing: auto;
   font-style: normal;
 
@@ -47,12 +46,23 @@ ul {
   list-style: none;
 }
 
+/* Default font for Arabic */
 body,
 h1,
 h2,
 h3,
 p {
-  font-family: "Playwrite DE Grund", cursive !important;
+  font-family: "Neue Helvetica Arabic", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Font for English */
+html[lang="en"] body,
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] p,
+html[lang="en"] * {
+  font-family: "Gotham", "Montserrat", sans-serif !important;
 }
 
 /* Responsive text utilities */
