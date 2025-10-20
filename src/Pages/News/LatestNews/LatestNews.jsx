@@ -86,9 +86,9 @@ const LatestNews = ({ latestNews }) => {
                         {t("Read More")}
 
                         {i18n.language === "en" ? (
-                          <i className="fas fa-long-arrow-alt-right"></i>
+                          <i className="fas fa-arrow-right-long"></i>
                         ) : (
-                          <i className="fas fa-long-arrow-alt-left"></i>
+                          <i className="fas fa-arrow-left-long"></i>
                         )}
                       </div>
                     </Link>
