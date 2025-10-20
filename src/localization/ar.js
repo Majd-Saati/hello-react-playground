@@ -359,6 +359,9 @@ export const ar = {
     "about_page_subtitle": "",
     "about_page_title": "عن الاتحاد",
     "Rotana sings":"روتانا ساينز",
-    "Suadi International Travel Company":"شركة السياحة الدولية السعودية"
+    "Suadi International Travel Company":"شركة السياحة الدولية السعودية",
+    "Download App": "تحميل التطبيق",
+    "Download on the": "حمّل من",
+    "GET IT ON": "احصل عليه من"
   },
 };

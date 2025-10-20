@@ -17,7 +17,7 @@ i18n
   .init({
     resources,
 supportedLngs: ["ar", "en"],
-    fallbackLng: "en",
+    fallbackLng: "ar",
     
     detection: {
       order: ["localStorage", "cookie", "htmlTag", "path", "subdomain"],
