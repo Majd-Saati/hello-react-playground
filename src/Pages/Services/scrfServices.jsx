@@ -40,49 +40,71 @@ const ScrfServices = ({ services }) => {
 
   const getIconClassFromUrl = (url) => {
     if (!url) {
-      console.warn("No icon URL provided");
       return "fas fa-question-circle";
     }
 
+    // If it's already a Font Awesome class string (e.g., "fas fa-home")
+    if (url.includes('fa-') && (url.includes('fas') || url.includes('far') || url.includes('fab'))) {
+      return url;
+    }
+
     try {
+      // Try to parse as URL
       const urlObj = new URL(url);
-      const iconName = urlObj.pathname.split("/").pop();
-      const style = urlObj.searchParams.get("s") || "solid";
+      const pathname = urlObj.pathname;
+      
+      // Extract icon name from various URL formats
+      let iconName = pathname.split("/").pop() || pathname.split("/").filter(Boolean).pop();
+      
+      // Remove file extensions if any
+      iconName = iconName.replace(/\.(svg|png|jpg|jpeg)$/i, '');
+      
+      // Get style parameter or default to solid
+      const style = urlObj.searchParams.get("s") || urlObj.searchParams.get("style") || "solid";
 
       let styleClass;
-      switch (style) {
+      switch (style.toLowerCase()) {
         case "solid":
+        case "s":
           styleClass = "fas";
           break;
         case "regular":
+        case "r":
           styleClass = "far";
           break;
         case "light":
+        case "l":
           styleClass = "fal";
           break;
         case "duotone":
+        case "d":
           styleClass = "fad";
           break;
         case "brands":
+        case "b":
           styleClass = "fab";
           break;
         default:
           styleClass = "fas";
       }
 
-      const iconClass = `${styleClass} fa-${iconName}`;
-      console.log("Service Icon URL:", url);
-      console.log("Generated Icon Class:", iconClass);
-      return iconClass;
+      return `${styleClass} fa-${iconName}`;
     } catch (e) {
-      console.error(`Invalid URL: ${url}`, e);
+      // If URL parsing fails, treat it as a direct icon name
+      const cleaned = url.trim();
+      
+      // Check if it's just an icon name (e.g., "home", "user")
+      if (!cleaned.includes('/') && !cleaned.includes('.')) {
+        return `fas fa-${cleaned}`;
+      }
+      
       return "fas fa-question-circle";
     }
   };
 
   const ServiceIcon = ({ iconUrl }) => {
     const iconClass = getIconClassFromUrl(iconUrl);
-    return <i className={iconClass}></i>;
+    return <i className={iconClass} style={{ fontSize: '2.5rem' }}></i>;
   };
 
   const handleToggle = () => {
