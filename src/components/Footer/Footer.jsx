@@ -86,36 +86,6 @@ const Footer = () => {
             <p className={styles.text}>
               {t("footer_site_title")}
             </p>
-            
-            <div className={styles.appDownload}>
-              <h4 className={styles.appDownloadTitle}>{t("Download App")}</h4>
-              <div className={styles.appButtons}>
-                <a 
-                  href="https://apps.apple.com/sa/app/hejn/id6743452655" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className={styles.appButton}
-                >
-                  <i className="fab fa-apple"></i>
-                  <div className={styles.appButtonText}>
-                    <span className={styles.appButtonSmall}>{t("Download on the")}</span>
-                    <span className={styles.appButtonLarge}>App Store</span>
-                  </div>
-                </a>
-                <a 
-                  href="https://play.google.com/store/apps/details?id=com.hijn.app&hl=en" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className={styles.appButton}
-                >
-                  <i className="fab fa-google-play"></i>
-                  <div className={styles.appButtonText}>
-                    <span className={styles.appButtonSmall}>{t("GET IT ON")}</span>
-                    <span className={styles.appButtonLarge}>Google Play</span>
-                  </div>
-                </a>
-              </div>
-            </div>
           </div>
           
           <div className={styles.box}>
