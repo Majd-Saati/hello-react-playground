@@ -189,10 +189,10 @@
 .links span,
 .mobileLinks span {
   text-decoration: none;
-  font-family: "BoutrosART";
+  /* font-family: "BoutrosART"; */
   font-size: 16px;
   font-weight: bold;
-  font-family: "Playwrite DE Grund", cursive !important;
+  /* font-family: "Playwrite DE Grund", cursive !important; */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
