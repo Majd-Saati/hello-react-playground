@@ -244,9 +244,6 @@ export const en = {
     "camel_page_subtitle": "A tribute to a season of excellence and points-scoring in every field",
     "members_subtitle": "For the 2024-2028 Election Cycle",
     "members_title": "Board of Directors Members ",
-    "best_photo_page_subtitle": "A lens that tells the story of heritage and creativity that documents the authenticity of the squares",
-    "Download App": "Download App",
-    "Download on the": "Download on the",
-    "GET IT ON": "GET IT ON"
+    "best_photo_page_subtitle": "A lens that tells the story of heritage and creativity that documents the authenticity of the squares"
   },
 };
