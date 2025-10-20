@@ -9,7 +9,7 @@ import f4 from "../../assets/images/footerImages/f4.webp";
 import f5 from "../../assets/images/footerImages/f5.webp";
 import f6 from "../../assets/images/footerImages/f6.webp";
 import { useSelector } from "react-redux";
-import { FaXTwitter, FaYoutube, FaLinkedinIn, FaSnapchatGhost, FaInstagram } from "react-icons/fa6";
+import { FaXTwitter, FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -37,7 +37,7 @@ const Footer = () => {
     {
       href: "https://www.snapchat.com/add/scrfsa",
       className: styles.snapchat,
-      iconComponent: <FaSnapchatGhost />,
+      iconComponent: <FaSnapchat />,
     },
     {
       href: "https://www.instagram.com/scrfsa/",
