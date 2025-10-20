@@ -1,28 +1,32 @@
 /* Header.module.css */
 .main {
   --header-height: 60px;
-  position: fixed; /* Fixed position to always stay visible */
+  position: fixed;
+  /* Fixed position to always stay visible */
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
   max-width: 100vw;
-  overflow: visible; /* Allow dropdowns to show */
-  z-index: 99999; /* Ensures the header stays on top of all content */
+  overflow: visible;
+  /* Allow dropdowns to show */
+  z-index: 99999;
+  /* Ensures the header stays on top of all content */
   background-color: #191919;
   transition: background-color 0.3s, box-shadow 0.3s;
   min-height: var(--header-height);
-  will-change: transform; /* Improves sticky performance */
+  will-change: transform;
+  /* Improves sticky performance */
 }
 
 .scrolled {
-  background-color: rgba(
-    25,
-    25,
-    25,
-    0.9
-  ); /* Slightly transparent for scroll effect */
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Stronger shadow when scrolled */
+  background-color: rgba(25,
+      25,
+      25,
+      0.9);
+  /* Slightly transparent for scroll effect */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  /* Stronger shadow when scrolled */
 }
 
 .nav {
@@ -31,7 +35,8 @@
   align-items: center;
   padding: 0.5em 1.5em;
   max-width: 100vw;
-  overflow: visible; /* Allow dropdowns to be visible */
+  overflow: visible;
+  /* Allow dropdowns to be visible */
   gap: 1rem;
 }
 
@@ -41,7 +46,8 @@
 }
 
 .logo:dir(rtl) {
-  order: 3; /* Moves logo to the right in RTL */
+  order: 3;
+  /* Moves logo to the right in RTL */
 }
 
 .links:dir(rtl) {
@@ -49,7 +55,8 @@
 }
 
 .burgerMenu:dir(rtl) {
-  order: 1; /* Keeps burger menu on the left in RTL for mobile */
+  order: 1;
+  /* Keeps burger menu on the left in RTL for mobile */
 }
 
 .logo {
@@ -72,7 +79,8 @@
   align-items: center;
   flex: 1;
   min-width: 0;
-  overflow: visible; /* Changed from hidden to allow dropdowns */
+  overflow: visible;
+  /* Changed from hidden to allow dropdowns */
 }
 
 .desktopMenu {
@@ -81,7 +89,8 @@
   gap: 1rem;
   flex: 1;
   justify-content: flex-end;
-  overflow: visible; /* Changed from hidden to allow dropdowns */
+  overflow: visible;
+  /* Changed from hidden to allow dropdowns */
   min-width: 0;
 }
 
@@ -173,14 +182,19 @@
 
 .links a {
   width: auto;
-  text-decoration: none; /* Ensure links are not underlined */
-  transition: color 0.3s, background-color 0.3s, transform 0.3s; /* Smooth transition for color, background, and transform */
+  text-decoration: none;
+  /* Ensure links are not underlined */
+  transition: color 0.3s, background-color 0.3s, transform 0.3s;
+  /* Smooth transition for color, background, and transform */
 }
 
 .navLink:hover {
-  color: var(--main-color); /* Change color on hover */
-  transform: scale(1.05); /* Slightly enlarge the link on hover */
+  color: var(--main-color);
+  /* Change color on hover */
+  transform: scale(1.05);
+  /* Slightly enlarge the link on hover */
 }
+
 .languageDropdown {
   width: 3cm;
   text-align: end;
@@ -189,10 +203,8 @@
 .links span,
 .mobileLinks span {
   text-decoration: none;
-  /* font-family: "BoutrosART"; */
   font-size: 16px;
   font-weight: bold;
-  /* font-family: "Playwrite DE Grund", cursive !important; */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -201,18 +213,22 @@
 .activeLink {
   color: var(--main-color);
 }
+
 .navLink {
   text-transform: capitalize !important;
   color: #fff !important;
 }
+
 .navLinkRacres {
   color: #000 !important;
 }
+
 .burgerMenu {
   color: #fff !important;
   padding: 8px !important;
   border-radius: 4px !important;
-  display: none; /* Hidden by default on larger screens */
+  display: none;
+  /* Hidden by default on larger screens */
 }
 
 /* Responsive adjustments for better text spacing */
@@ -220,7 +236,7 @@
   .desktopMenu {
     gap: 0.8rem;
   }
-  
+
   .links span,
   .mobileLinks span {
     font-size: 15px;
@@ -231,7 +247,7 @@
   .desktopMenu {
     gap: 0.6rem;
   }
-  
+
   .links span,
   .mobileLinks span {
     font-size: 14px;
@@ -243,7 +259,7 @@
   .desktopMenu {
     display: none;
   }
-  
+
   .nav {
     padding: 0.5em 1rem;
     min-height: 50px;
@@ -251,11 +267,11 @@
     justify-content: space-between;
     align-items: center;
   }
-  
+
   .logo img {
     height: 40px;
   }
-  
+
   .burgerMenu {
     display: flex !important;
     align-items: center;
@@ -267,7 +283,7 @@
   .nav {
     padding: 0.5em 1rem;
   }
-  
+
   .logo img {
     height: 42px;
   }
@@ -277,7 +293,7 @@
   .nav {
     padding: 0.5em 0.75rem;
   }
-  
+
   .logo img {
     height: 38px;
   }

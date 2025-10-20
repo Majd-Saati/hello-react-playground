@@ -52,13 +52,13 @@ const ScrfServices = ({ services }) => {
       // Try to parse as URL
       const urlObj = new URL(url);
       const pathname = urlObj.pathname;
-      
+
       // Extract icon name from various URL formats
       let iconName = pathname.split("/").pop() || pathname.split("/").filter(Boolean).pop();
-      
+
       // Remove file extensions if any
       iconName = iconName.replace(/\.(svg|png|jpg|jpeg)$/i, '');
-      
+
       // Get style parameter or default to solid
       const style = urlObj.searchParams.get("s") || urlObj.searchParams.get("style") || "solid";
 
@@ -92,19 +92,23 @@ const ScrfServices = ({ services }) => {
     } catch (e) {
       // If URL parsing fails, treat it as a direct icon name
       const cleaned = url.trim();
-      
+
       // Check if it's just an icon name (e.g., "home", "user")
       if (!cleaned.includes('/') && !cleaned.includes('.')) {
         return `fas fa-${cleaned}`;
       }
-      
+
       return "fas fa-question-circle";
     }
   };
 
   const ServiceIcon = ({ iconUrl }) => {
+    console.log('iconUrl', iconUrl);
+
     const iconClass = getIconClassFromUrl(iconUrl);
-    return <i className={iconClass} style={{ fontSize: '2.5rem' }}></i>;
+    console.log('iconClass', iconClass);
+
+    return <i className={iconClass}></i>;
   };
 
   const handleToggle = () => {
@@ -136,8 +140,8 @@ const ScrfServices = ({ services }) => {
                 <div className={styles.cardContent}>
                   <h3 className={styles.serviceTitle}>{service.title}</h3>
                   <p className={styles.serviceDescription}>
-                    {service.description?.length > 100 
-                      ? `${service.description.substring(0, 100)}...` 
+                    {service.description?.length > 100
+                      ? `${service.description.substring(0, 100)}...`
                       : service.description}
                   </p>
                 </div>

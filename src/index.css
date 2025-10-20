@@ -203,7 +203,7 @@ body[dir="ltr"] {
 .react-calendar {
   width: 100%;
   border: none;
-  font-family: Arial, Helvetica, sans-serif;
+  /* font-family: Arial, Helvetica, sans-serif; */
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -229,3 +229,11 @@ html {
   background: var(--main-color);
   color: white;
 }
+/* put in a global css file loaded once */
+i[class^="fa-"], i[class*=" fa-"], .fa, .fa-solid, .fa-regular, .fa-brands {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900; /* default to solid */
+  line-height: 1;
+}
+.fa-regular { font-weight: 400 !important; }
+.fa-brands  { font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important; }
