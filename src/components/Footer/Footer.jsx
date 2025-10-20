@@ -9,8 +9,9 @@ import f4 from "../../assets/images/footerImages/f4.webp";
 import f5 from "../../assets/images/footerImages/f5.webp";
 import f6 from "../../assets/images/footerImages/f6.webp";
 import { useSelector } from "react-redux";
-import { FaXTwitter, FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram, FaApple, FaGooglePlay, FaMapMarkerAlt, FaEnvelope, FaPhoneVolume, FaClock } from "react-icons/fa";
+import {  FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram, FaApple, FaGooglePlay, FaMapMarkerAlt, FaEnvelope, FaPhoneVolume, FaClock } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { FaXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
   const info = useSelector((state) => state.dataSlice.info);
@@ -55,7 +56,7 @@ const Footer = () => {
   // const importantLinks = ["Home", "News", "Contact Us", "Regulations"].map(t);
 
   const galleryImages = [f1, f2, f3, f4, f5, f6];
-  
+
   return (
     <div className={styles.footer}>
       <div className="container">
@@ -81,12 +82,12 @@ const Footer = () => {
             <p className={styles.text}>
               {t("footer_site_title")}
             </p>
-            
+
             <div className={styles.appDownload}>
               <div className={styles.appButtons}>
-                <a 
-                  href="https://apps.apple.com/sa/app/hejn/id6743452655" 
-                  target="_blank" 
+                <a
+                  href="https://apps.apple.com/sa/app/hejn/id6743452655"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className={styles.appButton}
                 >
@@ -96,9 +97,9 @@ const Footer = () => {
                     <span className={styles.appButtonLarge}>App Store</span>
                   </div>
                 </a>
-                <a 
-                  href="https://play.google.com/store/apps/details?id=com.hijn.app&hl=en" 
-                  target="_blank" 
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.hijn.app&hl=en"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className={styles.appButton}
                 >
@@ -111,7 +112,7 @@ const Footer = () => {
               </div>
             </div>
           </div>
-          
+
           <div className={styles.box}>
             <ul className={styles.links}>
               {importantLinks.map((text, index) => (
@@ -161,7 +162,7 @@ const Footer = () => {
                 Icon: FaClock,
                 text: [
                   <span key="1">
-                      {info?.hours?.value_bl}
+                    {info?.hours?.value_bl}
                   </span>,
                 ],
               },
