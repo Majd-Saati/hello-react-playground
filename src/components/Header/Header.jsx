@@ -94,12 +94,12 @@ const Header = () => {
         {
           to: "/races/results",
           text: t("Races Results"),
-          icon: "fa fa-flag-checkered",
+          icon: "FaFlagCheckered",
         },
         {
           to: "/races/programme",
           text: t("Races Programme"),
-          icon: "fa fa-calendar-alt",
+          icon: "FaCalendarAlt",
         },
       ],
     },
@@ -111,12 +111,12 @@ const Header = () => {
         {
           to: "https://scrf.sa/مسابقة-الاتحاد-السعودي-للهجن/نتائج-السباق",
           text: t("Races Results"),
-          icon: "fa fa-flag-checkered",
+          icon: "FaFlagCheckered",
         },
         {
           to: "https://scrf.sa/مسابقة-الاتحاد-السعودي-للهجن/برنامج-المسابقة",
           text: t("Races Programme"),
-          icon: "fa fa-calendar-alt",
+          icon: "FaCalendarAlt",
         },
       ],
     },
@@ -135,32 +135,32 @@ const Header = () => {
         {
           text: t("Sanam Peak"),
           dropdown: true,
-          icon: "fa fa-mountain",
+          icon: "FaMountain",
           subItems: [
             {
               to: "/trainer-of-the-season",
               text: t("Trainer of the Season"),
-              icon: "fa fa-user-tie",
+              icon: "FaUserTie",
             },
             {
               to: "/camel-of-the-season",
               text: t("Camel of the Season"),
-        icon: "fa fa-paw", // FA6: use "fa-solid fa-camel"; fallback: "fa fa-paw"
+              icon: "FaPaw",
             },
       {
         to: "/best-photo",
         text: t("Best Photo"),
-        icon: "fa fa-camera",
+        icon: "FaCamera",
       },
       {
         to: "/best-content-creator",
         text: t("Best Content Creator"),
-        icon: "fa fa-video", // FA6 alt: "fa-solid fa-clapperboard"
+        icon: "FaVideo",
       },
       {
         to: "/best-media-coverage",
         text: t("Best Media Coverage"),
-        icon: "fa fa-newspaper",
+        icon: "FaNewspaper",
       },
           ],
         },
@@ -178,7 +178,7 @@ const Header = () => {
         code: lang.code,
         text: lang.name,
         country_code: lang.country_code,
-        icon: "fa fa-language",
+        icon: "FaLanguage",
         isLanguageItem: true
       }))
     },

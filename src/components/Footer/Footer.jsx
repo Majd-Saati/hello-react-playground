@@ -9,7 +9,7 @@ import f4 from "../../assets/images/footerImages/f4.webp";
 import f5 from "../../assets/images/footerImages/f5.webp";
 import f6 from "../../assets/images/footerImages/f6.webp";
 import { useSelector } from "react-redux";
-import { FaXTwitter, FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram } from "react-icons/fa6";
+import { FaXTwitter, FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram, FaApple, FaGooglePlay, FaMapMarkerAlt, FaEnvelope, FaPhoneVolume, FaClock } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -90,7 +90,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className={styles.appButton}
                 >
-                  <i className="fab fa-apple"></i>
+                  <FaApple />
                   <div className={styles.appButtonText}>
                     <span className={styles.appButtonSmall}>{t("Download on")}</span>
                     <span className={styles.appButtonLarge}>App Store</span>
@@ -102,7 +102,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className={styles.appButton}
                 >
-                  <i className="fab fa-google-play"></i>
+                  <FaGooglePlay />
                   <div className={styles.appButtonText}>
                     <span className={styles.appButtonSmall}>{t("GET IT ON")}</span>
                     <span className={styles.appButtonLarge}>Google Play</span>
@@ -137,11 +137,11 @@ const Footer = () => {
           <div className={styles.box}>
             {[
               {
-                icon: "fas fa-map-marker-alt",
+                Icon: FaMapMarkerAlt,
                 text: isRTL ? info?.address?.value_bl : info?.address?.value,
               },
               {
-                icon: "fas fa-envelope", // Changed to email icon
+                Icon: FaEnvelope,
                 text: (
                   <>
                     <span>info@scrf.sa</span>
@@ -149,7 +149,7 @@ const Footer = () => {
                 ),
               },
               {
-                icon: "fas fa-phone-volume",
+                Icon: FaPhoneVolume,
                 text: (
                   <>
                     <span key="1">{info?.numbers?.value?.split(";")[0]}</span>
@@ -158,16 +158,16 @@ const Footer = () => {
                 ),
               },
               {
-                icon: "far fa-clock fa-fw",
+                Icon: FaClock,
                 text: [
                   <span key="1">
                       {info?.hours?.value_bl}
                   </span>,
                 ],
               },
-            ].map(({ icon, text }, index) => (
+            ].map(({ Icon, text }, index) => (
               <div key={index} className={styles.line}>
-                <i className={`${icon} fa-fw`}></i>
+                <Icon className={styles.lineIcon} />
                 <div className={styles.info}>{text}</div>
               </div>
             ))}
