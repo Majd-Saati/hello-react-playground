@@ -39,7 +39,10 @@ const ScrfServices = ({ services }) => {
   });
 
   const getIconClassFromUrl = (url) => {
-    if (!url) return "fas fa-question-circle";
+    if (!url) {
+      console.warn("No icon URL provided");
+      return "fas fa-question-circle";
+    }
 
     try {
       const urlObj = new URL(url);
@@ -67,7 +70,10 @@ const ScrfServices = ({ services }) => {
           styleClass = "fas";
       }
 
-      return `${styleClass} fa-${iconName}`;
+      const iconClass = `${styleClass} fa-${iconName}`;
+      console.log("Service Icon URL:", url);
+      console.log("Generated Icon Class:", iconClass);
+      return iconClass;
     } catch (e) {
       console.error(`Invalid URL: ${url}`, e);
       return "fas fa-question-circle";
