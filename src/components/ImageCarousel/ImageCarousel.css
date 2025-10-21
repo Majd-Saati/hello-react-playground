@@ -198,17 +198,43 @@
   box-shadow: 0 8px 25px rgba(3, 135, 57, 0.6);
 }
 
-/* Custom navigation button styles - center icons properly */
+/* Custom navigation button styles - enhanced design */
 .MuiIconButton-root {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.MuiIconButton-root::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.MuiIconButton-root:hover::before {
+  width: 100%;
+  height: 100%;
 }
 
 .MuiIconButton-root:hover {
   background-color: rgba(3, 135, 57, 1) !important;
-  transform: scale(1.05);
-  box-shadow: 0 3px 15px rgba(3, 135, 57, 0.4);
+  transform: scale(1.15) !important;
+  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.6), 0 0 30px rgba(102, 223, 152, 0.4) !important;
+  border-color: rgba(102, 223, 152, 0.8) !important;
+}
+
+.MuiIconButton-root:active {
+  transform: scale(1.05) !important;
 }
 
 /* Spinner animation for loading */

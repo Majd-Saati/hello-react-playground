@@ -111,24 +111,25 @@ function ImgCarousel({ sliderimgs }) {
       }}
       navButtonsProps={{
         style: {
-          backgroundColor: 'rgba(3, 135, 57, 0.9)',
+          backgroundColor: 'rgba(3, 135, 57, 0.85)',
           color: 'white',
           borderRadius: '50%',
-          height: '45px',
-          width: '45px',
-          border: '2px solid rgba(255, 255, 255, 0.2)',
-          backdropFilter: 'blur(5px)',
-          transition: 'all 0.2s ease',
+          height: '50px',
+          width: '50px',
+          border: '2px solid rgba(255, 255, 255, 0.3)',
+          backdropFilter: 'blur(10px)',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(3, 135, 57, 0.5)',
+          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
         },
       }}
       navButtonsWrapperProps={{
         style: {
-          top: "calc(50% - 22px)",
-          height: '45px',
+          top: "calc(50% - 25px)",
+          height: '50px',
         },
       }}
-      NextIcon={<ArrowForwardIos style={{ fontSize: 20 }} />}
-      PrevIcon={<ArrowBackIos style={{ fontSize: 20 }} />}
+      NextIcon={<ArrowForwardIos style={{ fontSize: 22, fontWeight: 'bold' }} />}
+      PrevIcon={<ArrowBackIos style={{ fontSize: 22, fontWeight: 'bold' }} />}
     >
       {items.map((item, i) => (
         <Item key={i} item={item} />
