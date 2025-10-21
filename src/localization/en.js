@@ -1,5 +1,7 @@
 export const en = {
   translation: {
+    "Explore Races": "Explore Races",
+    "Learn More": "Learn More",
     "Grid View":"Grid View",
     "List View":"List View",
     "GET_IT_ON":"GET IT ON",

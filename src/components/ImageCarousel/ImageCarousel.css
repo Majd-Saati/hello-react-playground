@@ -1,33 +1,179 @@
 /* ImageCarousel.css */
 
+.carousel-item-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .image-container {
   position: relative;
-  display: inline-block;
-  height: auto;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border-radius: 0;
 }
 
 .image-container img {
   width: 100%;
-  transition: transform 0.3s ease;
+  height: 100%;
   object-fit: cover;
+  transition: transform 8s ease-out;
 }
 
 .image-container:hover img {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
-.image-container::before {
-  content: "";
+/* Gradient overlay */
+.carousel-gradient-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(45deg, rgba(3, 135, 57, 0.3) 0%, rgba(102, 223, 152, 0.2) 100%);
-  pointer-events: none;
+  background: linear-gradient(
+    135deg, 
+    rgba(3, 135, 57, 0.85) 0%, 
+    rgba(3, 135, 57, 0.6) 35%,
+    rgba(102, 223, 152, 0.4) 65%,
+    rgba(102, 223, 152, 0.3) 100%
+  );
   z-index: 1;
+  pointer-events: none;
+}
+
+/* Content overlay */
+.carousel-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  width: 90%;
+  max-width: 900px;
+  color: #fff;
+  padding: 2rem;
+}
+
+.carousel-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  margin: 0 0 1rem 0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.carousel-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  margin: 0 0 2rem 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+/* Animated text */
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-up-delay {
+  animation: slideUp 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* CTA Buttons */
+.carousel-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.carousel-cta-primary,
+.carousel-cta-secondary {
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.carousel-cta-primary {
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  color: #038739;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.carousel-cta-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(3, 135, 57, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.carousel-cta-primary:hover::before {
+  left: 100%;
+}
+
+.carousel-cta-primary:hover {
+  background: linear-gradient(135deg, #038739 0%, #66df98 100%);
+  color: #fff;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.5);
+}
+
+.carousel-cta-secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-cta-secondary:hover {
+  background: #fff;
+  color: #038739;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
 }
 
 /* Custom navigation button styles - center icons properly */
@@ -58,11 +204,34 @@
 /* Reduce animation complexity on mobile */
 @media (max-width: 768px) {
   .image-container:hover img {
-    transform: none;
+    transform: scale(1.05);
   }
   
-  .image-container::before {
-    background: rgba(3, 135, 57, 0.2);
+  .carousel-content {
+    padding: 1rem;
+  }
+  
+  .carousel-title {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    margin-bottom: 0.75rem;
+  }
+  
+  .carousel-subtitle {
+    font-size: clamp(0.875rem, 3vw, 1.125rem);
+    margin-bottom: 1.5rem;
+  }
+  
+  .carousel-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .carousel-cta-primary,
+  .carousel-cta-secondary {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    width: 100%;
+    max-width: 280px;
   }
 }
 

@@ -1,5 +1,7 @@
 export const ar = {
   translation: {
+    "Explore Races": "استكشف السباقات",
+    "Learn More": "اعرف المزيد",
     "Grid View": "شبكة",
     "List View": "قائمة",
     "GET_IT_ON": " حمل تطبيق الاتحاد من",

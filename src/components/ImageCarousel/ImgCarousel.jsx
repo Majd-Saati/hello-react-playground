@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Carousel from "react-material-ui-carousel";
 import { Box } from "@mui/material";
 import { ArrowBackIos, ArrowForwardIos } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
 import "./ImageCarousel.css";
 import s1 from "../../assets/images/slider/s1.webp";
 import s2 from "../../assets/images/slider/s2.webp";
@@ -12,11 +13,41 @@ import s4 from "../../assets/images/slider/s4.webp";
 import s5 from "../../assets/images/slider/s5.webp";
 
 const items = [
-  { image: s1, title: "Saudi Camel Racing Excellence" },
-  { image: s2, title: "Heritage & Tradition" },
-  { image: s3, title: "Championship Events" },
-  { image: s4, title: "Professional Racing" },
-  { image: s5, title: "Cultural Legacy" },
+  { 
+    image: s1, 
+    title: "Saudi Camel Racing Excellence",
+    titleAr: "التميز في سباقات الهجن السعودية",
+    subtitle: "Preserving Heritage, Embracing Excellence",
+    subtitleAr: "حفظ التراث، احتضان التميز"
+  },
+  { 
+    image: s2, 
+    title: "Heritage & Tradition",
+    titleAr: "التراث والتقاليد",
+    subtitle: "Celebrating Our Cultural Legacy",
+    subtitleAr: "الاحتفاء بإرثنا الثقافي"
+  },
+  { 
+    image: s3, 
+    title: "Championship Events",
+    titleAr: "فعاليات البطولة",
+    subtitle: "Where Champions Are Made",
+    subtitleAr: "حيث يُصنع الأبطال"
+  },
+  { 
+    image: s4, 
+    title: "Professional Racing",
+    titleAr: "السباقات الاحترافية",
+    subtitle: "Speed, Precision, Passion",
+    subtitleAr: "السرعة والدقة والشغف"
+  },
+  { 
+    image: s5, 
+    title: "Cultural Legacy",
+    titleAr: "الإرث الثقافي",
+    subtitle: "Building Tomorrow's Traditions",
+    subtitleAr: "نبني تقاليد الغد"
+  },
 ];
 
 function ImgCarousel({ sliderimgs }) {
@@ -106,15 +137,34 @@ function ImgCarousel({ sliderimgs }) {
 }
 
 function Item(props) {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   return (
-    <Box style={{ textAlign: "center", position: "relative" }}>
+    <Box className="carousel-item-wrapper">
       <div className="image-container">
         <img
           src={props.item.image}
           alt={props.item.title || "Saudi Camel Federation Slider"}
-          style={{ maxWidth: "100%" }}
           className="img-carousel"
         />
+        <div className="carousel-gradient-overlay"></div>
+        <div className="carousel-content">
+          <h1 className="carousel-title animate-slide-up">
+            {isRTL ? props.item.titleAr : props.item.title}
+          </h1>
+          <p className="carousel-subtitle animate-slide-up-delay">
+            {isRTL ? props.item.subtitleAr : props.item.subtitle}
+          </p>
+          <div className="carousel-buttons animate-fade-in">
+            <a href="/races" className="carousel-cta-primary">
+              {t("Explore Races")}
+            </a>
+            <a href="/about-us" className="carousel-cta-secondary">
+              {t("Learn More")}
+            </a>
+          </div>
+        </div>
       </div>
     </Box>
   );
