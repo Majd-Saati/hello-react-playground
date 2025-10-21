@@ -157,7 +157,7 @@ function Item(props) {
             {isRTL ? props.item.subtitleAr : props.item.subtitle}
           </p>
           <div className="carousel-buttons animate-fade-in">
-            <a href="/races" className="carousel-cta-primary">
+            <a href="/races/programme" className="carousel-cta-primary">
               {t("Explore Races")}
             </a>
             <a href="/about-us" className="carousel-cta-secondary">

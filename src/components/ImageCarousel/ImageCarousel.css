@@ -168,15 +168,16 @@
 .carousel-cta-secondary {
   background: transparent;
   color: #fff;
-  border: 2px solid #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid #038739;
+  box-shadow: 0 4px 15px rgba(3, 135, 57, 0.3);
 }
 
 .carousel-cta-secondary:hover {
-  background: #fff;
-  color: #038739;
+  background: #038739;
+  color: #fff;
+  border-color: #038739;
   transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.5);
 }
 
 /* Custom navigation button styles - center icons properly */
@@ -234,10 +235,12 @@
   
   .carousel-cta-primary,
   .carousel-cta-secondary {
-    padding: 0.65rem 1.25rem;
-    font-size: 0.8rem;
-    width: 100%;
-    max-width: 250px;
+    padding: 0.65rem 1rem;
+    font-size: 0.75rem;
+    width: auto;
+    min-width: 140px;
+    max-width: 100%;
+    white-space: nowrap;
   }
 }
 
@@ -252,8 +255,10 @@
   
   .carousel-cta-primary,
   .carousel-cta-secondary {
-    padding: 0.75rem 1.75rem;
-    font-size: 0.9rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    width: auto;
+    min-width: 160px;
   }
 }
 
