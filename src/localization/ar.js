@@ -1,5 +1,9 @@
 export const ar = {
   translation: {
+    "Grid View": "شبكة",
+    "List View": "قائمة",
+    "GET_IT_ON": " حمل تطبيق الاتحاد من",
+    "Download_on": " حمل تطبيق الاتحاد من",
     "Our_Partners_title": "شركاؤنا",
     "Our_Partners_subtitle": "شركاء في حفظ الموروث ",
     "about_us_sub_title": "التزامنا بالريادة",

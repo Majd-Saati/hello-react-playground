@@ -1,5 +1,9 @@
 export const en = {
   translation: {
+    "Grid View":"Grid View",
+    "List View":"List View",
+    "GET_IT_ON":"GET IT ON",
+    "Download_on":"Download on",
     "Our_Partners_title":"Our Partners",
     "Our_Partners_subtitle":"Partners in Preserving Heritage",
     "about_us_sub_title":"Our commitment to leadership",

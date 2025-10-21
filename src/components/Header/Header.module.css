@@ -239,7 +239,8 @@
 
   .links span,
   .mobileLinks span {
-    font-size: 15px;
+  font-size: 16px;
+
   }
 }
 
@@ -250,7 +251,8 @@
 
   .links span,
   .mobileLinks span {
-    font-size: 14px;
+  font-size: 16px;
+
   }
 }
 

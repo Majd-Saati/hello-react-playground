@@ -93,7 +93,7 @@ const Footer = () => {
                 >
                   <FaApple />
                   <div className={styles.appButtonText}>
-                    <span className={styles.appButtonSmall}>{t("Download on")}</span>
+                    {/* <span className={styles.appButtonSmall}>{t("Download_on")}</span> */}
                     <span className={styles.appButtonLarge}>App Store</span>
                   </div>
                 </a>
@@ -105,7 +105,7 @@ const Footer = () => {
                 >
                   <FaGooglePlay />
                   <div className={styles.appButtonText}>
-                    <span className={styles.appButtonSmall}>{t("GET IT ON")}</span>
+                    {/* <span className={styles.appButtonSmall}>{t("GET_IT_ON")}</span> */}
                     <span className={styles.appButtonLarge}>Google Play</span>
                   </div>
                 </a>
