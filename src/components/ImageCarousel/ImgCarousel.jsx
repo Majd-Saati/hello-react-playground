@@ -85,12 +85,13 @@ function ImgCarousel({ sliderimgs }) {
   return (
     <Carousel
       animation="slide"
+      
       indicators={false}
       duration={800}
       navButtonsAlwaysVisible
       autoPlay={true}
       swipe={true}
-      interval={4000}
+      interval={6000}
       indicatorIconButtonProps={{
         style: {
           padding: '4px',
