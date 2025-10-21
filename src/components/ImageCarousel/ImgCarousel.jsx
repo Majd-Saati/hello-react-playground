@@ -11,38 +11,39 @@ import s2 from "../../assets/images/slider/s2.webp";
 import s3 from "../../assets/images/slider/s3.webp";
 import s4 from "../../assets/images/slider/s4.webp";
 import s5 from "../../assets/images/slider/s5.webp";
+import { Link, useNavigate } from "react-router-dom";
 
 const items = [
-  { 
-    image: s1, 
+  {
+    image: s1,
     title: "Saudi Camel Racing Excellence",
     titleAr: "التميز في سباقات الهجن السعودية",
     subtitle: "Preserving Heritage, Embracing Excellence",
     subtitleAr: "حفظ التراث، احتضان التميز"
   },
-  { 
-    image: s2, 
+  {
+    image: s2,
     title: "Heritage & Tradition",
     titleAr: "التراث والتقاليد",
     subtitle: "Celebrating Our Cultural Legacy",
     subtitleAr: "الاحتفاء بإرثنا الثقافي"
   },
-  { 
-    image: s3, 
+  {
+    image: s3,
     title: "Championship Events",
     titleAr: "فعاليات البطولة",
     subtitle: "Where Champions Are Made",
     subtitleAr: "حيث يُصنع الأبطال"
   },
-  { 
-    image: s4, 
+  {
+    image: s4,
     title: "Professional Racing",
     titleAr: "السباقات الاحترافية",
     subtitle: "Speed, Precision, Passion",
     subtitleAr: "السرعة والدقة والشغف"
   },
-  { 
-    image: s5, 
+  {
+    image: s5,
     title: "Cultural Legacy",
     titleAr: "الإرث الثقافي",
     subtitle: "Building Tomorrow's Traditions",
@@ -62,16 +63,16 @@ function ImgCarousel({ sliderimgs }) {
 
   if (!firstImageLoaded) {
     return (
-      <div style={{ 
-        height: '60vh', 
-        display: 'flex', 
-        alignItems: 'center', 
+      <div style={{
+        height: '60vh',
+        display: 'flex',
+        alignItems: 'center',
         justifyContent: 'center',
         background: 'linear-gradient(135deg, #038739 0%, #66df98 100%)',
       }}>
-        <div style={{ 
-          width: '40px', 
-          height: '40px', 
+        <div style={{
+          width: '40px',
+          height: '40px',
           border: '3px solid rgba(255,255,255,0.3)',
           borderTop: '3px solid white',
           borderRadius: '50%',
@@ -139,6 +140,7 @@ function ImgCarousel({ sliderimgs }) {
 function Item(props) {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
+  const navigate = useNavigate()
 
   return (
     <Box className="carousel-item-wrapper">
@@ -157,12 +159,12 @@ function Item(props) {
             {isRTL ? props.item.subtitleAr : props.item.subtitle}
           </p>
           <div className="carousel-buttons animate-fade-in">
-            <a href="/races/programme" className="carousel-cta-primary">
+            <Link to="/races/programme" className="carousel-cta-primary">
               {t("Explore Races")}
-            </a>
-            <a href="/about-us" className="carousel-cta-secondary">
+            </Link>
+            <Link to="/about-us" className="carousel-cta-secondary">
               {t("Learn More")}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
