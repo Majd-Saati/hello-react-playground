@@ -12,7 +12,7 @@ const BestMediaCoverage = () => {
   const { i18n } = useTranslation();
   const winnersData = useSelector(state => state.dataSlice.winners);
   const currentLang = i18n.language;
-  
+
   // Get specific Best Social Media Cover winners by ID (13, 14, 15)
   const mediaWinnersIds = [13, 14, 15];
   const mediaWinners = mediaWinnersIds.map(id =>
@@ -22,7 +22,7 @@ const BestMediaCoverage = () => {
   // Get terms and conditions by ID (21)
   const termsData = winnersData.find(item => item.id === 21);
 
-  const prizeNames = mediaWinners.map(winner => 
+  const prizeNames = mediaWinners.map(winner =>
     currentLang === 'ar' ? winner.title_bl : winner.title
   );
 
@@ -46,8 +46,8 @@ const BestMediaCoverage = () => {
   };
 
   const winners = mediaWinners.map((winner, index) => ({
-    name: winner.value || winner.value_bl ? 
-      (currentLang === 'ar' ? winner.value_bl : winner.value) : 
+    name: winner.value || winner.value_bl ?
+      (currentLang === 'ar' ? winner.value_bl : winner.value) :
       (currentLang === 'ar' ? 'سيتم الإعلان قريباً' : 'To be announced'),
     description: getDescription(index),
     picture_url: winner.picture_url,
@@ -63,7 +63,7 @@ const BestMediaCoverage = () => {
           subTitle={t("best_content_creator_page_subtitle")}
         />
       </div>
-      
+
       <AwardTabs prizeNames={prizeNames}>
         <Winners prizeNames={prizeNames} winners={winners} />
         <TermsAndConditions termsData={termsData} currentLang={currentLang} />

@@ -84,7 +84,7 @@ const Header = () => {
 
   // Menu items data
   const menuItems = [
-    // { to: "/", text: t("Home") },
+    { to: "/", text: t("Home") },
 
     {
       to: "/races",
