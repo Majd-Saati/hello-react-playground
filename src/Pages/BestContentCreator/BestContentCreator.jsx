@@ -10,7 +10,7 @@ import { useSelector } from 'react-redux';
 
 const BestContentCreator = () => {
   const { i18n } = useTranslation();
-  const winnersData = useSelector(state => state.dataSlice.winners);
+  const winnersData = useSelector(state => state.dataSlice.winners2);
   const currentLang = i18n.language;
   
   // Get specific Best Content Creator winners by ID (12, 16, 17)
