@@ -37,4 +37,4 @@ sendEmail: builder.mutation({
   }),
 });
 
-export const { useGetlatestNewsMutation ,useGetNewsMutation,useSendEmailMutation } = newsSlice;
+export const { useGetlatestNewsMutation, useGetNewsMutation, useSendEmailMutation } = newsSlice;
