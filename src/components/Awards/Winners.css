@@ -84,13 +84,15 @@
 
 .winner-image {
   flex-shrink: 0;
-  width: 120px;
-  height: 120px;
+  width: 100%;
+  max-width: 300px;
+  height: 200px;
   border-radius: 16px;
   overflow: hidden;
   position: relative;
   background: linear-gradient(135deg, var(--main-color), var(--third-color));
   padding: 3px;
+  margin: 0 auto;
 }
 
 .winner-photo {
@@ -178,7 +180,7 @@
 }
 
 .winner-name {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: 700;
   color: var(--main-color);
   margin: 0 0 var(--spacing-xs) 0;
@@ -186,6 +188,7 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+  line-height: 1.4;
 }
 
 .winner-name.pending-text {
@@ -197,10 +200,11 @@
 }
 
 .winner-achievement {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--sec-color);
   margin: 0 0 var(--spacing-xs) 0;
+  line-height: 1.5;
 }
 
 .winner-description {
@@ -276,8 +280,8 @@
   }
   
   .winner-image {
-    width: 100px;
-    height: 100px;
+    max-width: 250px;
+    height: 180px;
   }
   
   .winner-rank {
@@ -313,8 +317,8 @@
   }
   
   .winner-image {
-    width: 80px;
-    height: 80px;
+    max-width: 200px;
+    height: 150px;
   }
   
   .rank-icon {
