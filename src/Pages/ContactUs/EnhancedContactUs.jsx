@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import Map from "../../components/Map/Map";
 import EnhancedInfoBox from "./EnhancedInfoBox/EnhancedInfoBox";
@@ -57,12 +57,8 @@ const EnhancedContactUs = () => {
       <div className="enhanced-contact">
         {/* Hero Section */}
         <section className="contact-hero">
-          <div className="hero-background">
-            <div className="hero-pattern"></div>
-          </div>
-
+          <div className="hero-background"></div>
           <div className="hero-content">
-            <MessageCircle size={80} className="hero-icon" />
             <h1 className="hero-title">{t("Contact Us")}</h1>
             <p className="hero-subtitle">
               {t("If you have any complaint or suggestion, you can contact us.")}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Newspaper, Grid3x3, List } from "lucide-react";
+import { Grid3x3, List } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedReport from "./EnhancedReport/EnhancedReport";
 import { useGetNewsMutation } from "../../redux/RtkSlices/newsSlice";
@@ -62,11 +62,7 @@ const EnhancedNews = () => {
       <div className="enhanced-news">
         {/* Hero Section */}
         <div className="news-hero">
-          <div className="hero-background">
-            <div className="hero-shapes"></div>
-          </div>
           <div className="hero-content">
-            <Newspaper size={64} className="hero-icon" />
             <h1 className="hero-title">{t("Latest News & Updates")}</h1>
             <p className="hero-subtitle">{t("news_page_subtitle")}</p>
           </div>

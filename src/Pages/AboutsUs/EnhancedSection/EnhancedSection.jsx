@@ -13,7 +13,7 @@ const EnhancedSection = ({ icon: Icon, name, text, img, color = "blue", imageFir
             </div>
             <div className="title-section">
               <h3 className="section-title">{name}</h3>
-              {subtitle && <p className="section-subtitle">{subtitle}</p>}
+              {/* {subtitle && <p className="section-subtitle">{subtitle}</p>} */}
             </div>
           </div>
           <div className="section-text">

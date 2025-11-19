@@ -9,8 +9,7 @@ import "./ImageCarousel.css";
 import s1 from "../../assets/images/slider/s1.webp";
 import s2 from "../../assets/images/slider/s2.webp";
 import s3 from "../../assets/images/slider/s3.webp";
-import s4 from "../../assets/images/slider/s4.webp";
-import s5 from "../../assets/images/slider/s5.webp";
+
 import { Link, useNavigate } from "react-router-dom";
 
 const items = [
@@ -35,20 +34,7 @@ const items = [
     subtitle: "Where Champions Are Made",
     subtitleAr: "حيث يُصنع الأبطال"
   },
-  {
-    image: s4,
-    title: "Professional Racing",
-    titleAr: "السباقات الاحترافية",
-    subtitle: "Speed, Precision, Passion",
-    subtitleAr: "السرعة والدقة والشغف"
-  },
-  {
-    image: s5,
-    title: "Cultural Legacy",
-    titleAr: "الإرث الثقافي",
-    subtitle: "Building Tomorrow's Traditions",
-    subtitleAr: "نبني تقاليد الغد"
-  },
+
 ];
 
 function ImgCarousel({ sliderimgs }) {

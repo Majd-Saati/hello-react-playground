@@ -1,4 +1,5 @@
 /* Header.module.css */
+
 .main {
   --header-height: 60px;
   position: fixed;
@@ -96,6 +97,58 @@
 
 .languageSelector {
   position: relative;
+}
+
+.languageSwitcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 1rem;
+  white-space: nowrap;
+}
+
+.languageSwitcher:dir(rtl) {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+.languageOption {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.languageOption:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.activeLanguage {
+  color: #00c551;
+  font-weight: 600;
+}
+
+.languageSeparator {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+.mobileControls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobileControls:dir(rtl) {
+  margin-left: 0;
+  margin-right: auto;
 }
 
 .languageButton {

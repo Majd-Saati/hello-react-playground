@@ -15,7 +15,7 @@ import Footer from "./components/Footer/Footer";
 import LogoSpinner from "./components/LogoSpinner/LogoSpinner";
 
 // Lazy loaded pages
-const Home = lazy(() => import("./Pages/Home/Home"));
+const Home = lazy(() => import("./Pages/Home/Home.jsx"));
 const EnhancedContactUs = lazy(() => import("./Pages/ContactUs/EnhancedContactUs.jsx"));
 const Races = lazy(() => import("./Pages/Races/Races"));
 const RacesProgramme = lazy(() => import("./Pages/RacesProgramme/RacesProgramme"));

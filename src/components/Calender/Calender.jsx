@@ -119,12 +119,12 @@ const Calender = () => {
 
   return (
     <div className={classes.main}>
-      <div className={classes.dotsHolder}>
+      {/* <div className={classes.dotsHolder}>
         <img src={dots} alt="" />
       </div>
       <div className={classes.dotsHolder2}>
         <img src={dots} alt="" />
-      </div>
+      </div> */}
       <div className="container">
         <Heading title={t("Scrf_calender_title")} subTitle={t("Scrf_calender_subtitle")} />
         <div className={classes.container}>

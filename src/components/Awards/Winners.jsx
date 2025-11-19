@@ -26,7 +26,7 @@ const Winners = ({ prizeNames, winners }) => {
     <div className="winners-container">
       <div className="winners-header">
         <h2 className="winners-title">🏆 {t('Winners')}</h2>
-        <p className="winners-subtitle">{t('Congratulations to our outstanding winners!')}</p>
+        {/* <p className="winners-subtitle">{t('Congratulations to our outstanding winners!')}</p> */}
       </div>
       
       <div className="winners-grid">

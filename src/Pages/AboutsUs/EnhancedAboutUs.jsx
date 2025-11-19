@@ -222,11 +222,8 @@ const members = [
       <div className="enhanced-about-us">
         {/* Hero Section */}
         <div className="about-hero">
-          <div className="hero-background">
-            <div className="hero-pattern"></div>
-          </div>
+          <div className="hero-background"></div>
           <div className="hero-content">
-            <Crown size={80} className="hero-icon" />
             <h1 className="hero-title">{t("about_us_title")}</h1>
             <p className="hero-subtitle">
               {t("about_us_sub_title")}

@@ -171,18 +171,6 @@ const Header = () => {
     { to: "/regulations", text: t("Regulations") },
     { to: "/about-us", text: t("About Us") },
     {
-      text: t("Language"),
-      dropdown: true,
-      isLanguageMenu: true,
-      subItems: languages.map(lang => ({
-        code: lang.code,
-        text: lang.name,
-        country_code: lang.country_code,
-        icon: "FaLanguage",
-        isLanguageItem: true
-      }))
-    },
-    {
       to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
       text: t("Sign In"),
     },
@@ -216,6 +204,28 @@ const Header = () => {
     </div>
   );
 
+  const languageSwitcher = (
+    <div className={classes.languageSwitcher}>
+      <button
+        className={`${classes.languageOption} ${
+          currentLanguageCode === "en" ? classes.activeLanguage : ""
+        }`}
+        onClick={() => handleLanguageChange({ code: "en", name: "English", country_code: "gb" })}
+      >
+        English
+      </button>
+      <span className={classes.languageSeparator}>/</span>
+      <button
+        className={`${classes.languageOption} ${
+          currentLanguageCode === "ar" ? classes.activeLanguage : ""
+        }`}
+        onClick={() => handleLanguageChange({ code: "ar", name: "Arabic", country_code: "sa" })}
+      >
+        العربية
+      </button>
+    </div>
+  );
+
   return (
     <div className={`${classes.main} ${scrolled ? classes.scrolled : ""}`}>
       <div className={classes.nav}>
@@ -223,42 +233,43 @@ const Header = () => {
           <img src={logo} alt="Logo" />
         </NavLink>
 
-        {isSmallScreen && (
-          <IconButton
-            className={classes.burgerMenu}
-            onClick={toggleMobileMenu}
-          >
-            <MenuIcon />
-          </IconButton>
+        {!isSmallScreen && (
+          <>
+            <div className={classes.links}>{desktopMenu}</div>
+            {languageSwitcher}
+          </>
         )}
 
-        {!isSmallScreen && (
-          <div className={classes.links}>
-            {desktopMenu}
+        {isSmallScreen && (
+          <div className={classes.mobileControls}>
+            {languageSwitcher}
+            <IconButton className={classes.burgerMenu} onClick={toggleMobileMenu}>
+              <MenuIcon />
+            </IconButton>
           </div>
         )}
 
         <Drawer
-          anchor={currentLanguageCode === 'ar' ? 'left' : 'right'}
+          anchor={currentLanguageCode === "ar" ? "left" : "right"}
           open={isMobileMenuOpen}
           onClose={closeMobileMenu}
           className={classes.drawer}
           PaperProps={{
             style: {
-              width: '85vw !important',
-              maxWidth: '350px !important',
-              backgroundColor: '#fff',
-              padding: 0
-            }
+              width: "85vw !important",
+              maxWidth: "350px !important",
+              backgroundColor: "#fff",
+              padding: 0,
+            },
           }}
         >
           <div
             className={classes.mobileLinks}
             style={{
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column'
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
             }}
           >
             {mobileMenu}

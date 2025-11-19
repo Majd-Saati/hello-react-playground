@@ -2,12 +2,12 @@
 import styles from "./Footer.module.css";
 import { useTranslation } from "react-i18next";
 import logo from "../../assets/images/logo_new_w.png";
-import f1 from "../../assets/images/footerImages/f1.webp";
-import f2 from "../../assets/images/footerImages/f2.webp";
-import f3 from "../../assets/images/footerImages/f3.webp";
-import f4 from "../../assets/images/footerImages/f4.webp";
-import f5 from "../../assets/images/footerImages/f5.webp";
-import f6 from "../../assets/images/footerImages/f6.webp";
+import f1 from "../../assets/images/footer-gallery/f1.jpg";
+import f2 from "../../assets/images/footer-gallery/f2.JPG";
+import f3 from "../../assets/images/footer-gallery/f3.JPG";
+import f4 from "../../assets/images/footer-gallery/f4.JPG";
+import f5 from "../../assets/images/footer-gallery/f5.JPG";
+import f6 from "../../assets/images/footer-gallery/f6.JPG";
 import { useSelector } from "react-redux";
 import {  FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram, FaApple, FaGooglePlay, FaMapMarkerAlt, FaEnvelope, FaPhoneVolume, FaClock } from "react-icons/fa";
 import { Link } from "react-router-dom";

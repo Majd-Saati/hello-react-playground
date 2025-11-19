@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FileText, Users, Scale, Gavel, MapPin, Calendar } from "lucide-react";
 import Layout from "../../Layout/MainLayout";
 import EnhancedRegulationCard from "./EnhancedRegulationCard/EnhancedRegulationCard";
 import "./EnhancedRegulations.css";
@@ -58,20 +57,13 @@ const regulationsData = [
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="hero-background">
-            <div className="hero-shapes">
-              <div className="shape shape-1"></div>
-              <div className="shape shape-2"></div>
-              <div className="shape shape-3"></div>
-            </div>
-          </div>
+          <div className="hero-background" />
           <div className="hero-content">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <FileText size={64} className="hero-icon" />
               <h1 className="hero-title">{t("regulation_page_title")}</h1>
               <p className="hero-subtitle">{t("regulation_page_subtitle")}</p>
             </motion.div>

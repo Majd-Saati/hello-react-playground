@@ -427,7 +427,7 @@ export const ar = {
     "Trainer of the Season": "مضمر الموسم",
     "Best Photo": "أفضل صورة فوتوغرافية",
     "best_photo_page_subtitle": "عدسة تروي قصة الموروث وإبداع يوثق أصالة الميادين",
-    "Best Content Creator": "أفضل منشئ محتوى",
+    "Best Content Creator": "أفضل صانع محتوى",
     "Best media coverage": "أفضل تغطية إعلامية",
     "Language": "اللغة",
     "Best Media Coverage": "أفضل تغطية إعلامية",
