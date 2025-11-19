@@ -259,6 +259,7 @@ const members = [
                     <stat.icon size={28} />
                   </div>
                   <div className="stat-number">
+                    {stat.suffix === "M" ? "+" : ""}
                     <AnimatedCounter number={stat.number} />
                     {stat.suffix || (stat.number > 1000 ? "+" : "")}
                   </div>

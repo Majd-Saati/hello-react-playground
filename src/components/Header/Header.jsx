@@ -18,6 +18,12 @@ import cookies from "js-cookie";
 import { MdOutlineLanguage } from "react-icons/md";
 import ReactCountryFlag from "react-country-flag";
 import MegaMenu from "./MegaMenu";
+import icon1 from "../../assets/icons/1.svg";
+import icon2 from "../../assets/icons/2.svg";
+import icon3 from "../../assets/icons/3.svg";
+import icon4 from "../../assets/icons/4.svg";
+import icon5 from "../../assets/icons/5.svg";
+import icon7 from "../../assets/icons/7.svg";
 
 const Header = () => {
   const { t } = useTranslation();
@@ -129,8 +135,8 @@ const Header = () => {
         {
           to: "/Sword-of-points",
           text: t("Sword Of Points"),
-          icon: "Swords",
-          isLucide: true,
+          icon: icon7,
+          isSvg: true,
         },
         {
           text: t("Sanam Peak"),
@@ -140,27 +146,32 @@ const Header = () => {
             {
               to: "/trainer-of-the-season",
               text: t("Trainer of the Season"),
-              icon: "FaUserTie",
+              icon: icon4,
+              isSvg: true,
             },
             {
               to: "/camel-of-the-season",
               text: t("Camel of the Season"),
-              icon: "FaPaw",
+              icon: icon5,
+              isSvg: true,
             },
       {
         to: "/best-photo",
         text: t("Best Photo"),
-        icon: "FaCamera",
+        icon: icon3,
+        isSvg: true,
       },
       {
         to: "/best-content-creator",
         text: t("Best Content Creator"),
-        icon: "FaVideo",
+        icon: icon2,
+        isSvg: true,
       },
       {
         to: "/best-media-coverage",
         text: t("Best Media Coverage"),
-        icon: "FaNewspaper",
+        icon: icon1,
+        isSvg: true,
       },
           ],
         },
