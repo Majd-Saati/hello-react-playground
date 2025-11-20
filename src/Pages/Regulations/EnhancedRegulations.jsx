@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import Layout from "../../Layout/MainLayout";
 import EnhancedRegulationCard from "./EnhancedRegulationCard/EnhancedRegulationCard";
 import "./EnhancedRegulations.css";
-import { ListChecks, Map, Flag, ScrollText, FileWarning } from "lucide-react";
+import { ListChecks, Map, Flag, ScrollText, AlertCircle } from "lucide-react";
 
 const EnhancedRegulations = () => {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ const regulationsData = [
     title: t("Appeal list (camels)"),
     downloadLink:
       "https://drive.google.com/file/d/1y_spX-aGJecnUO7XmEUCMNBsY4-lJRcC/view?usp=sharing",
-    icon: FileWarning, // appeal/objection document
+    icon: AlertCircle, // appeal/objection document
   },
 ];
 
