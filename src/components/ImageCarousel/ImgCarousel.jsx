@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Carousel from "react-material-ui-carousel";
 import { Box } from "@mui/material";
 import { ArrowBackIos, ArrowForwardIos } from "@mui/icons-material";
@@ -12,7 +12,7 @@ import s3 from "../../assets/images/slider/s3.webp";
 
 import { Link, useNavigate } from "react-router-dom";
 
-const items = [
+export const heroSliderItems = [
   {
     image: s1,
     title: "World Camelids Sport",
@@ -34,44 +34,26 @@ const items = [
     subtitle: "Where Champions Are Made",
     subtitleAr: "حيث يُصنع الأبطال"
   },
-
 ];
 
+/** Preload hero images so the page loader can wait once. */
+export const preloadHeroImages = () =>
+  Promise.all(
+    heroSliderItems.map(
+      (item) =>
+        new Promise((resolve) => {
+          const img = new Image();
+          img.onload = resolve;
+          img.onerror = resolve;
+          img.src = item.image;
+        })
+    )
+  );
+
 function ImgCarousel({ sliderimgs }) {
-  const [firstImageLoaded, setFirstImageLoaded] = useState(false);
-
-  useEffect(() => {
-    // Only preload the first image for instant display
-    const firstImg = new Image();
-    firstImg.onload = () => setFirstImageLoaded(true);
-    firstImg.src = items[0].image;
-  }, []);
-
-  if (!firstImageLoaded) {
-    return (
-      <div style={{
-        height: '60vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#4A1D35',
-      }}>
-        <div style={{
-          width: '40px',
-          height: '40px',
-          border: '3px solid rgba(255,255,255,0.3)',
-          borderTop: '3px solid white',
-          borderRadius: '50%',
-          animation: 'spin 1s linear infinite'
-        }}></div>
-      </div>
-    );
-  }
-
   return (
     <Carousel
       animation="slide"
-      
       indicators={false}
       duration={800}
       navButtonsAlwaysVisible
@@ -116,7 +98,7 @@ function ImgCarousel({ sliderimgs }) {
       NextIcon={<ArrowForwardIos style={{ fontSize: 22, fontWeight: 'bold' }} />}
       PrevIcon={<ArrowBackIos style={{ fontSize: 22, fontWeight: 'bold' }} />}
     >
-      {items.map((item, i) => (
+      {heroSliderItems.map((item, i) => (
         <Item key={i} item={item} />
       ))}
     </Carousel>

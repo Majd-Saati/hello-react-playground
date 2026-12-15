@@ -50,31 +50,38 @@ const MainLayout = () => {
   );
 };
 
+const routerBasename =
+  import.meta.env.BASE_URL === "/"
+    ? "/"
+    : import.meta.env.BASE_URL.replace(/\/$/, "");
+
 // Router configuration
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <MainLayout />,
-    children: [
-      { index: true, element: <Home /> },
-      { path: "contact", element: <EnhancedContactUs /> },
-      { path: "races/results", element: <Races /> },
-      { path: "races/programme", element: <RacesProgramme /> },
-      { path: "news", element: <EnhancedNews /> },
-      { path: "news/:articleId", element: <Article /> },
-      { path: "regulations", element: <EnhancedRegulations /> },
-      { path: "Sword-of-points", element: <SwordOfPoints /> },
-      { path: "about-us", element: <EnhancedAboutUs /> },
-      { path: "trainer-of-the-season", element: <TrainerSeason /> },
-      { path: "camel-of-the-season", element: <CamelSeason /> },
-      
-      { path: "best-photo", element: <BestPhoto /> },
-      { path: "best-content-creator", element: <BestContentCreator /> },
-      { path: "best-media-coverage", element: <BestMediaCoverage /> },
-      { path: "*", element: <NotFound /> },
-    ],
-  },
-]);
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <MainLayout />,
+      children: [
+        { index: true, element: <Home /> },
+        { path: "contact", element: <EnhancedContactUs /> },
+        { path: "races/results", element: <Races /> },
+        { path: "races/programme", element: <RacesProgramme /> },
+        { path: "news", element: <EnhancedNews /> },
+        { path: "news/:articleId", element: <Article /> },
+        { path: "regulations", element: <EnhancedRegulations /> },
+        { path: "Sword-of-points", element: <SwordOfPoints /> },
+        { path: "about-us", element: <EnhancedAboutUs /> },
+        { path: "trainer-of-the-season", element: <TrainerSeason /> },
+        { path: "camel-of-the-season", element: <CamelSeason /> },
+        { path: "best-photo", element: <BestPhoto /> },
+        { path: "best-content-creator", element: <BestContentCreator /> },
+        { path: "best-media-coverage", element: <BestMediaCoverage /> },
+        { path: "*", element: <NotFound /> },
+      ],
+    },
+  ],
+  { basename: routerBasename }
+);
 
 // Initialize AOS
 AOS.init({ once: true });

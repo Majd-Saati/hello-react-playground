@@ -8,7 +8,9 @@ import AboutUs from "../../components/AboutUs/AboutUs";
 import LatestNews from "../News/LatestNews/LatestNews";
 import { useGetlatestNewsMutation } from "../../redux/RtkSlices/newsSlice";
 import ScrfServices from "../Services/scrfServices";
-import ImgCarousel from "../../components/ImageCarousel/ImgCarousel";
+import ImgCarousel, {
+  preloadHeroImages,
+} from "../../components/ImageCarousel/ImgCarousel";
 import { useDispatch, useSelector } from "react-redux";
 import Calender from "../../components/Calender/Calender";
 import LogoSpinner from "../../components/LogoSpinner/LogoSpinner";
@@ -20,6 +22,7 @@ const Home = () => {
   const headers = useHeaders();
   const dispatch = useDispatch();
   const [isDataFetched, setIsDataFetched] = useState(false);
+  const [isHeroReady, setIsHeroReady] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const hasFetchedData = useRef(false);
 
@@ -40,11 +43,14 @@ const Home = () => {
     
     const fetchData = async () => {
       hasFetchedData.current = true;
-      await getServices({ headers });
-      await getlatestNews({ headers });
-      await getInfo({ headers });
-      await getImages({ headers });
-      await getStatistics({ headers });
+      await Promise.all([
+        getServices({ headers }),
+        getlatestNews({ headers }),
+        getInfo({ headers }),
+        getImages({ headers }),
+        getStatistics({ headers }),
+        preloadHeroImages().then(() => setIsHeroReady(true)),
+      ]);
     };
     fetchData();
   }, []); // Empty dependency array to run only once on mount
@@ -53,8 +59,6 @@ const Home = () => {
     if (status === "fulfilled") {
       dispatch(setServices(data?.items));
       setIsDataFetched(true);
-      // Add small delay to prevent flash
-      setTimeout(() => setShowContent(true), 100);
     }
   }, [status, data, dispatch]);
 
@@ -79,17 +83,29 @@ const Home = () => {
       dispatch(setStatistics(statistics));
     }
   }, [statisticsStatus, statistics, dispatch]);
-  let isPageLoading =
+
+  const isPageLoading =
     isLoadingServices ||
     !isDataFetched ||
+    !isHeroReady ||
     isLoadingLatestNews ||
     isLoadingInfo ||
     isLoadingsliderimgs ||
     isLoadingStatistics;
 
+  useEffect(() => {
+    if (isPageLoading) {
+      setShowContent(false);
+      return undefined;
+    }
+
+    const timer = setTimeout(() => setShowContent(true), 80);
+    return () => clearTimeout(timer);
+  }, [isPageLoading]);
+
   return (
     <>
-      <LogoSpinner isVisible={isPageLoading} />
+      <LogoSpinner isVisible={isPageLoading || !showContent} />
       {!isPageLoading && showContent && (
         <Layout info={info}>
           <ImgCarousel sliderimgs={sliderimgs} />
