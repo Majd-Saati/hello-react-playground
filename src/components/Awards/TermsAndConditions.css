@@ -14,7 +14,7 @@
   justify-content: center;
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   border-radius: 50%;
   color: white;
   margin-bottom: var(--spacing-md);
@@ -40,7 +40,7 @@
 
 .terms-title {
   font-size: var(--text-3xl);
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -74,7 +74,7 @@
   background: white;
   padding: var(--spacing-lg);
   border-radius: 16px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
   transition: all var(--main-transition);
   position: relative;
   overflow: hidden;
@@ -86,7 +86,7 @@
   inset: 0;
   border-radius: 16px;
   padding: 1px;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: xor;
   -webkit-mask-composite: xor;
@@ -100,7 +100,7 @@
 
 .term-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(3, 135, 57, 0.15);
+  box-shadow: 0 20px 40px rgba(197, 143, 57, 0.15);
 }
 
 .term-header {
@@ -116,7 +116,7 @@
   justify-content: center;
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   border-radius: 12px;
   color: white;
   flex-shrink: 0;
@@ -155,10 +155,10 @@
 }
 
 .additional-terms {
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  background: linear-gradient(135deg, rgba(197, 143, 57, 0.05), rgba(212, 168, 100, 0.05));
   padding: var(--spacing-xl);
   border-radius: 20px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
 }
 
 .additional-title {
@@ -187,7 +187,7 @@
   background: white;
   padding: var(--spacing-lg);
   border-radius: 16px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
   text-align: center;
 }
 
@@ -206,10 +206,10 @@
 }
 
 .api-terms-content {
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  background: linear-gradient(135deg, rgba(197, 143, 57, 0.05), rgba(212, 168, 100, 0.05));
   padding: var(--spacing-xl);
   border-radius: 20px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
 }
 
 .terms-text {

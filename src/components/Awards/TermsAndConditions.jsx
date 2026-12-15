@@ -61,7 +61,7 @@ const TermsAndConditions = ({ termsData, currentLang }) => {
           <h3 className="additional-title">{t('Additional Information')}</h3>
           <div className="additional-content">
             <p>
-              {t('By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.')}
+              {t('By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The World Camelids Sport reserves the right to modify these terms at any time without prior notice.')}
             </p>
             <p>
               {t('For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.')}
@@ -72,7 +72,7 @@ const TermsAndConditions = ({ termsData, currentLang }) => {
         <div className="contact-section">
           <div className="contact-info">
             <h4>{t('Contact Information')}</h4>
-            <p>{t('Saudi Camel Racing Federation')}</p>
+            <p>{t('World Camelids Sport')}</p>
             <p>Email: info@scrf.sa</p>
             <p>Phone:966554025050+</p>
           </div>

@@ -62,7 +62,7 @@
 
 .enhanced-report:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(3, 135, 57, 0.15);
+  box-shadow: 0 20px 40px rgba(197, 143, 57, 0.15);
 }
 
 .enhanced-report:hover .report-hover-effect {
@@ -83,7 +83,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05) 0%, rgba(102, 223, 152, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(197, 143, 57, 0.05) 0%, rgba(212, 168, 100, 0.05) 100%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -118,7 +118,7 @@
 }
 
 .news-badge {
-  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  background: var(--main-color);
   color: white;
   padding: 6px 12px;
   border-radius: 20px;
@@ -126,7 +126,7 @@
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(3, 135, 57, 0.3);
+  box-shadow: 0 2px 8px rgba(197, 143, 57, 0.3);
 }
 
 .report-content {

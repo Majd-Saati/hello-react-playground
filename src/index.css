@@ -4,14 +4,22 @@
   font-optical-sizing: auto;
   font-style: normal;
 
-  --main-color: #038739;
-  --sec-color: #4b4c4d;
-  --third-color: #66df98ec;
-  --main-transition: 0.3s;
-  --section-background: #ececec;
+  /* World Camelids Sport brand tokens */
+  --main-color: #C58F39;
+  --main-color-rgb: 197, 143, 57;
+  --sec-color: #2C1F1A;
+  --third-color: #4A1D35;
+  --accent-soft: #D4A864;
+  --bg-cream: #F5F0E8;
+  --bg-dark: #000000;
+  --bg-plum: #4A1D35;
+  --text-muted: #6B5B52;
+  --border-subtle: rgba(44, 31, 26, 0.12);
+  --main-transition: 0.25s;
+  --section-background: #F5F0E8;
   --main-padding-top: 60px;
   --main-padding-bottom: 60px;
-  --transform-time: 0.3s;
+  --transform-time: 0.25s;
 
   /* Responsive spacing variables */
   --spacing-xs: clamp(0.5rem, 1vw, 1rem);
@@ -44,7 +52,7 @@
 }
 
 a {
-  color: black;
+  color: var(--sec-color);
   text-decoration: none;
 }
 
@@ -135,6 +143,8 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   overflow-x: hidden;
+  color: var(--sec-color);
+  background-color: #ffffff;
   /* Add padding top to account for fixed header */
   padding-top: 60px;
 }
@@ -202,10 +212,8 @@ body[dir="ltr"] {
 
 .react-calendar {
   width: 100%;
-  border: none;
-  /* font-family: Arial, Helvetica, sans-serif; */
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
 }
 
 /* Smooth scrolling for better UX */
@@ -237,3 +245,8 @@ i[class^="fa-"], i[class*=" fa-"], .fa, .fa-solid, .fa-regular, .fa-brands {
 }
 .fa-regular { font-weight: 400 !important; }
 .fa-brands  { font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important; }
+
+/* FullCalendar nav chevrons use a private icon font */
+.fc .fc-icon {
+  font-family: fcicons !important;
+}

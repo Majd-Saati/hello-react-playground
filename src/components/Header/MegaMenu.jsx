@@ -75,7 +75,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
   };
 
   return (
-    <nav className={classes.megaMenu}>
+    <nav
+      className={`${classes.megaMenu} ${
+        isSmallScreen ? classes.megaMenuMobile : ""
+      }`}
+    >
       <ul className={classes.menuList}>
         {menuItems.map((item, index) => {
           const menuKey = `menu-${index}`;
@@ -119,18 +123,18 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                                        onClick={(e) => handleSubMenuClick(subMenuKey, e)}
                                        >
                                          {subItem.isSvg ? (
-                                           <img src={subItem.icon} alt="" className={classes.menuIcon} style={{ width: '18px', height: '18px' }} />
+                                           <img src={subItem.icon} alt="" className={classes.menuIcon} />
                                          ) : (
                                            iconMap[subItem.icon] && React.createElement(iconMap[subItem.icon], { 
                                              className: classes.menuIcon, 
-                                             size: 18 
+                                             size: 20 
                                            })
                                          )}
                                          <span>{subItem.text}</span>
                                          {openSubMenu === subMenuKey ? (
-                                           <ChevronUp className={classes.subChevron} size={12} />
+                                           <ChevronUp className={classes.subChevron} size={14} />
                                          ) : (
-                                           <ChevronDown className={classes.subChevron} size={12} />
+                                           <ChevronDown className={classes.subChevron} size={14} />
                                          )}
                                      </button>
                                     {openSubMenu === subMenuKey && (
@@ -143,11 +147,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                                              onClick={handleLinkClick}
                                            >
                                              {nestedItem.isSvg ? (
-                                               <img src={nestedItem.icon} alt="" className={classes.menuIcon} style={{ width: '16px', height: '16px' }} />
+                                               <img src={nestedItem.icon} alt="" className={classes.menuIcon} />
                                              ) : (
                                                iconMap[nestedItem.icon] && React.createElement(iconMap[nestedItem.icon], { 
                                                  className: classes.menuIcon, 
-                                                 size: 16 
+                                                 size: 18 
                                                })
                                              )}
                                              <span>{nestedItem.text}</span>
@@ -185,11 +189,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                                          onClick={handleLinkClick}
                                        >
                                          {subItem.isSvg ? (
-                                           <img src={subItem.icon} alt="" className={classes.menuIcon} style={{ width: '18px', height: '18px' }} />
+                                           <img src={subItem.icon} alt="" className={classes.menuIcon} />
                                          ) : (
                                            iconMap[subItem.icon] && React.createElement(iconMap[subItem.icon], { 
                                              className: classes.menuIcon, 
-                                             size: 18 
+                                             size: 20 
                                            })
                                          )}
                                          <span>{subItem.text}</span>
@@ -201,11 +205,11 @@ const MegaMenu = ({ menuItems, isSmallScreen, onLanguageChange, onMenuClose }) =
                                          onClick={handleLinkClick}
                                        >
                                          {subItem.isSvg ? (
-                                           <img src={subItem.icon} alt="" className={classes.menuIcon} style={{ width: '18px', height: '18px' }} />
+                                           <img src={subItem.icon} alt="" className={classes.menuIcon} />
                                          ) : (
                                            iconMap[subItem.icon] && React.createElement(iconMap[subItem.icon], { 
                                              className: classes.menuIcon, 
-                                             size: 18 
+                                             size: 20 
                                            })
                                          )}
                                          <span>{subItem.text}</span>

@@ -110,12 +110,12 @@ const CamelSeason = () => {
     control: (provided, state) => ({
       ...provided,
       backgroundColor: "#fff",
-      border: state.isFocused ? "2px solid #038739" : "1px solid #ccc",
+      border: state.isFocused ? "2px solid #C58F39" : "1px solid #ccc",
       borderRadius: "5px",
       minHeight: "40px",
-      boxShadow: state.isFocused ? "0 0 0 1px #038739" : "none",
+      boxShadow: state.isFocused ? "0 0 0 1px #C58F39" : "none",
       '&:hover': {
-        borderColor: "#038739"
+        borderColor: "#C58F39"
       }
     }),
     menu: (provided) => ({
@@ -126,7 +126,7 @@ const CamelSeason = () => {
     option: (provided, state) => ({
       ...provided,
       backgroundColor: state.isSelected 
-        ? "#038739" 
+        ? "#C58F39" 
         : state.isFocused 
         ? "#f0f8f0" 
         : "#fff",
@@ -198,7 +198,7 @@ const CamelSeason = () => {
       <Box className="container" my={4}>
         {ridersLoading ? (
           <Box display="flex" justifyContent="center" p={4}>
-            <CircularProgress style={{ color: '#038739' }} />
+            <CircularProgress style={{ color: '#C58F39' }} />
           </Box>
         ) : (
           <PortalRoundsTable columns={columns} data={ridersData} />

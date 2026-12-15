@@ -46,11 +46,11 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
     left: 0,
     right: 0,
     height: '3px',
-    background: 'linear-gradient(90deg, hsl(var(--main-color)), hsl(var(--sec-color)))',
+    background: 'var(--main-color)',
   },
   '& .MuiBackdrop-root': {
     backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    backdropFilter: 'blur(8px)',
+    
   },
 }));
 

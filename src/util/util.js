@@ -2,10 +2,10 @@ export const customStyles = {
   control: (provided, state) => ({
     ...provided,
     backgroundColor: "#ffffff",
-    borderColor: state.isFocused ? "#00c551" : "#ddd",
-    boxShadow: state.isFocused ? "0 0 0 1px #00c551" : "none",
+    borderColor: state.isFocused ? "#C58F39" : "#ddd",
+    boxShadow: state.isFocused ? "0 0 0 1px #C58F39" : "none",
     "&:hover": {
-      borderColor: "#00c551",
+      borderColor: "#C58F39",
     },
     padding: "5px",
     zIndex: 1,
@@ -49,9 +49,9 @@ export const customStyles = {
   option: (provided, state) => ({
     ...provided,
     backgroundColor: state.isSelected
-      ? "#00c551"
+      ? "#C58F39"
       : state.isFocused
-      ? "rgba(0, 197, 81, 0.1)"
+      ? "rgba(197, 143, 57, 0.1)"
       : "#ffffff",
     color: state.isSelected ? "#ffffff" : "#333333",
     padding: "10px 12px",
@@ -59,8 +59,20 @@ export const customStyles = {
     opacity: 1,
     transition: "all 0.2s ease",
     "&:active": {
-      backgroundColor: "#00a644",
+      backgroundColor: "#A8762E",
     },
   }),
 };
 export const dataAosDuration="3000"
+
+/** Replace legacy federation names in API/CMS copy with World Camelids Sport. */
+export const applyBrandName = (text) => {
+  if (text == null || typeof text !== "string") return text;
+  return text
+    .replace(/Saudi Camel Racing Federation/gi, "World Camelids Sport")
+    .replace(/Saudi Camel Federation/gi, "World Camelids Sport")
+    .replace(/الاتحاد السعودي لسباقات الهجن/g, "World Camelids Sport")
+    .replace(/الاتحاد السعودي للهجن/g, "World Camelids Sport")
+    .replace(/\bSCRF\b/g, "WCS")
+    .replace(/\bScrf\b/g, "WCS");
+};

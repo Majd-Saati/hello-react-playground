@@ -9,7 +9,7 @@ import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import AdsClickIcon from "@mui/icons-material/AdsClick";
 import Section from "./Section.";
-import { dataAosDuration } from "../../util/util";
+import { dataAosDuration, applyBrandName } from "../../util/util";
 import classes from "./AboutUs.module.css";
 import { useMediaQuery, useTheme } from "@material-ui/core";
 
@@ -22,7 +22,7 @@ const AboutUs = ({ info }) => {
 
   // Function to get the translated value based on the current language
   const getValue = (item) =>
-    i18n.language === "ar" ? item.value_bl : item.value;
+    applyBrandName(i18n.language === "ar" ? item.value_bl : item.value);
   // Filter and map the necessary sections
   const sections = info?.items
     .filter(

@@ -187,7 +187,6 @@ export default function NavMenu({
   // CONFIG: one clean data tree (supports deep nesting)
   const items = useMemo(
     () => [
-      { key: "home", type: "link", to: "/", label: t("Home") },
       { key: "contact", type: "link", to: "/contact", label: t("Contact") },
 
       {
@@ -251,7 +250,7 @@ export default function NavMenu({
       {
         key: "scrf",
         type: "menu",
-        label: t("Scrf Races"),
+        label: t("WCS Races"),
         items: [
           {
             key: "scrf-results",

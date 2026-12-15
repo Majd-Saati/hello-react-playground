@@ -13,86 +13,114 @@
   /* Allow dropdowns to show */
   z-index: 99999;
   /* Ensures the header stays on top of all content */
-  background-color: #191919;
-  transition: background-color 0.3s, box-shadow 0.3s;
+  background-color: var(--bg-cream, #F5F0E8);
+  transform: translateY(0);
+  transition: transform 0.28s ease, background-color 0.25s ease, border-color 0.25s ease;
   min-height: var(--header-height);
   will-change: transform;
-  /* Improves sticky performance */
+  border-bottom: 1px solid var(--border-subtle, rgba(44, 31, 26, 0.12));
+}
+
+.headerHidden {
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .scrolled {
-  background-color: rgba(25,
-      25,
-      25,
-      0.9);
-  /* Slightly transparent for scroll effect */
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-  /* Stronger shadow when scrolled */
+  background-color: #F5F0E8;
+  border-bottom: 1px solid rgba(197, 143, 57, 0.35);
 }
 
 .nav {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+  column-gap: 1.25rem;
   padding: 0.5em 1.5em;
   max-width: 100vw;
   overflow: visible;
-  /* Allow dropdowns to be visible */
-  gap: 1rem;
 }
 
-/* RTL Support - Ensures proper layout for Arabic */
+/* RTL: reverse grid column flow */
 .nav:dir(rtl) {
-  flex-direction: row-reverse;
-}
-
-.logo:dir(rtl) {
-  order: 3;
-  /* Moves logo to the right in RTL */
-}
-
-.links:dir(rtl) {
-  order: 1;
+  direction: rtl;
 }
 
 .burgerMenu:dir(rtl) {
-  order: 1;
-  /* Keeps burger menu on the left in RTL for mobile */
+  order: unset;
 }
 
 .logo {
   cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.logo:hover {
-  transform: scale(1.05);
+  grid-column: 1;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: auto;
+  max-width: 200px;
 }
 
 .logo img {
-  height: 47px;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
   display: block;
+  object-fit: contain;
 }
 
 .links {
+  grid-column: 2;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  flex: 1;
   min-width: 0;
   overflow: visible;
-  /* Changed from hidden to allow dropdowns */
+  position: relative;
+  z-index: 1;
 }
 
 .desktopMenu {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  flex: 1;
   justify-content: flex-end;
-  overflow: visible;
-  /* Changed from hidden to allow dropdowns */
+  width: 100%;
   min-width: 0;
+  overflow: visible;
+}
+
+.headerActions,
+.mobileControls {
+  grid-column: 3;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.signInButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border-radius: 4px;
+  background: var(--main-color, #C58F39);
+  color: #fff !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.signInButton:hover {
+  background: var(--third-color, #4A1D35);
+  color: #fff !important;
 }
 
 .languageSelector {
@@ -103,52 +131,45 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin-left: 1rem;
+  margin: 0;
   white-space: nowrap;
-}
-
-.languageSwitcher:dir(rtl) {
-  margin-left: 0;
-  margin-right: 1rem;
+  flex-shrink: 0;
 }
 
 .languageOption {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--sec-color, #2C1F1A);
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
   padding: 0.2rem 0.4rem;
-  transition: all 0.3s ease;
+  transition: color 0.25s ease, background-color 0.25s ease;
   border-radius: 4px;
 }
 
 .languageOption:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background-color: rgba(197, 143, 57, 0.12);
+  color: var(--third-color, #4A1D35);
 }
 
 .activeLanguage {
-  color: #00c551;
+  color: var(--main-color, #C58F39);
   font-weight: 600;
 }
 
 .languageSeparator {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(44, 31, 26, 0.4);
   font-size: 0.85rem;
 }
 
 .mobileControls {
-  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.mobileControls:dir(rtl) {
-  margin-left: 0;
-  margin-right: auto;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-height: 44px;
 }
 
 .languageButton {
@@ -167,46 +188,44 @@
 .mobileMenuContent {
   padding: 0;
   width: 100%;
+  max-width: 100%;
   background: #fff;
-  min-height: 100vh;
+  min-height: 100%;
   color: #000;
   overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .drawer {
   z-index: 999999 !important;
 }
 
-.drawer .MuiDrawer-paper {
-  width: 85vw !important;
-  max-width: 350px !important;
+.drawerPaper {
+  width: min(320px, 85vw) !important;
+  max-width: min(320px, 85vw) !important;
   overflow-x: hidden !important;
   box-sizing: border-box !important;
 }
 
-.drawer .MuiDrawer-paper * {
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.drawer .MuiDrawer-paper .megaMenu,
-.drawer .MuiDrawer-paper .megaMenuDropdown,
-.drawer .MuiDrawer-paper .megaMenuContent,
-.drawer .MuiDrawer-paper .megaMenuGrid,
-.drawer .MuiDrawer-paper .megaMenuItem {
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow: hidden !important;
+.drawer :global(.MuiDrawer-paper) {
+  width: min(320px, 85vw) !important;
+  max-width: min(320px, 85vw) !important;
+  overflow-x: hidden !important;
   box-sizing: border-box !important;
 }
 
 .mobileLinks {
   width: 100%;
+  max-width: 100%;
   background: #fff;
-  min-height: 100vh;
+  min-height: 100%;
+  height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   color: #000;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
 
 .mobileLinks .menuLink,
@@ -269,62 +288,66 @@
 
 .navLink {
   text-transform: capitalize !important;
-  color: #fff !important;
+  color: var(--sec-color, #2C1F1A) !important;
 }
 
 .navLinkRacres {
-  color: #000 !important;
+  color: var(--sec-color, #2C1F1A) !important;
 }
 
 .burgerMenu {
-  color: #fff !important;
-  padding: 8px !important;
+  color: var(--sec-color, #2C1F1A) !important;
+  padding: 6px !important;
   border-radius: 4px !important;
   display: none;
   /* Hidden by default on larger screens */
+  width: 40px !important;
+  height: 40px !important;
+  align-self: center;
 }
 
-/* Responsive adjustments for better text spacing */
-@media (max-width: 1400px) {
-  .desktopMenu {
-    gap: 0.8rem;
-  }
-
-  .links span,
-  .mobileLinks span {
-  font-size: 16px;
-
-  }
-}
-
-@media (max-width: 1200px) {
-  .desktopMenu {
-    gap: 0.6rem;
-  }
-
-  .links span,
-  .mobileLinks span {
-  font-size: 16px;
-
-  }
-}
-
-/* Mobile styles */
-@media (max-width: 1023px) {
-  .desktopMenu {
-    display: none;
-  }
-
+/* Desktop: keep nav compact so it never crowds the logo */
+@media (max-width: 1600px) {
   .nav {
-    padding: 0.5em 1rem;
-    min-height: 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    column-gap: 0.85rem;
+    padding: 0.5em 1.1rem;
+  }
+
+  .logo {
+    max-width: 180px;
   }
 
   .logo img {
-    height: 40px;
+    height: 48px;
+  }
+}
+
+/* Compact / tablet: drawer until there is room for full desktop nav */
+@media (max-width: 1399px) {
+  .links,
+  .desktopMenu {
+    display: none !important;
+  }
+
+  .nav {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding: 0.5em 1rem;
+    min-height: 50px;
+    column-gap: 0.75rem;
+  }
+
+  .logo {
+    grid-column: 1;
+    max-width: min(180px, 55vw);
+  }
+
+  .logo img {
+    height: 44px;
+  }
+
+  .mobileControls {
+    grid-column: 2;
   }
 
   .burgerMenu {

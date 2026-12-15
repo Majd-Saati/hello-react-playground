@@ -1,5 +1,5 @@
 import classes from "./Header.module.css";
-import logo from "../../assets/images/logo_new_w.png";
+import logo from "../../assets/images/brand/logo-wcs.webp";
 import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
@@ -18,20 +18,15 @@ import cookies from "js-cookie";
 import { MdOutlineLanguage } from "react-icons/md";
 import ReactCountryFlag from "react-country-flag";
 import MegaMenu from "./MegaMenu";
-import icon1 from "../../assets/icons/1.svg";
-import icon2 from "../../assets/icons/2.svg";
-import icon3 from "../../assets/icons/3.svg";
-import icon4 from "../../assets/icons/4.svg";
-import icon5 from "../../assets/icons/5.svg";
-import icon7 from "../../assets/icons/7.svg";
 
 const Header = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery("(max-width: 1023px)"); // Show drawer on screens below 1024px
+  const isSmallScreen = useMediaQuery("(max-width: 1399px)"); // Drawer until desktop nav fits cleanly
 
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
 
   // State management for dropdown menus
   const [anchorEl, setAnchorEl] = useState(null);
@@ -50,20 +45,41 @@ const Header = () => {
 
   useEffect(() => {
     document.body.dir = currentLanguage.dir || "ltr";
+  }, [currentLanguage]);
 
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const updateHeaderVisibility = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY;
+
+      setScrolled(currentScrollY > 24);
+
+      // Keep header visible near the top or while mobile menu is open
+      if (currentScrollY < 80 || isMobileMenuOpen) {
+        setHeaderHidden(false);
+      } else if (delta > 6) {
+        setHeaderHidden(true);
+      } else if (delta < -6) {
+        setHeaderHidden(false);
+      }
+
+      lastScrollY = currentScrollY;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeaderVisibility);
+        ticking = true;
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [currentLanguage]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isMobileMenuOpen]);
 
   // Mobile menu toggle
   const toggleMobileMenu = () => {
@@ -88,10 +104,8 @@ const Header = () => {
     setAnchorEl(null);
   };
 
-  // Menu items data
+  // Menu items data (logo already links to Home)
   const menuItems = [
-    { to: "/", text: t("Home") },
-
     {
       to: "/races",
       text: t("Track Racing"),
@@ -111,7 +125,7 @@ const Header = () => {
     },
     {
       to: "/scrf-races",
-      text: t("Scrf Races"),
+      text: t("WCS Races"),
       dropdown: true,
       subItems: [
         {
@@ -135,8 +149,7 @@ const Header = () => {
         {
           to: "/Sword-of-points",
           text: t("Sword Of Points"),
-          icon: icon7,
-          isSvg: true,
+          icon: "Swords",
         },
         {
           text: t("Sanam Peak"),
@@ -146,33 +159,28 @@ const Header = () => {
             {
               to: "/trainer-of-the-season",
               text: t("Trainer of the Season"),
-              icon: icon4,
-              isSvg: true,
+              icon: "FaUserTie",
             },
             {
               to: "/camel-of-the-season",
               text: t("Camel of the Season"),
-              icon: icon5,
-              isSvg: true,
+              icon: "FaPaw",
             },
-      {
-        to: "/best-photo",
-        text: t("Best Photo"),
-        icon: icon3,
-        isSvg: true,
-      },
-      {
-        to: "/best-content-creator",
-        text: t("Best Content Creator"),
-        icon: icon2,
-        isSvg: true,
-      },
-      {
-        to: "/best-media-coverage",
-        text: t("Best Media Coverage"),
-        icon: icon1,
-        isSvg: true,
-      },
+            {
+              to: "/best-photo",
+              text: t("Best Photo"),
+              icon: "FaCamera",
+            },
+            {
+              to: "/best-content-creator",
+              text: t("Best Content Creator"),
+              icon: "FaVideo",
+            },
+            {
+              to: "/best-media-coverage",
+              text: t("Best Media Coverage"),
+              icon: "FaNewspaper",
+            },
           ],
         },
       ],
@@ -181,11 +189,14 @@ const Header = () => {
     { to: "/news", text: t("News") },
     { to: "/regulations", text: t("Regulations") },
     { to: "/about-us", text: t("About Us") },
-    {
-      to: "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?",
-      text: t("Sign In"),
-    },
+  ];
 
+  const signInUrl =
+    "https://system.scrf.com.sa/camords/r/camel_manager/camel-manager/login?";
+
+  const mobileMenuItems = [
+    ...menuItems,
+    { to: signInUrl, text: t("Sign In") },
   ];
 
   // Desktop menu component
@@ -204,7 +215,7 @@ const Header = () => {
   const mobileMenu = (
     <div className={classes.mobileMenuContent}>
       <MegaMenu
-        menuItems={menuItems}
+        menuItems={mobileMenuItems}
         isSmallScreen={isSmallScreen}
         onLanguageChange={(lang) => {
           handleLanguageChange(lang);
@@ -238,16 +249,30 @@ const Header = () => {
   );
 
   return (
-    <div className={`${classes.main} ${scrolled ? classes.scrolled : ""}`}>
+    <div
+      className={`${classes.main} ${scrolled ? classes.scrolled : ""} ${
+        headerHidden ? classes.headerHidden : ""
+      }`}
+    >
       <div className={classes.nav}>
         <NavLink to="/" className={classes.logo}>
-          <img src={logo} alt="Logo" />
+          <img src={logo} alt="World Camelids Sport" />
         </NavLink>
 
         {!isSmallScreen && (
           <>
             <div className={classes.links}>{desktopMenu}</div>
-            {languageSwitcher}
+            <div className={classes.headerActions}>
+              <a
+                href={signInUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classes.signInButton}
+              >
+                {t("Sign In")}
+              </a>
+              {languageSwitcher}
+            </div>
           </>
         )}
 
@@ -266,25 +291,14 @@ const Header = () => {
           onClose={closeMobileMenu}
           className={classes.drawer}
           PaperProps={{
+            className: classes.drawerPaper,
             style: {
-              width: "85vw !important",
-              maxWidth: "350px !important",
               backgroundColor: "#fff",
               padding: 0,
             },
           }}
         >
-          <div
-            className={classes.mobileLinks}
-            style={{
-              width: "100%",
-              height: "100%",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            {mobileMenu}
-          </div>
+          <div className={classes.mobileLinks}>{mobileMenu}</div>
         </Drawer>
       </div>
     </div>

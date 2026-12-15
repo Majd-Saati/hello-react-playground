@@ -4,11 +4,11 @@ import { ThemeProvider, createTheme } from "@material-ui/core";
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#038739",
+      main: "#C58F39",
     },
-    secondary :{
-      main:"#848383"
-    }
+    secondary: {
+      main: "#4A1D35",
+    },
   },
 });
 function App() {

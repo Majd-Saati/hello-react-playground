@@ -7,6 +7,7 @@ import Layout from "../../Layout/MainLayout";
 import Map from "../../components/Map/Map";
 import EnhancedInfoBox from "./EnhancedInfoBox/EnhancedInfoBox";
 import EnhancedEmailForm from "./EnhancedEmailForm";
+import { applyBrandName } from "../../util/util";
 import "./EnhancedContactUs.css";
 
 const EnhancedContactUs = () => {
@@ -18,7 +19,7 @@ const EnhancedContactUs = () => {
   const contactInfo = [
     {
       title: isRTL ? info?.address?.title_bl : info?.address?.title?.toUpperCase(),
-      desc: isRTL ? info?.address?.value_bl : info?.address?.value,
+      desc: applyBrandName(isRTL ? info?.address?.value_bl : info?.address?.value),
       icon: MapPin,
       color: "blue",
     },

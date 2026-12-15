@@ -45,7 +45,7 @@
   /* box-shadow: 0 8px 25px rgb(0 0 0 / 20%); */
   background-color: #fafafa;
     transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(3, 135, 57, 0.15);
+  box-shadow: 0 20px 40px rgba(197, 143, 57, 0.15);
 }
 .articles .box img {
   width: 100%;
@@ -114,12 +114,12 @@
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  background: linear-gradient(135deg, transparent, rgba(3, 135, 57, 0.02));
+  background: linear-gradient(135deg, transparent, rgba(197, 143, 57, 0.02));
   transition: background var(--main-transition);
 }
 
 .articles .box:hover .info {
-  /* background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(3, 135, 57, 0.1)); */
+  /* background: linear-gradient(135deg, rgba(197, 143, 57, 0.05), rgba(197, 143, 57, 0.1)); */
 }
 .articles .box .info a {
   color: var(--main-color);

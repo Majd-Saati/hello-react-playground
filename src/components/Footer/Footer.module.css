@@ -1,5 +1,5 @@
-.footer {
-    background: linear-gradient(135deg, hsl(220, 13%, 9%) 0%, hsl(220, 13%, 12%) 50%, hsl(220, 13%, 8%) 100%);
+﻿.footer {
+    background: #000000;
     padding: clamp(3rem, 6vw, 5rem) 0 0;
     position: relative;
     overflow: hidden;
@@ -12,7 +12,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, hsl(var(--main-color)), transparent);
+    background: var(--main-color);
   }
   
   @media (max-width: 767px) {
@@ -21,14 +21,11 @@
     }
   }
 .logo {
-    width: clamp(120px, 40%, 200px);
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-    transition: transform 0.3s ease;
+    width: clamp(100px, 28%, 160px);
+    height: auto;
+    object-fit: contain;
   }
-  
-  .logo:hover {
-    transform: scale(1.05);
-  }
+
   
   .container {
     display: grid;
@@ -43,7 +40,7 @@
   }
   
   .box:hover {
-    transform: translateY(-2px);
+    transform: none;
   }
   
   .box h3 {
@@ -51,10 +48,7 @@
     font-size: clamp(1.25rem, 4vw, 1.5rem);
     margin: 0 0 1.5rem;
     font-weight: 600;
-    background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--main-color)) 80%, white);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--main-color);
   }
 .social {
     display: flex;
@@ -82,12 +76,12 @@
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
+    
   }
   
   .social li a:hover {
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transform: none;
+    
     color: white;
   }
   
@@ -147,7 +141,7 @@
   }
   
   .links li:hover {
-    transform: translateX(8px);
+    transform: none;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 8px;
     padding-left: 1rem;
@@ -171,13 +165,13 @@
     content: "\F105";
     font-weight: 900;
     margin-right: 0.75rem;
-    color: hsl(var(--main-color));
+    color: var(--main-color);
     transition: all 0.3s ease;
     font-size: 0.875rem;
   }
   
   .links li:hover a::before {
-    transform: translateX(4px);
+    transform: none;
     color: white;
   }
 .line {
@@ -191,7 +185,7 @@
   }
   
   .line:hover {
-    transform: translateX(4px);
+    transform: none;
   }
   
   @media (max-width: 767px) {
@@ -203,7 +197,7 @@
   
   .line i {
     font-size: clamp(1.25rem, 3vw, 1.5rem);
-    color: hsl(var(--main-color));
+    color: var(--main-color);
     margin-right: 0;
     min-width: 24px;
     display: flex;
@@ -241,10 +235,10 @@
   }
   
   .footerGalleryimg:hover {
-    transform: scale(1.1) rotate(2deg);
-    border-color: hsl(var(--main-color));
+    transform: none;
+    border-color: var(--main-color);
     filter: brightness(1) contrast(1.2);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    
   }
   
   .galleryGrid {
@@ -263,7 +257,7 @@
     background: rgba(255, 255, 255, 0.02);
     font-size: clamp(0.875rem, 2vw, 1rem);
     font-weight: 500;
-    backdrop-filter: blur(10px);
+    
   }
   
   .appDownload {
@@ -299,14 +293,14 @@
     text-decoration: none;
     transition: all 0.3s ease;
     min-width: 200px;
-    backdrop-filter: blur(10px);
+    
   }
   
   .appButton:hover {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
     border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transform: none;
+    
   }
   
   .appButton i {
@@ -339,3 +333,4 @@
       justify-content: center;
     }
   }
+

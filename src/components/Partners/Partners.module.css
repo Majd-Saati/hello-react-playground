@@ -14,8 +14,8 @@
   right: 0;
   bottom: 0;
   background: 
-    radial-gradient(circle at 20% 80%, rgba(3, 135, 57, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(3, 135, 57, 0.1) 0%, transparent 50%);
+    radial-gradient(circle at 20% 80%, rgba(197, 143, 57, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(197, 143, 57, 0.1) 0%, transparent 50%);
   pointer-events: none;
 }
 

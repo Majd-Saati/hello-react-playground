@@ -1,9 +1,5 @@
-
-.heading {
-  background: linear-gradient(135deg, var(--main-color) 0%, #c0d393 50%, var(--third-color) 100%);
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
+﻿.heading {
+  color: var(--third-color);
   font-size: clamp(2rem, 5vw, 3.5rem);
   text-align: center;
   font-weight: 800;
@@ -13,7 +9,6 @@
   letter-spacing: 2px;
   position: relative;
   line-height: 1.2;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .heading::after {
@@ -23,17 +18,15 @@
   left: 50%;
   transform: translateX(-50%);
   width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--main-color), var(--third-color));
-  border-radius: 2px;
-  box-shadow: 0 2px 8px rgba(3, 135, 57, 0.3);
+  height: 3px;
+  background: var(--main-color);
 }
 
 .heading + p {
   margin: 1rem 0 0;
   font-size: clamp(0.875rem, 2vw, 1.125rem);
   text-align: center;
-  color: var(--sec-color);
+  color: var(--text-muted, var(--sec-color));
   font-weight: 500;
   line-height: 1.6;
   opacity: 0.9;
@@ -43,7 +36,6 @@
   padding: 0 1rem;
 }
 
-/* Tablet Design */
 @media (max-width: 1024px) {
   .heading {
     font-size: clamp(1.75rem, 4.5vw, 2.5rem);
@@ -57,7 +49,6 @@
   }
 }
 
-/* Mobile Design */
 @media (max-width: 767px) {
   .heading {
     font-size: clamp(1.5rem, 6vw, 2rem);
@@ -80,7 +71,6 @@
   }
 }
 
-/* Small Mobile Design */
 @media (max-width: 480px) {
   .heading {
     font-size: clamp(1.25rem, 7vw, 1.75rem);
@@ -92,27 +82,5 @@
     font-size: clamp(0.75rem, 4vw, 0.875rem);
     padding: 0 2rem;
     margin-top: 1.75rem;
-  }
-}
-
-/* Animation for better visual appeal */
-@media (prefers-reduced-motion: no-preference) {
-  .heading {
-    animation: fadeInUp 0.8s ease-out;
-  }
-  
-  .heading + p {
-    animation: fadeInUp 0.8s ease-out 0.2s both;
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

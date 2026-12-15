@@ -115,7 +115,7 @@ h4 {
 .searchHolder h1 {
   font-weight: 700;
   font-size: 1.3rem;
-  background: linear-gradient(135deg, #fff, #00c551);
+  background: #C58F39;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -193,7 +193,7 @@ h4 {
 }
 
 .selectLabel {
-  color: #00c551f2;
+  color: #C58F39f2;
   font-weight: 600 !important;
   margin-bottom: 8px !important;
   font-size: 0.95em !important;

@@ -10,17 +10,17 @@ export const ar = {
     "Our_Partners_subtitle": "شركاء في حفظ الموروث ",
     "about_us_sub_title": "التزامنا بالريادة",
 
-    "Scrf_calender_subtitle": "موسم سباقات 2025-2026",
-    "Scrf_calender_title": "تقويم الاتحاد",
+    "Scrf_calender_subtitle": "تقويم الفعاليات السنوية 2026–2027",
+    "Scrf_calender_title": "تقويم WCS",
 
     "members_subtitle": "للدورة الانتخابية 2024-2028",
     "members_title": "أعضاء مجلس الإدارة",
     "regulation_page_subtitle": "يمكنك الاطلاع على لوائح وأنظمة سباقات الهجن في المملكة العربية السعودية",
     "regulation_page_title": "اللوائح والأنظمة",
     "Latest_News": "آخر الأخبار",
-    "Latest_News_desc": "آخر المستجدات المتعلقة بالاتحاد السعودي للهجن",
+    "Latest_News_desc": "آخر المستجدات المتعلقة بـ World Camelids Sport",
 
-    "about_us_title": "عن الاتحاد",
+    "about_us_title": "عن World Camelids Sport",
     "about_us_desc": "التزامنا بالريادة",
     "About Us": "من نحن",
     ContactUs: "اتصل بنا",
@@ -63,13 +63,13 @@ export const ar = {
     "Who We Are": "من نحن",
     Aim: "الهدف",
     Vision: "الرؤية",
-    "Within the framework of the efforts of the General Sports Authority and expanding the practice base in various games, including camel competitions that are very popular in the Arab Gulf region, His Excellency Mr. Turki bin Abdul Mohsen Al Sheikh, President of the  General Sports Authority and former President of the Saudi Olympic Committee, approved the formation of the Board of Directors of theSaudi Camel Federation headed by Prince Fahd bin Jalawi binAbdulaziz bin Musaed, and the membership of Abdullah Al-Dallak,Muhammad Al-Balawi, Khalid bin Shuraim, Muhammad Abu Saq, Abdul AzizAl-Suwaiket, Shaker Al-Qahtani and Muhammad Al-Harbi asSecretary-General of the Federation, announcing the establishment ofthe Saudi Camel Federation on Friday 23 Jumada Al-Awwal 1439 AHcorresponding to February 9, 2018 AD.":
+    "Within the framework of the efforts of the General Sports Authority and expanding the practice base in various games, including camel competitions that are very popular in the Arab Gulf region, His Excellency Mr. Turki bin Abdul Mohsen Al Sheikh, President of the  General Sports Authority and former President of the Saudi Olympic Committee, approved the formation of the Board of Directors of theWorld Camelids Sport headed by Prince Fahd bin Jalawi binAbdulaziz bin Musaed, and the membership of Abdullah Al-Dallak,Muhammad Al-Balawi, Khalid bin Shuraim, Muhammad Abu Saq, Abdul AzizAl-Suwaiket, Shaker Al-Qahtani and Muhammad Al-Harbi asSecretary-General of the Federation, announcing the establishment ofthe World Camelids Sport on Friday 23 Jumada Al-Awwal 1439 AHcorresponding to February 9, 2018 AD.":
       "في إطار جهود الهيئة العامة للرياضة وتوسيع قاعدة الممارسة في مختلف الألعاب ومنها منافسات الهجن التي تحظى بشعبية كبيرة في منطقة الخليج العربي، استقبل سعادة السيد تركي بن ​​عبدالمحسن آل الشيخ رئيس الهيئة العامة للرياضة ورئيس اللجنة الأولمبية السعودية السابق، وافق على تشكيل مجلس إدارة الاتحاد السعودي للهجن برئاسة الأمير فهد بن جلوي بن عبد العزيز بن مساعد، وعضوية عبدالله الدلاق، محمد البلوي، خالد بن شريم، محمد. أبو ساق وعبد العزيز السويكت وشاكر القحطاني ومحمد الحربي أميناً عاماً للاتحاد يعلنون تأسيس الاتحاد السعودي للهجن يوم الجمعة 23 جمادى الأولى 1439هـ الموافق 9 فبراير 2018م.",
     "The aim of its formation is to give the sport of camel racing more organization, care and attention as an extension of its original heritage. Benefiting from its economic and social benefits, which are reflected on a large segment of the people of the state and others.. and the unification of The procedures for this sport are carried out in various racing regions in the country, and they are practiced in accordance with appropriate organizational principles consistent with The assets locally and abroad reflect the good image":
       "والهدف من إنشائها هو إعطاء رياضة سباقات الهجن مزيداً من التنظيم والرعاية والاهتمام امتداداً لتراثها الأصيل. والاستفادة من فوائدها الاقتصادية والاجتماعية التي تنعكس على شريحة كبيرة من أبناء الولاية وغيرهم.. وتوحيد إجراءات هذه الرياضة تتم في مناطق السباق المختلفة بالدولة، وتمارس في وفق مبادئ تنظيمية مناسبة تتفق مع الأصول المحلية والخارجية وتعكس الصورة الجيدة",
     "Revive and enhance the culture of camel racing, spread awareness among the new generation, and bring this sport to the world":
       "إحياء وتعزيز ثقافة سباقات الهجن ونشر الوعي بين الجيل الجديد وإيصال هذه الرياضة إلى العالم",
-    "Scrf calender": "روزنامة الاتحاد",
+    "WCS Calendar": "روزنامة الاتحاد",
     "All Competitions": "كل المسابقات",
     "Latest News": "أحدث الأخبار",
     "Stay Informed with Our Recent Updates":
@@ -86,16 +86,16 @@ export const ar = {
     "Stay updated with the latest happenings and developments.":
       "ابق على اطلاع بأحدث الأحداث والتطورات.",
     NEWS: "أخبار",
-    "Made By Saudi Camel Racing Federation":
-      "تم إنشاؤه بواسطة الاتحاد السعودي لسباقات الهجن",
+    "Made By World Camelids Sport":
+      "تم إنشاؤه بواسطة World Camelids Sport",
     Send: "إرسال",
     Message: " الرسالة ",
     "Sender_Email": "البريد الالكتروني للمرسل",
     Subject: "العنوان ",
     Email: "البريد الالكتروني",
-    "footer_site_title": "الريادة العالمية في رياضة الهجن والحفاظ على الموروث الوطني",
+    "footer_site_title": "الريادة العالمية في رياضة الإبليات والحفاظ على التراث",
     "Service description": "وصف الخدمة",
-    "Scrf Races": "سباقات الاتحاد",
+    "WCS Races": "سباقات WCS",
     Regulations: "اللوائح",
     "Our Regulations": "لوائحنا",
     "Meet our Regulations": "تعرف على لوائحنا",
@@ -167,7 +167,7 @@ export const ar = {
     "Crown Prince Camel Festival": "مهرجان ولي العهد للهجن",
     "National Day Race": "سباق اليوم الوطني",
     "Al-Miadeen Race": "سباقات الميادين",
-    "Saudi Camel Federation Cup": "كأس الاتحاد السعودي للهجن",
+    "World Camelids Sport Cup": "كأس الاتحاد السعودي للهجن",
     "Saudi Camel Clubs Cup": "كأس الأندية السعودية للهجن",
     "Ministry of Sports Camel Cup": "كأس وزارة الرياضة للهجن",
     "Hagan League": "دوري هجان",
@@ -283,7 +283,7 @@ export const ar = {
     "Terms & Conditions": "الشروط والأحكام",
     "Please read the following terms and conditions carefully before participating in our awards program.": "يرجى قراءة الشروط والأحكام التالية بعناية قبل المشاركة في برنامج الجوائز.",
     "Eligibility Requirements": "شروط الأهلية",
-    "All participants must be registered members of the Saudi Camel Racing Federation. Participants must provide valid identification and proof of camel ownership or authorization.": "يجب أن يكون جميع المشاركين أعضاء مسجلين في الاتحاد السعودي لسباقات الهجن. يجب على المشاركين تقديم هوية صالحة وإثبات ملكية الهجن أو التفويض.",
+    "All participants must be registered members of the World Camelids Sport. Participants must provide valid identification and proof of camel ownership or authorization.": "يجب أن يكون جميع المشاركين أعضاء مسجلين في World Camelids Sport. يجب على المشاركين تقديم هوية صالحة وإثبات ملكية الهجن أو التفويض.",
     "Competition Period": "فترة المسابقة",
     "The competition runs throughout the official racing season. All submissions and nominations must be made within the specified deadline. Late entries will not be considered.": "تستمر المسابقة طوال موسم السباقات الرسمي. يجب تقديم جميع المشاركات والترشيحات ضمن المهلة المحددة. لن يتم النظر في المشاركات المتأخرة.",
     "Judging Criteria": "معايير التحكيم",
@@ -308,10 +308,10 @@ export const ar = {
     "Meet the distinguished leaders who guide our organization towards excellence": "تعرف على القادة المتميزين الذين يوجهون منظمتنا نحو التميز",
     "Our Strategic Partners": "شركاؤنا الاستراتيجيون",
     "Building excellence through meaningful partnerships and collaboration": "بناء التميز من خلال الشراكات الهادفة والتعاون",
-    "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The Saudi Camel Racing Federation reserves the right to modify these terms at any time without prior notice.": "بمشاركتك في برنامج الجوائز هذا، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام. يحتفظ الاتحاد السعودي لسباقات الهجن بالحق في تعديل هذه الشروط في أي وقت دون إشعار مسبق.",
+    "By participating in this awards program, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. The World Camelids Sport reserves the right to modify these terms at any time without prior notice.": "بمشاركتك في برنامج الجوائز هذا، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام. يحتفظ World Camelids Sport بالحق في تعديل هذه الشروط في أي وقت دون إشعار مسبق.",
     "For any questions or clarifications regarding these terms, please contact our administrative office during business hours. We are committed to ensuring a fair and transparent awards process for all participants.": "لأي أسئلة أو توضيحات بخصوص هذه الشروط، يرجى الاتصال بمكتبنا الإداري خلال ساعات العمل. نحن ملتزمون بضمان عملية جوائز عادلة وشفافة لجميع المشاركين.",
     "Contact Information": "معلومات الاتصال",
-    "Saudi Camel Racing Federation": "الاتحاد السعودي لسباقات الهجن",
+    "World Camelids Sport": "World Camelids Sport",
 
     // New API-based content
     "لم يتم الإعلان بعد": "لم يتم الإعلان بعد",
@@ -353,9 +353,9 @@ export const ar = {
     "Minisitry of Education": "وزارة التعليم",
     "Imam Abdulaziz Bin Mohammed Royal Reserve Development Authority": "هيئة تطوير محمية الإمام عبد العزيز بن محمد الملكية",
     "Service Count": "عدد الخدمات",
-    "triner_text": "جائزة سنوية تُمنح لأفضل مضمر سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
-    "camel_text": "جائزة سنوية تُمنح لأفضل هجان سعودي في موسم سباقات الاتحاد السعودي للهجن وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
-    "sword_text": "جائزة سنوية يقدمها الاتحاد السعودي للهجن تمنح لملاك الهجن الأكثر حصولاً على النقاط خلال موسم السباقات وتشمل أبرز بطولات الموسم الكبرى.",
+    "triner_text": "جائزة سنوية تُمنح لأفضل مضمر سعودي في موسم سباقات World Camelids Sport وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
+    "camel_text": "جائزة سنوية تُمنح لأفضل هجان سعودي في موسم سباقات World Camelids Sport وفق نظام احتساب النقاط في أبرز المهرجانات والسباقات.",
+    "sword_text": "جائزة سنوية يقدمها World Camelids Sport تمنح لملاك الهجن الأكثر حصولاً على النقاط خلال موسم السباقات وتشمل أبرز بطولات الموسم الكبرى.",
     "Outstanding trainers recognition by season": "تكريم المضمرين المتميزين حسب الموسم",
     "Read more": "قراءة المزيد",
     "This Service is not available now": "هذه الخدمة غير متوفرة الآن",
@@ -367,7 +367,7 @@ export const ar = {
     "Best_Media_Coverage_page_title": "أفضل تغطية على منصات التواصل الاجتماعي",
     "best_Media_Coverage_page_subtitle": "جائزة سنوية تحتفي بأفضل تغطية مبتكرة وملهمة لسباقات الهجن",
     "about_page_subtitle": "",
-    "about_page_title": "عن الاتحاد",
+    "about_page_title": "عن World Camelids Sport",
     "Rotana sings": "روتانا ساينز",
     "Suadi International Travel Company": "شركة السياحة الدولية السعودية"
   },

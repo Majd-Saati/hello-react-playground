@@ -340,7 +340,7 @@ const Races = () => {
                       </Typography>
                       {sexLoading ? (
                         <Box display="flex" justifyContent="center" py={1}>
-                          <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                          <CircularProgress size={16} sx={{ color: "#C58F39" }} />
                         </Box>
                       ) : (
                         <Select
@@ -367,7 +367,7 @@ const Races = () => {
                       </Typography>
                       {ageLoading ? (
                         <Box display="flex" justifyContent="center" py={1}>
-                          <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                          <CircularProgress size={16} sx={{ color: "#C58F39" }} />
                         </Box>
                       ) : (
                         <Select
@@ -404,7 +404,7 @@ const Races = () => {
                           height="100%"
                           py={1}
                         >
-                          <CircularProgress size={18} sx={{ color: "#00c551" }} />
+                          <CircularProgress size={18} sx={{ color: "#C58F39" }} />
                         </Box>
                       ) : (
                         <Box
@@ -500,7 +500,7 @@ const Races = () => {
               </Typography>
               {sexLoading ? (
                 <Box display="flex" justifyContent="center" py={1}>
-                  <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                  <CircularProgress size={16} sx={{ color: "#C58F39" }} />
                 </Box>
               ) : (
                 <Select
@@ -527,7 +527,7 @@ const Races = () => {
               </Typography>
               {ageLoading ? (
                 <Box display="flex" justifyContent="center" py={1}>
-                  <CircularProgress size={16} sx={{ color: "#00c551" }} />
+                  <CircularProgress size={16} sx={{ color: "#C58F39" }} />
                 </Box>
               ) : (
                 <Select
@@ -564,7 +564,7 @@ const Races = () => {
                   height="100%"
                   py={1}
                 >
-                  <CircularProgress size={18} sx={{ color: "#00c551" }} />
+                  <CircularProgress size={18} sx={{ color: "#C58F39" }} />
                 </Box>
               ) : (
                 <Box

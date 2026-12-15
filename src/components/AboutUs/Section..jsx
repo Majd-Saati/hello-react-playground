@@ -43,7 +43,7 @@ const Section = ({ icon: Icon, title, text, imageFirst, imgSrc, enhanced = false
         
         .enhanced-section-grid:hover {
           transform: translateY(-5px);
-          box-shadow: 0 20px 40px rgba(3, 135, 57, 0.15);
+          box-shadow: 0 20px 40px rgba(197, 143, 57, 0.15);
         }
         
         .enhanced-image-wrapper {
@@ -70,7 +70,7 @@ const Section = ({ icon: Icon, title, text, imageFirst, imgSrc, enhanced = false
           left: 0;
           right: 0;
           bottom: 0;
-          background: linear-gradient(135deg, rgba(3, 135, 57, 0.1) 0%, rgba(102, 223, 152, 0.1) 100%);
+          background: linear-gradient(135deg, rgba(197, 143, 57, 0.1) 0%, rgba(212, 168, 100, 0.1) 100%);
           opacity: 0;
           transition: opacity 0.3s ease;
         }
@@ -85,7 +85,7 @@ const Section = ({ icon: Icon, title, text, imageFirst, imgSrc, enhanced = false
           justify-content: center;
           width: 60px;
           height: 60px;
-          background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+          background: var(--main-color);
           border-radius: 50%;
           margin-inline-end: 1rem;
           transition: transform 0.3s ease;
@@ -104,7 +104,7 @@ const Section = ({ icon: Icon, title, text, imageFirst, imgSrc, enhanced = false
         .enhanced-section-title {
           font-size: 2rem !important;
           font-weight: 700 !important;
-          background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+          background: var(--main-color);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;

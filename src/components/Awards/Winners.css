@@ -10,7 +10,7 @@
 
 .winners-title {
   font-size: var(--text-3xl);
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -45,7 +45,7 @@
   position: relative;
   overflow: hidden;
   transition: all var(--main-transition);
-  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.1);
+  box-shadow: 0 8px 25px rgba(197, 143, 57, 0.1);
 }
 
 .winner-card.pending {
@@ -59,7 +59,7 @@
   inset: 0;
   border-radius: 20px;
   padding: 2px;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: xor;
   -webkit-mask-composite: xor;
@@ -73,7 +73,7 @@
 
 .winner-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(3, 135, 57, 0.2);
+  box-shadow: 0 20px 40px rgba(197, 143, 57, 0.2);
 }
 
 .winner-content {
@@ -90,7 +90,7 @@
   border-radius: 16px;
   overflow: hidden;
   position: relative;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   padding: 3px;
   margin: 0 auto;
 }
@@ -184,7 +184,7 @@
   font-weight: 700;
   color: var(--main-color);
   margin: 0 0 var(--spacing-xs) 0;
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -253,9 +253,9 @@
 .winners-footer {
   text-align: center;
   padding: var(--spacing-lg);
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  background: linear-gradient(135deg, rgba(197, 143, 57, 0.05), rgba(212, 168, 100, 0.05));
   border-radius: 16px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
 }
 
 .congratulations-text {

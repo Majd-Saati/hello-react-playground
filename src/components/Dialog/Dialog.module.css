@@ -69,7 +69,7 @@ justify-content: space-between;
   right: 16px; */
   width: 40px !important;
   height: 40px !important;
-  background: hsl(var(--muted) / 0.5) !important;
+  background: rgba(74, 29, 53, 0.08) !important;
   border-radius: 50% !important;
   transition: all 0.3s ease !important;
   z-index: 1;
@@ -102,12 +102,12 @@ justify-content: space-between;
 }
 
 .dialogContent::-webkit-scrollbar-thumb {
-  background: hsla(var(--main-color), 0.3);
+  background: rgba(var(--main-color-rgb), 0.3);
   border-radius: 2px;
 }
 
 .dialogContent::-webkit-scrollbar-thumb:hover {
-  background: hsla(var(--main-color), 0.5);
+  background: rgba(var(--main-color-rgb), 0.5);
 }
 
 .contentText {
@@ -143,25 +143,25 @@ justify-content: space-between;
   left: 0;
   width: 3px;
   height: 100%;
-  background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color)));
+  background: linear-gradient(135deg, var(--main-color), var(--sec-color));
   opacity: 0.7;
 }
 
 .infoItem:hover {
   background: rgba(255, 255, 255, 0.8);
-  /* border-color: hsla(var(--main-color), 0.2); */
+  /* border-color: rgba(var(--main-color-rgb), 0.2); */
   transform: translateY(-1px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .infoIcon {
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   padding: 0.5rem;
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(3, 135, 57, 0.2);
+  box-shadow: 0 2px 8px rgba(197, 143, 57, 0.2);
   backdrop-filter: blur(8px);
   min-width: 32px;
   min-height: 32px;  
@@ -170,7 +170,7 @@ justify-content: space-between;
   justify-content: center;
   flex-shrink: 0;
   font-size: 1.2rem !important;
-  border: 2px solid rgba(3, 135, 57, 0.1);
+  border: 2px solid rgba(197, 143, 57, 0.1);
   color: var(--main-color);
   font-weight: normal;
 }
@@ -203,7 +203,7 @@ justify-content: space-between;
 }
 
 .closeActionButton {
-  background: linear-gradient(135deg, hsl(var(--main-color)), hsl(var(--sec-color))) !important;
+  background: linear-gradient(135deg, var(--main-color), var(--sec-color)) !important;
   color: white !important;
   border-radius: 20px !important;
   padding: 0.6rem 1.5rem !important;
@@ -212,13 +212,13 @@ justify-content: space-between;
   text-transform: none !important;
   transition: all 0.3s ease !important;
   min-width: 100px;
-  box-shadow: 0 2px 12px hsla(var(--main-color), 0.3) !important;
+  box-shadow: 0 2px 12px rgba(var(--main-color-rgb), 0.3) !important;
   border: none !important;
 }
 
 .closeActionButton:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 20px hsla(var(--main-color), 0.4) !important;
+  box-shadow: 0 4px 20px rgba(var(--main-color-rgb), 0.4) !important;
   filter: brightness(1.05);
 }
 
@@ -353,7 +353,7 @@ justify-content: space-between;
 /* Focus states for accessibility */
 .closeButton:focus,
 .closeActionButton:focus {
-  outline: 2px solid hsl(var(--main-color));
+  outline: 2px solid var(--main-color);
   outline-offset: 2px;
 }
 

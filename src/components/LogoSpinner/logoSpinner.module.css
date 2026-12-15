@@ -1,4 +1,4 @@
-/* Container to center the logo */
+﻿/* Container to center the logo */
 .center-container {
     display: flex;
     justify-content: center;
@@ -8,7 +8,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    background: linear-gradient(135deg, #038739 0%, #2d8f5c 25%, #66df98 75%, #4bc373 100%);
+    background: #4A1D35;
     z-index: 9999;
     opacity: 1;
     visibility: visible;
@@ -16,184 +16,63 @@
     overflow: hidden;
 }
 
-.center-container::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 50px 50px;
-    animation: floatingDots 20s linear infinite;
-    opacity: 0.3;
-}
-  
 .center-container.fadeOut {
     opacity: 0;
     visibility: hidden;
 }
 
-/* Logo wrapper */
 .loader-wrapper {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-/* Single rotating ring around logo */
-.ring-outer {
-    position: absolute;
     width: 220px;
     height: 220px;
-    border: 2px solid transparent;
-    border-top: 2px solid rgba(255, 255, 255, 0.8);
-    border-right: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
-    animation: rotateClockwise 2s linear infinite;
+    background: #F5F0E8;
 }
 
-/* Glow effect */
-.glow-effect {
+.ring-outer {
     position: absolute;
-    width: 100px;
-    height: 100px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    inset: -6px;
+    border: 3px solid transparent;
+    border-top: 3px solid #C58F39;
+    border-right: 3px solid rgba(197, 143, 57, 0.55);
     border-radius: 50%;
-    animation: glowPulse 2s ease-in-out infinite;
-    z-index: -1;
+    animation: rotateClockwise 1.4s linear infinite;
 }
 
-/* Logo styles */
 .mylogo {
-    animation: logoBreathEnhanced 2s ease-in-out infinite;
     width: 140px;
-    height: 140px;
-    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.5));
-    border-radius: 30%;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 20px;
-    backdrop-filter: blur(12px);
+    height: auto;
     object-fit: contain;
     position: relative;
     z-index: 1;
-    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Responsive logo sizes */
 @media (max-width: 768px) {
+    .loader-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+
     .mylogo {
-        width: 120px;
-        height: 120px;
-        padding: 15px;
-    }
-    
-    .ring-outer {
-        width: 190px;
-        height: 190px;
-    }
-    
-    .glow-effect {
-        width: 100px;
-        height: 100px;
+        width: 110px;
     }
 }
 
 @media (min-width: 1200px) {
-    .mylogo {
-        width: 180px;
-        height: 180px;
-        padding: 25px;
+    .loader-wrapper {
+        width: 260px;
+        height: 260px;
     }
-    
-    .ring-outer {
-        width: 300px;
-        height: 300px;
-    }
-    
-    .glow-effect {
-        width: 150px;
-        height: 150px;
-    }
-}
 
-/* Enhanced Animations */
-@keyframes logoBreathEnhanced {
-    0%, 100% {
-        transform: scale(1) rotate(0deg);
-        opacity: 0.9;
-    }
-    25% {
-        transform: scale(1.05) rotate(1deg);
-        opacity: 0.95;
-    }
-    50% {
-        transform: scale(1.1) rotate(0deg);
-        opacity: 1;
-    }
-    75% {
-        transform: scale(1.05) rotate(-1deg);
-        opacity: 0.95;
+    .mylogo {
+        width: 160px;
     }
 }
 
 @keyframes rotateClockwise {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes rotateCounterClockwise {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(-360deg);
-    }
-}
-
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-    50% {
-        transform: scale(1.1);
-        opacity: 0.9;
-    }
-}
-
-@keyframes glowPulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.3;
-    }
-    50% {
-        transform: scale(1.2);
-        opacity: 0.6;
-    }
-}
-
-@keyframes floatingDots {
-    0% {
-        transform: translate(0, 0);
-    }
-    100% {
-        transform: translate(-50px, -50px);
-    }
-}
-
-@keyframes logoBreath {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.9;
-    }
-    50% {
-        transform: scale(1.1);
-        opacity: 1;
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }

@@ -16,9 +16,9 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   padding: var(--spacing-md);
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.05), rgba(102, 223, 152, 0.05));
+  background: linear-gradient(135deg, rgba(197, 143, 57, 0.05), rgba(212, 168, 100, 0.05));
   border-radius: 16px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
   height: fit-content;
   position: sticky;
   top: var(--spacing-lg);
@@ -31,7 +31,7 @@
   gap: var(--spacing-xs);
   padding: var(--spacing-md);
   background: white;
-  border: 2px solid rgba(3, 135, 57, 0.1);
+  border: 2px solid rgba(197, 143, 57, 0.1);
   border-radius: 12px;
   cursor: pointer;
   transition: all var(--main-transition);
@@ -48,7 +48,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(3, 135, 57, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(197, 143, 57, 0.1), transparent);
   transition: left 0.5s ease;
 }
 
@@ -59,15 +59,15 @@
 .award-tab-button:hover {
   border-color: var(--main-color);
   transform: translateX(8px);
-  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.15);
+  box-shadow: 0 8px 25px rgba(197, 143, 57, 0.15);
 }
 
 .award-tab-button.active {
-  background: linear-gradient(135deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   border-color: var(--main-color);
   color: white;
   transform: translateX(12px);
-  box-shadow: 0 12px 30px rgba(3, 135, 57, 0.3);
+  box-shadow: 0 12px 30px rgba(197, 143, 57, 0.3);
 }
 
 .tab-label {
@@ -132,9 +132,9 @@
 .award-tab-content {
   background: white;
   border-radius: 16px;
-  border: 1px solid rgba(3, 135, 57, 0.1);
+  border: 1px solid rgba(197, 143, 57, 0.1);
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(3, 135, 57, 0.08);
+  box-shadow: 0 10px 40px rgba(197, 143, 57, 0.08);
 }
 
 .content-wrapper {
@@ -172,7 +172,7 @@
   }
   
   .award-tabs-nav::-webkit-scrollbar-track {
-    background: rgba(3, 135, 57, 0.1);
+    background: rgba(197, 143, 57, 0.1);
     border-radius: 3px;
   }
   

@@ -9,6 +9,7 @@ import Layout from "../../Layout/MainLayout";
 import EnhancedSection from "./EnhancedSection/EnhancedSection";
 import EnhancedMember from "./EnhancedMember/EnhancedMember";
 import PartnersSlider from "../../components/Partners/PartnersSlider";
+import { applyBrandName } from "../../util/util";
 import "./EnhancedAboutUs.css";
 
 // Import member images
@@ -53,7 +54,8 @@ const EnhancedAboutUs = () => {
       mk(250, "Seasonal cash prizes", Banknote, "M"),
     ]);
 
-  const getValue = (item) => i18n.language === "ar" ? item.value_bl : item.value;
+  const getValue = (item) =>
+    applyBrandName(i18n.language === "ar" ? item.value_bl : item.value);
   const infoArray = Object.values(info);
 
   const sections = infoArray

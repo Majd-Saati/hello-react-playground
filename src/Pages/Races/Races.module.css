@@ -209,8 +209,8 @@
 }
 
 .headerIcon {
-  color: #00c551;
-  filter: drop-shadow(0 0 10px rgba(0, 197, 81, 0.3));
+  color: #C58F39;
+  filter: drop-shadow(0 0 10px rgba(197, 143, 57, 0.3));
   width: 20px;
   height: 20px;
   flex-shrink: 0;
@@ -298,8 +298,8 @@
 }
 
 .statItem:hover {
-  background: rgba(0, 197, 81, 0.2);
-  border-color: rgba(0, 197, 81, 0.4);
+  background: rgba(197, 143, 57, 0.2);
+  border-color: rgba(197, 143, 57, 0.4);
   transform: translateY(-2px);
 }
 
@@ -315,7 +315,7 @@
 .searchHolder h1 {
   font-weight: 700;
   font-size: 1.5rem;
-  background: linear-gradient(135deg, #fff, #00c551);
+  background: #C58F39;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -572,12 +572,12 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  color: #00c551;
+  color: #C58F39;
   font-weight: 600;
   font-size: 0.75rem;
   margin-bottom: 0.4rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(0, 197, 81, 0.2);
+  border-bottom: 1px solid rgba(197, 143, 57, 0.2);
 }
 
 @media (min-width: 640px) {
@@ -636,7 +636,7 @@
   align-items: center;
 }
 .selectLabel {
-  color: #00c551 !important;
+  color: #C58F39 !important;
   font-weight: 600 !important;
   margin-bottom: 3px !important;
   font-size: 0.65rem !important;
@@ -687,11 +687,11 @@
 .icon {
   padding: 0.5rem !important;
   border-radius: 6px;
-  background: linear-gradient(135deg, #00c551, #00a644);
+  background: #C58F39;
   color: #fff;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 3px 10px rgba(0, 197, 81, 0.3);
+  box-shadow: 0 3px 10px rgba(197, 143, 57, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -705,7 +705,7 @@
     border-radius: 7px;
     min-width: 40px;
     min-height: 40px;
-    box-shadow: 0 3px 12px rgba(0, 197, 81, 0.3);
+    box-shadow: 0 3px 12px rgba(197, 143, 57, 0.3);
   }
 }
 
@@ -715,7 +715,7 @@
     border-radius: 8px;
     min-width: 42px;
     min-height: 42px;
-    box-shadow: 0 4px 14px rgba(0, 197, 81, 0.3);
+    box-shadow: 0 4px 14px rgba(197, 143, 57, 0.3);
   }
 }
 
@@ -724,7 +724,7 @@
     padding: 0.7rem !important;
     min-width: 44px;
     min-height: 44px;
-    box-shadow: 0 4px 15px rgba(0, 197, 81, 0.3);
+    box-shadow: 0 4px 15px rgba(197, 143, 57, 0.3);
   }
 }
 
@@ -737,9 +737,9 @@
 }
 
 .icon:hover {
-  background: linear-gradient(135deg, #00a644, #008f3a);
+  background: linear-gradient(135deg, #A8762E, #008f3a);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 197, 81, 0.4);
+  box-shadow: 0 6px 18px rgba(197, 143, 57, 0.4);
 }
 
 /* React Select dropdown fixes - Proper positioning and layering */
@@ -804,20 +804,20 @@
 /* Hover states */
 .search :global([class*="react-select__option"]:hover),
 .search :global([class*="__option"]:hover) {
-  background: rgba(0, 197, 81, 0.1) !important;
+  background: rgba(197, 143, 57, 0.1) !important;
   color: #333333 !important;
 }
 
 .mobileSearchContainer :global([class*="react-select__option"]:hover),
 .mobileSearchContainer :global([class*="__option"]:hover) {
-  background: rgba(0, 197, 81, 0.1) !important;
+  background: rgba(197, 143, 57, 0.1) !important;
   color: #333333 !important;
 }
 
 /* Selected states */
 .search :global([class*="react-select__option--is-selected"]),
 .mobileSearchContainer :global([class*="react-select__option--is-selected"]) {
-  background: #00c551 !important;
+  background: #C58F39 !important;
   color: #ffffff !important;
 }
 

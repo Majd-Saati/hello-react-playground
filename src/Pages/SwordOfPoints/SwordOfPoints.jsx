@@ -109,12 +109,12 @@ const SwordOfPoints = () => {
     control: (provided, state) => ({
       ...provided,
       backgroundColor: "#fff",
-      border: state.isFocused ? "2px solid #00c551" : "1px solid #ccc",
+      border: state.isFocused ? "2px solid #C58F39" : "1px solid #ccc",
       borderRadius: "5px",
       minHeight: "40px",
-      boxShadow: state.isFocused ? "0 0 0 1px #00c551" : "none",
+      boxShadow: state.isFocused ? "0 0 0 1px #C58F39" : "none",
       '&:hover': {
-        borderColor: "#00c551"
+        borderColor: "#C58F39"
       }
     }),
     menu: (provided) => ({
@@ -125,7 +125,7 @@ const SwordOfPoints = () => {
     option: (provided, state) => ({
       ...provided,
       backgroundColor: state.isSelected 
-        ? "#00c551" 
+        ? "#C58F39" 
         : state.isFocused 
         ? "#f0f8f0" 
         : "#fff",
@@ -198,7 +198,7 @@ const SwordOfPoints = () => {
       <Box className="container" my={4}>
         {swordLoading ? (
           <Box display="flex" justifyContent="center" p={4}>
-            <CircularProgress style={{ color: '#00c551' }} />
+            <CircularProgress style={{ color: '#C58F39' }} />
           </Box>
         ) : (
           <PortalRoundsTable columns={columns} data={swordData} />

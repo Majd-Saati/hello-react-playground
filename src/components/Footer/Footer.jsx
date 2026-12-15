@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import styles from "./Footer.module.css";
 import { useTranslation } from "react-i18next";
-import logo from "../../assets/images/logo_new_w.png";
+import logo from "../../assets/images/brand/logo-wcs.webp";
 import f1 from "../../assets/images/footer-gallery/f1.jpg";
 import f2 from "../../assets/images/footer-gallery/f2.JPG";
 import f3 from "../../assets/images/footer-gallery/f3.JPG";
@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 import {  FaYoutube, FaLinkedinIn, FaSnapchat, FaInstagram, FaApple, FaGooglePlay, FaMapMarkerAlt, FaEnvelope, FaPhoneVolume, FaClock } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { FaXTwitter } from "react-icons/fa6";
+import { applyBrandName } from "../../util/util";
 
 const Footer = () => {
   const info = useSelector((state) => state.dataSlice.info);
@@ -62,7 +63,7 @@ const Footer = () => {
       <div className="container">
         <div className={styles.container}>
           <div className={styles.box}>
-            <img className={styles.logo} src={logo} alt="Logo" />
+            <img className={styles.logo} src={logo} alt="World Camelids Sport" />
             <ul className={styles.social}>
               {socialLinks.map(
                 ({ href, className, iconComponent }, index) => (
@@ -139,7 +140,7 @@ const Footer = () => {
             {[
               {
                 Icon: FaMapMarkerAlt,
-                text: isRTL ? info?.address?.value_bl : info?.address?.value,
+                text: applyBrandName(isRTL ? info?.address?.value_bl : info?.address?.value),
               },
               {
                 Icon: FaEnvelope,
@@ -176,7 +177,7 @@ const Footer = () => {
         </div>
       </div>
       <p className={styles.copyright}>
-        {t("Made By Saudi Camel Racing Federation")}
+        {t("Made By World Camelids Sport")}
       </p>
     </div>
   );

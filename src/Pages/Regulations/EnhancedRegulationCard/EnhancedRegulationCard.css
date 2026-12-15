@@ -44,7 +44,7 @@
   border-radius: 50%;
   background: var(--main-color);
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(3, 135, 57, 0.2);
+  box-shadow: 0 4px 12px rgba(197, 143, 57, 0.2);
 }
 
 .regulation-icon {
@@ -84,13 +84,13 @@
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(3, 135, 57, 0.2);
+  box-shadow: 0 2px 8px rgba(197, 143, 57, 0.2);
 }
 
 .regulation-download-button:hover {
   background: var(--third-color);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(3, 135, 57, 0.3);
+  box-shadow: 0 4px 12px rgba(197, 143, 57, 0.3);
 }
 
 .regulation-download-button:active {

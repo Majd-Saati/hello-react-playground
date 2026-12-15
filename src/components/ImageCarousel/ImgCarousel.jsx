@@ -15,8 +15,8 @@ import { Link, useNavigate } from "react-router-dom";
 const items = [
   {
     image: s1,
-    title: "Saudi Camel Racing Excellence",
-    titleAr: "التميز في سباقات الهجن السعودية",
+    title: "World Camelids Sport",
+    titleAr: "World Camelids Sport",
     subtitle: "Preserving Heritage, Embracing Excellence",
     subtitleAr: "حفظ التراث، احتضان التميز"
   },
@@ -54,7 +54,7 @@ function ImgCarousel({ sliderimgs }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #038739 0%, #66df98 100%)',
+        background: '#4A1D35',
       }}>
         <div style={{
           width: '40px',
@@ -87,7 +87,7 @@ function ImgCarousel({ sliderimgs }) {
       }}
       activeIndicatorIconButtonProps={{
         style: {
-          color: '#038739'
+          color: '#C58F39'
         }
       }}
       indicatorContainerProps={{
@@ -98,15 +98,13 @@ function ImgCarousel({ sliderimgs }) {
       }}
       navButtonsProps={{
         style: {
-          backgroundColor: 'rgba(3, 135, 57, 0.85)',
+          backgroundColor: 'rgba(197, 143, 57, 0.85)',
           color: 'white',
           borderRadius: '50%',
           height: '50px',
           width: '50px',
           border: '2px solid rgba(255, 255, 255, 0.3)',
-          backdropFilter: 'blur(10px)',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(3, 135, 57, 0.5)',
-          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+          transition: 'background-color 0.25s ease',
         },
       }}
       navButtonsWrapperProps={{
@@ -135,7 +133,7 @@ function Item(props) {
       <div className="image-container">
         <img
           src={props.item.image}
-          alt={props.item.title || "Saudi Camel Federation Slider"}
+          alt={props.item.title || "World Camelids Sport"}
           className="img-carousel"
         />
         <div className="carousel-gradient-overlay"></div>

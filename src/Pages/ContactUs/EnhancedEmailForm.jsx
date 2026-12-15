@@ -108,7 +108,7 @@ const EnhancedInput = styled(InputBase)(({ theme }) => ({
     "&:focus": {
       borderColor: "var(--main-color)",
       backgroundColor: "white",
-      boxShadow: "0 0 0 3px rgba(3, 135, 57, 0.1)",
+      boxShadow: "0 0 0 3px rgba(197, 143, 57, 0.1)",
     },
     "&:hover": {
       borderColor: "#d1d5db",

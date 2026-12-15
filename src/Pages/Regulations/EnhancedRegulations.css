@@ -252,7 +252,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(135deg, var(--main-color) 0%, var(--third-color) 100%);
+  background: var(--main-color);
 }
 
 .info-content {

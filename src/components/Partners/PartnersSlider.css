@@ -1,19 +1,8 @@
-.partners-slider-section {
+﻿.partners-slider-section {
   padding: 80px 0;
-  background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+  background: var(--section-background, #F5F0E8);
   position: relative;
   overflow: hidden;
-}
-
-.partners-slider-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" patternUnits="userSpaceOnUse" width="100" height="100"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.03"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
-  pointer-events: none;
 }
 
 .section-header {
@@ -33,13 +22,12 @@
 
 .partners-subtitle {
   font-size: 0.95rem;
-  color: #6b7280;
+  color: var(--text-muted, #6B5B52);
   line-height: 1.5;
-  margin: 0;
+  margin: 0 auto;
   text-align: right;
   direction: rtl;
   max-width: 600px;
-  margin: 0 auto;
 }
 
 .slider-container {
@@ -53,12 +41,12 @@
 }
 
 .partner-card-slider {
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle, rgba(44, 31, 26, 0.12));
+  border-radius: 8px;
   padding: 32px 24px;
   text-align: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: border-color 0.25s ease;
   position: relative;
   overflow: hidden;
   cursor: default;
@@ -77,9 +65,9 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--main-color), var(--third-color));
+  background: var(--main-color);
   transform: scaleX(0);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .partner-card-slider:hover::before {
@@ -93,8 +81,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: hsl(var(--muted) / 0.5);
-  border-radius: 16px;
+  background: var(--bg-cream, #F5F0E8);
+  border-radius: 8px;
   position: relative;
   overflow: hidden;
 }
@@ -106,7 +94,7 @@
 }
 
 .logo-fallback {
-  color: hsl(var(--muted-foreground));
+  color: var(--text-muted, #6B5B52);
   width: 100%;
   height: 100%;
   display: flex;
@@ -117,17 +105,16 @@
 .partner-name-slider {
   font-size: 1.1rem;
   font-weight: 600;
-  color: hsl(var(--foreground));
+  color: var(--sec-color);
   margin: 0;
   line-height: 1.4;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .partner-card-slider:hover .partner-name-slider {
   color: var(--main-color) !important;
 }
 
-/* Slick Slider Customization */
 .slick-dots {
   bottom: -50px !important;
 }
@@ -148,10 +135,10 @@
   z-index: 1 !important;
   width: 50px !important;
   height: 50px !important;
-  background: hsl(var(--background)) !important;
-  border: 2px solid hsl(var(--border)) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--border-subtle, rgba(44, 31, 26, 0.12)) !important;
   border-radius: 50% !important;
-  transition: all 0.3s ease !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease !important;
 }
 
 .slick-prev:hover,
@@ -162,7 +149,7 @@
 
 .slick-prev:before,
 .slick-next:before {
-  color: hsl(var(--foreground)) !important;
+  color: var(--sec-color) !important;
   font-size: 16px !important;
 }
 
@@ -179,76 +166,14 @@
   right: -70px !important;
 }
 
-/* Responsive Design */
 @media (max-width: 1200px) {
-  .slick-prev {
-    left: -50px !important;
-  }
-  
-  .slick-next {
-    right: -50px !important;
-  }
+  .slick-prev { left: -40px !important; }
+  .slick-next { right: -40px !important; }
 }
 
 @media (max-width: 768px) {
-  .partners-slider-section {
-    padding: 60px 0;
-  }
-  
-  .partners-title {
-    font-size: 1.875rem;
-  }
-  
-  .partners-subtitle {
-    font-size: 1rem;
-    padding: 0 20px;
-  }
-  
-  .partner-card-slider {
-    padding: 24px 16px;
-    max-width: none;
-  }
-  
-  .logo-container-slider {
-    width: 160px;
-    height: 160px;
-  }
-  
-  .partner-logo-slider {
-    max-width: 70px;
-    max-height: 70px;
-  }
-  
-  .partner-name-slider {
-    font-size: 1rem;
-  }
-  
-  .slick-prev,
-  .slick-next {
-    width: 40px !important;
-    height: 40px !important;
-  }
-  
-  .slick-prev {
-    left: -30px !important;
-  }
-  
-  .slick-next {
-    right: -30px !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .partner-card-slider {
-    padding: 20px 12px;
-  }
-  
-  .partners-title {
-    font-size: 1.5rem;
-  }
-  
-  .slick-prev,
-  .slick-next {
-    display: none !important;
-  }
+  .partners-slider-section { padding: 60px 0; }
+  .partner-card-slider { padding: 24px 16px; min-height: 160px; }
+  .logo-container-slider { width: 140px; height: 140px; }
+  .slick-prev, .slick-next { display: none !important; }
 }

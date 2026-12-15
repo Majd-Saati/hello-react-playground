@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import classes from './logoSpinner.module.css';
-import logo from '../../assets/images/logo_new.png';
+import logo from '../../assets/images/brand/logo-wcs.webp';
 
 const LogoSpinner = ({ isVisible = true }) => {
   const [shouldRender, setShouldRender] = useState(isVisible);
@@ -36,10 +36,7 @@ const LogoSpinner = ({ isVisible = true }) => {
         <div className={classes['ring-outer']}></div>
         
         {/* Logo */}
-        <img className={classes.mylogo} src={logo} alt="Saudi Camel Federation Logo" />
-        
-        {/* Glow effect */}
-        <div className={classes['glow-effect']}></div>
+        <img className={classes.mylogo} src={logo} alt="World Camelids Sport" />
       </div>
     </div>
   );

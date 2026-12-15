@@ -21,22 +21,14 @@
   transition: transform 8s ease-out;
 }
 
-.image-container:hover img {
-  transform: scale(1.1);
-}
-
-/* Gradient overlay */
+/* Dark overlay for text legibility */
 .carousel-gradient-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg,
-      rgba(3, 135, 57, 0.85) 0%,
-      rgba(3, 135, 57, 0.6) 35%,
-      rgba(102, 223, 152, 0.4) 65%,
-      rgba(102, 223, 152, 0.3) 100%);
+  background: rgba(0, 0, 0, 0.45);
   z-index: 1;
   pointer-events: none;
 }
@@ -59,7 +51,7 @@
   font-size: clamp(1.5rem, 4vw, 3.5rem);
   font-weight: 800;
   margin: 0 0 0.75rem 0;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
   line-height: 1.2;
   letter-spacing: -0.02em;
   word-wrap: break-word;
@@ -70,7 +62,7 @@
   font-size: clamp(0.875rem, 2vw, 1.25rem);
   font-weight: 400;
   margin: 0 0 1.5rem 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  text-shadow: none;
   opacity: 0.95;
   line-height: 1.5;
   word-wrap: break-word;
@@ -128,114 +120,46 @@
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
-  border-radius: 50px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   display: inline-block;
-  position: relative;
-  overflow: hidden;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .carousel-cta-primary {
-  background: linear-gradient(135deg, #038739 0%, #66df98 100%);
+  background: var(--main-color, #C58F39);
   color: #fff;
-
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
-}
-
-.carousel-cta-primary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(3, 135, 57, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-.carousel-cta-primary:hover::before {
-  left: 100%;
+  border: 1px solid var(--main-color, #C58F39);
 }
 
 .carousel-cta-primary:hover {
-  /* background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%); */
-  /* color: #038739; */
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.5);
+  background: var(--third-color, #4A1D35);
+  border-color: var(--third-color, #4A1D35);
+  color: #fff;
 }
 
 .carousel-cta-secondary {
-  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
-  color: #038739;
-  /* border: 2px solid #038739; */
-  box-shadow: 0 4px 15px rgba(3, 135, 57, 0.3);
-  backdrop-filter: blur(10px);
-  position: relative;
-  overflow: hidden;
-}
-
-.carousel-cta-secondary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(3, 135, 57, 0.3), transparent);
-  transition: left 0.5s;
-}
-
-.carousel-cta-secondary:hover::before {
-  left: 100%;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
 .carousel-cta-secondary:hover {
-  /* background: rgba(3, 135, 57, 0.95); */
-  /* color: #fff; */
-  border-color: #66df98;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  color: #fff;
 }
 
-/* Custom navigation button styles - enhanced design */
 .MuiIconButton-root {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-.MuiIconButton-root::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transform: translate(-50%, -50%);
-  transition: width 0.4s, height 0.4s;
-}
-
-.MuiIconButton-root:hover::before {
-  width: 100%;
-  height: 100%;
+  transition: background-color 0.25s ease !important;
 }
 
 .MuiIconButton-root:hover {
-  background-color: rgba(3, 135, 57, 1) !important;
-  transform: scale(1.15) !important;
-  box-shadow: 0 8px 25px rgba(3, 135, 57, 0.6), 0 0 30px rgba(102, 223, 152, 0.4) !important;
-  border-color: rgba(102, 223, 152, 0.8) !important;
-}
-
-.MuiIconButton-root:active {
-  transform: scale(1.05) !important;
+  background-color: var(--main-color, #C58F39) !important;
 }
 
 /* Spinner animation for loading */

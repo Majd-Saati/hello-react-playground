@@ -39,7 +39,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(3, 135, 57, 0.03) 0%, rgba(102, 223, 152, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(197, 143, 57, 0.03) 0%, rgba(212, 168, 100, 0.03) 100%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
