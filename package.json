@@ -12,7 +12,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
-  "homepage": "https://Digital2025-byte.github.io/hello-react-playground",
+  "homepage": "https://majd-saati.github.io/hello-react-playground",
   "dependencies": {
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
